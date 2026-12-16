@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" fill="none">
+  <rect width="400" height="500" fill="#F3EFE6"/>
+  <circle cx="200" cy="240" r="110" fill="#B71F57" fill-opacity="0.14" stroke="#B71F57" stroke-width="1.5"/>
+  <path d="M200 155L222 215L285 240L222 265L200 325L178 265L115 240L178 215L200 155Z" stroke="#112F2C" stroke-width="2" fill="#FBE6A0" fill-opacity="0.5"/>
+  <text x="200" y="438" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#112F2C">Zari Yoke Macro</text>
+</svg>

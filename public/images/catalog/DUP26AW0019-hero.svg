@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" fill="none">
+  <rect width="400" height="500" fill="#F3EFE6"/>
+  <rect x="30" y="30" width="340" height="440" stroke="#DDD7C9" stroke-width="1.5"/>
+  <path d="M110 100C170 140 230 140 290 100L310 385C245 355 155 355 90 385L110 100Z" fill="#112F2C" fill-opacity="0.92"/>
+  <path d="M112 125H288M104 360H296" stroke="#FBE6A0" stroke-width="3" stroke-dasharray="6 4"/>
+  <circle cx="200" cy="235" r="24" stroke="#96D1AA" stroke-width="1.5"/>
+  <text x="200" y="438" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#112F2C">Zari Organza Dupatta</text>
+</svg>

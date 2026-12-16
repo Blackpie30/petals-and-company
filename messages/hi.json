@@ -1,0 +1,896 @@
+{
+  "metadata": {
+    "title": "पेटल्स एंड कंपनी — भारतीय हस्तनिर्मित एथनिक परिधान",
+    "description": "जयपुर की कारीगरी से प्रेरित चंदेरी सूट सेट, कुर्ता और अनस्टिच्ड ड्रेस मटेरियल।"
+  },
+  "accessibility": {
+    "skipToContent": "मुख्य सामग्री पर जाएं",
+    "languageSwitcherLabel": "स्टोरफ्रंट भाषा चुनें",
+    "englishLabel": "EN",
+    "hindiLabel": "हिन्दी",
+    "primaryNavLabel": "मुख्य एथनिक संग्रह",
+    "openMenu": "मेनू खोलें",
+    "closeMenu": "मेनू बंद करें",
+    "openSearch": "स्मार्ट खोज खोलें",
+    "closeSearch": "खोज बंद करें",
+    "accountLabel": "खाता और ऑर्डर",
+    "wishlistLabel": "विश-लिस्ट",
+    "cartLabel": "शॉपिंग बैग"
+  },
+  "announcement": {
+    "banner": "₹1,499 से अधिक के ऑर्डर पर निःशुल्क घरेलू शिपिंग • जयपुर, भारत में हस्तनिर्मित"
+  },
+  "brand": {
+    "name": "पेटल्स एंड कंपनी",
+    "craftOrigin": "जयपुर एटेलियर • हस्तनिर्मित भारतीय परिधान"
+  },
+  "header": {
+    "searchPlaceholder": "चिकनकारी, चंदेरी, अनारकली, मलमल, अनस्टिच्ड खोजें...",
+    "searchSubmit": "खोजें",
+    "searchPopularTitle": "लोकप्रिय शिल्प और श्रेणियां",
+    "searchResultsTitle": "मिलते-जुलते परिधान",
+    "searchNoResults": "कोई परिधान नहीं मिला। \"Chanderi\", \"Chikankari\", या \"Unstitched\" खोजें।",
+    "searchViewAll": "कैटलॉग में सभी परिणाम देखें",
+    "cartDrawerTitle": "आपका बैग",
+    "cartDrawerPreview": "पूर्ण बैग ड्रॉअर और GST 2.0 चेकआउट चरण 6 में जुड़ेंगे। वर्तमान बैग आइटम नीचे हैं।",
+    "close": "बंद करें",
+    "pillars": {
+      "suitSets": {
+        "label": "सूट सेट",
+        "href": "/c/suit-sets",
+        "description": "शुद्ध कॉटन मलमल अस्तर के साथ 2-पीस और 3-पीस एथनिक सूट सेट।",
+        "links": [
+          {
+            "label": "3-पीस चंदेरी सेट",
+            "href": "/c/suit-sets?craft=Chanderi"
+          },
+          {
+            "label": "2-पीस कुर्ता और पलाज़ो",
+            "href": "/c/suit-sets?set=TWO_PIECE_SET"
+          },
+          {
+            "label": "दैनिक कॉटन सूट सेट",
+            "href": "/c/suit-sets?occasion=Office"
+          }
+        ]
+      },
+      "kurtas": {
+        "label": "कुर्ता",
+        "href": "/c/kurtas",
+        "description": "+2.5 इंच बस्ट ईज़ के साथ स्ट्रेट, ए-लाइन और कलीदार कुर्ते।",
+        "links": [
+          {
+            "label": "लखनवी चिकनकारी",
+            "href": "/c/kurtas?craft=Chikankari"
+          },
+          {
+            "label": "100% कॉटन मलमल",
+            "href": "/c/kurtas?fabric=Cotton+Mulmul"
+          },
+          {
+            "label": "ऑफिस और डे-वेयर",
+            "href": "/c/kurtas?occasion=Office"
+          }
+        ]
+      },
+      "unstitched": {
+        "label": "अनस्टिच्ड कॉउचर",
+        "href": "/c/unstitched-couture",
+        "description": "2.5मी टॉप, 2.5मी बॉटम और 2.25मी दुपट्टा ड्रेस मटेरियल (5% GST)।",
+        "links": [
+          {
+            "label": "सांगानेरी हैंडब्लॉक",
+            "href": "/c/unstitched-couture?craft=Sanganeri+Block+Print"
+          },
+          {
+            "label": "कोटा डोरिया सेट",
+            "href": "/c/unstitched-couture?craft=Kota+Doria"
+          },
+          {
+            "label": "सभी अनस्टिच्ड संग्रह",
+            "href": "/c/unstitched-couture"
+          }
+        ]
+      },
+      "festive": {
+        "label": "त्योहार और विवाह",
+        "href": "/c/festive-wedding",
+        "description": "हल्दी, मेहंदी और संगीत के लिए गोटा पट्टी व ज़री परिधान।",
+        "links": [
+          {
+            "label": "हल्दी और मेहंदी संग्रह",
+            "href": "/c/festive-wedding?occasion=Haldi"
+          },
+          {
+            "label": "गोटा पट्टी अनारकली",
+            "href": "/c/festive-wedding?craft=Gota+Patti"
+          },
+          {
+            "label": "वेडिंग गेस्ट सिल्क",
+            "href": "/c/festive-wedding?occasion=Wedding+Guest"
+          }
+        ]
+      },
+      "craftWeaves": {
+        "label": "शिल्प और बुनाई",
+        "href": "/c/craft-weaves",
+        "description": "चंदेरी, जयपुर और कच्छ के प्रमाणित भारतीय कारीगर वस्त्र।",
+        "links": [
+          {
+            "label": "अजरख मोडल सिल्क",
+            "href": "/c/craft-weaves?craft=Ajrakh"
+          },
+          {
+            "label": "बांधनी और लहरिया",
+            "href": "/c/festive-wedding?craft=Bandhani"
+          },
+          {
+            "label": "जयपुर एटेलियर कहानी",
+            "href": "/about-us"
+          }
+        ]
+      },
+      "separates": {
+        "label": "दुपट्टे और सेपरेट्स",
+        "href": "/c/separates-dupattas",
+        "description": "हैंडवोवन ज़री ऑर्गेंज़ा दुपट्टे और शैंटून पलाज़ो।",
+        "links": [
+          {
+            "label": "ज़री ऑर्गेंज़ा दुपट्टे",
+            "href": "/c/separates-dupattas"
+          }
+        ]
+      }
+    }
+  },
+  "footer": {
+    "categoriesHeading": "श्रेणियां",
+    "paymentsComplianceHeading": "भुगतान और वैधानिक विश्वास",
+    "paymentsLabel": "स्वीकृत भुगतान माध्यम",
+    "paymentMethods": [
+      "UPI Intent",
+      "RuPay",
+      "Visa",
+      "Mastercard",
+      "Netbanking",
+      "COD"
+    ],
+    "complianceLinks": [
+      {
+        "label": "नियम एवं शर्तें",
+        "href": "/terms-and-conditions"
+      },
+      {
+        "label": "रिटर्न और एक्सचेंज नीति",
+        "href": "/return-exchange-policy"
+      },
+      {
+        "label": "शिपिंग नीति",
+        "href": "/shipping-policy"
+      },
+      {
+        "label": "DPDP गोपनीयता सूचना",
+        "href": "/privacy-notice"
+      },
+      {
+        "label": "CCPA डार्क पैटर्न ऑडिट",
+        "href": "/compliance/ccpa-dark-patterns"
+      },
+      {
+        "label": "ऑर्डर ट्रैक करें और रिटर्न",
+        "href": "/account"
+      },
+      {
+        "label": "जयपुर एटेलियर परिचय",
+        "href": "/about-us"
+      }
+    ],
+    "grievanceOfficer": "शिकायत अधिकारी: grievance@petalsandcompany.in (48 घंटे में पावती • 1 माह में समाधान) • NCH भागीदार",
+    "socialConciergeHeading": "कंसीयर्ज और एटेलियर समाचार",
+    "careHours": "एटेलियर सहायता: सोम–शनि, सुबह 10:00 – शाम 7:00 IST • +91-141-4002710",
+    "socialLinks": [
+      {
+        "label": "Instagram",
+        "href": "https://instagram.com",
+        "external": true
+      },
+      {
+        "label": "WhatsApp कंसीयर्ज",
+        "href": "https://wa.me/911414002710",
+        "external": true
+      },
+      {
+        "label": "Pinterest",
+        "href": "https://pinterest.com",
+        "external": true
+      },
+      {
+        "label": "Facebook",
+        "href": "https://facebook.com",
+        "external": true
+      },
+      {
+        "label": "YouTube",
+        "href": "https://youtube.com",
+        "external": true
+      }
+    ],
+    "newsletterTitle": "एटेलियर लुकबुक और शिल्प समाचार",
+    "newsletterEmailLabel": "ईमेल पता",
+    "newsletterEmailPlaceholder": "you@example.in",
+    "newsletterConsentLabel": "मैं ईमेल द्वारा पेटल्स एंड कंपनी के शिल्प समाचार प्राप्त करने की स्पष्ट सहमति देता/देती हूँ (DPDP नियम 2025)।",
+    "newsletterSubmit": "सदस्यता लें",
+    "newsletterConsentRequired": "सदस्यता लेने के लिए कृपया सहमति बॉक्स चुनें।",
+    "newsletterEmailInvalid": "कृपया एक मान्य ईमेल पता दर्ज करें।",
+    "newsletterSuccess": "धन्यवाद — आपकी ईमेल सहमति दर्ज कर ली गई है।",
+    "copyright": "© 2026 पेटल्स एंड कंपनी एटेलियर प्रा. लि., जयपुर। सर्वाधिकार सुरक्षित।"
+  },
+  "catalog": {
+    "allCategories": "सभी",
+    "constructionAll": "सभी प्रकार",
+    "constructionStitched": "रेडी-टू-वेयर",
+    "constructionUnstitched": "अनस्टिच्ड",
+    "inStockOnly": "केवल स्टॉक में",
+    "featuredBadge": "विशेष संग्रह",
+    "unstitchedBadge": "अनस्टिच्ड 2.5m+",
+    "priorLowestLabel": "30-दिन न्यूनतम",
+    "discountOff": "छूट",
+    "addToBag": "बैग में जोड़ें",
+    "addedToBag": "जोड़ा गया",
+    "addWishlist": "विश-लिस्ट में जोड़ें",
+    "removeWishlist": "विश-लिस्ट से हटाएं",
+    "viewAll": "सभी देखें",
+    "prevSlide": "पिछला संग्रह",
+    "nextSlide": "अगला संग्रह"
+  },
+  "home": {
+    "heroOverline": "ऑटम विंटर '26 • जयपुर एटेलियर",
+    "heroTitle": "हस्तनिर्मित चंदेरी और मलमल परिधान, वस्त्र की शुद्धता के साथ।",
+    "heroBody": "वॉर्म सिल्क आइवरी कैनवास पर रचा गया भारतीय एथनिक कॉउचर—100% कॉटन मलमल अस्तर, पारदर्शी घटक GSM विवरण और दोहरी भारतीय साइज़िंग (30/XS–46/4XL) के साथ।",
+    "heroPrimaryCta": "उत्सव संग्रह देखें",
+    "heroSecondaryCta": "अनस्टिच्ड 2.5m देखें",
+    "heroCraftCaption": "100% प्रमाणित हैंडलूम • +2.5 इंच बस्ट ईज़",
+    "toggleSectionTitle": "इन्वेंटरी टॉगल एक्सप्लोरर",
+    "toggleSectionSubtitle": "रेडी-टू-वेयर और अनस्टिच्ड एटेलियर परिधानों को तुरंत फ़िल्टर करें।",
+    "toggleMatchingCount": "{count} परिधान उपलब्ध",
+    "newArrivalsTitle": "नए उत्सव आगमन",
+    "newArrivalsSubtitle": "पिट-लूम चंदेरी सिल्क, बांधनी और 16-कली गोटा पट्टी परिधान।",
+    "craftGridOverline": "कारीगरी और विरासत",
+    "craftGridTitle": "चार क्षेत्रीय एटेलियर, शुद्ध प्राकृतिक वस्त्र",
+    "crafts": [
+      {
+        "title": "चंदेरी ज़री सिल्क",
+        "origin": "मध्य प्रदेश",
+        "note": "100% कॉटन मलमल अस्तर के साथ पारदर्शी सिल्क-कॉटन बुनाई।",
+        "href": "/c/suit-sets?craft=Chanderi"
+      },
+      {
+        "title": "लखनवी चिकनकारी",
+        "origin": "उत्तर प्रदेश",
+        "note": "बारीक 100s-काउंट मलमल पर हाथ से बखिया कढ़ाई।",
+        "href": "/c/kurtas?craft=Chikankari"
+      },
+      {
+        "title": "सांगानेरी हैंडब्लॉक",
+        "origin": "जयपुर, राजस्थान",
+        "note": "2.5मी + 2.5मी + 2.25मी अनस्टिच्ड सेट पर सागौन ब्लॉक प्रिंट।",
+        "href": "/c/unstitched-couture?craft=Sanganeri+Block+Print"
+      },
+      {
+        "title": "कच्छ अजरख रेजिस्ट",
+        "origin": "गुजरात",
+        "note": "मोडल सिल्क पर 16-चरणीय प्राकृतिक इंडिगो डाई।",
+        "href": "/c/craft-weaves?craft=Ajrakh"
+      }
+    ],
+    "mostLovedTitle": "ग्राहकों की पहली पसंद",
+    "mostLovedSubtitle": "हमारे एटेलियर में सर्वाधिक पसंद किए गए और साझा किए गए परिधान।",
+    "unstitchedTitle": "अनस्टिच्ड शिल्प संस्करण",
+    "unstitchedSubtitle": "2.50मी टॉप, 2.50मी बॉटम और 2.25मी दुपट्टा कट्स (फ्लैट 5% GST)।",
+    "heritageOverline": "हैंडटैग QR प्रमाण",
+    "heritageTitle": "किसी भी पेटल्स हैंगटैग को स्कैन कर शिल्प और देखभाल की जानकारी देखें।",
+    "heritageBody": "प्रत्येक परिधान में ISO लेवल-H QR टैग है जो बुनाई के उद्गम और जयपुर देखभाल गाइड से जोड़ता है।",
+    "heritageCta": "जयपुर एटेलियर कहानी देखें"
+  },
+  "plp": {
+    "homeBreadcrumb": "मुख्य पृष्ठ",
+    "allCatalogTitle": "संपूर्ण एथनिक संग्रह",
+    "allCatalogIntro": "चंदेरी सूट सेट, लखनवी चिकनकारी कुर्ते और अनस्टिच्ड 2.5मी शिल्प संस्करण देखें।",
+    "resultsCount": "{count} परिधान",
+    "filtersButton": "फ़िल्टर",
+    "applyFilters": "{count} परिधान दिखाएं",
+    "clearAllFilters": "सभी साफ़ करें",
+    "sortByLabel": "क्रमबद्ध करें",
+    "sortFeatured": "विशेष (Featured)",
+    "sortPopular": "सर्वाधिक लोकप्रिय",
+    "sortNewest": "नवीनतम",
+    "sortPriceAsc": "मूल्य: कम से अधिक",
+    "sortPriceDesc": "मूल्य: अधिक से कम",
+    "sortDiscountDesc": "छूट %",
+    "organicNotice": "ऑर्गेनिक परिणामों को गुप्त रूप से नहीं बदला जाता; प्रचारित परिधानों पर स्पष्ट 'विशेष संग्रह' लेबल होता है।",
+    "emptyTitle": "कोई परिधान नहीं मिला",
+    "emptyBody": "कृपया कुछ फ़िल्टर हटाएं या 'केवल स्टॉक में' बंद करें।",
+    "facetSetType": "सेट संरचना",
+    "facetSize": "भारतीय साइज़",
+    "facetColor": "रंग",
+    "facetKurtaFabric": "कुर्ता / टॉप फैब्रिक",
+    "facetCraft": "शिल्प और कढ़ाई",
+    "facetOccasion": "अवसर",
+    "facetLining": "अस्तर शामिल",
+    "facetLiningOnly": "केवल कॉटन अस्तर सहित",
+    "facetPrice": "मूल्य सीमा (₹)",
+    "facetOrigin": "मूल देश (Country of Origin)",
+    "originSearchPlaceholder": "देश खोजें (जैसे India)",
+    "originIndia": "भारत (IN)",
+    "priceUnder2500": "₹2,500 से कम",
+    "price2500To4500": "₹2,500 – ₹4,500",
+    "priceAbove4500": "₹4,500 से अधिक"
+  },
+  "pdp": {
+    "homeBreadcrumb": "मुख्य पृष्ठ",
+    "styleCodeLabel": "स्टाइल कोड",
+    "inclusiveTaxes": "सभी कर सहित",
+    "prior30dLowest": "पिछले 30 दिनों का न्यूनतम मूल्य",
+    "photosTab": "स्टूडियो फ़ोटो",
+    "drapeReelTab": "8s ड्रेप रील",
+    "zoomTrigger": "कढ़ाई मैक्रो ज़ूम",
+    "zoomModalTitle": "कढ़ाई और बुनाई मैक्रो निरीक्षण",
+    "zoomOut": "ज़ूम आउट",
+    "zoomIn": "ज़ूम इन",
+    "shareLabel": "साझा करें",
+    "shareWhatsApp": "WhatsApp पर भेजें",
+    "shareCopyLink": "लिंक कॉपी करें",
+    "shareCopiedToast": "उत्पाद लिंक कॉपी हो गया",
+    "drapeReelPlay": "8s ड्रेप रील चलाएं",
+    "drapeReelPlaying": "8-सेकंड एटेलियर ड्रेप प्रीव्यू चल रहा है",
+    "selectSizeTitle": "भारतीय साइज़ चुनें",
+    "sizeGuideTrigger": "दोहरा साइज़ गाइड और ब्रांड अनुवादक",
+    "unstitchedSpecTitle": "अनस्टिच्ड कपड़ा लंबाई (फ्री साइज़)",
+    "unstitchedSpecBody": "2.50मी टॉप • 2.50मी बॉटम • 2.25मी दुपट्टा (फ्लैट 5% GST)",
+    "stockInStock": "स्टॉक में उपलब्ध • शीघ्र डिस्पैच",
+    "stockLow": "{size} में केवल {qty} शेष",
+    "stockOut": "{size} स्टॉक में नहीं है",
+    "addToBag": "बैग में जोड़ें",
+    "addedToBag": "बैग में जोड़ा गया",
+    "notifyMe": "रीस्टॉक सूचना पाएं",
+    "notifySaved": "{size} के लिए रीस्टॉक अलर्ट दर्ज हो गया",
+    "pincodeTitle": "डिलीवरी और COD उपलब्धता जांचें",
+    "pincodePlaceholder": "6-अंक पिनकोड दर्ज करें (जैसे 302001)",
+    "pincodeCheckBtn": "जांचें",
+    "pincodeInvalid": "कृपया मान्य 6-अंकीय भारतीय पिनकोड दर्ज करें।",
+    "pincodeEdd": "अनुमानित डिलीवरी: {minDate} – {maxDate} ({carrier})",
+    "pincodeCodAllowed": "COD और रिवर्स QC उपलब्ध",
+    "pincodePartialCod": "आंशिक COD (₹{deposit} UPI अग्रिम आवश्यक)",
+    "pincodeBopis": "पिकअप और ऑल्टरेशन: {store}",
+    "componentMatrixTitle": "घटक वस्त्र पारदर्शिता मैट्रिक्स",
+    "componentMatrixSubtitle": "प्रत्येक परिधान भाग के लिए अलग फाइबर प्रतिशत, GSM, अस्तर और अपारदर्शिता विवरण।",
+    "fabricLabel": "फैब्रिक",
+    "fiberLabel": "फाइबर संरचना",
+    "liningLabel": "अस्तर",
+    "noLining": "बिना अस्तर",
+    "gsmLabel": "वज़न",
+    "opacityLabel": "अपारदर्शिता",
+    "cutLengthLabel": "कट लंबाई",
+    "craftLabel": "शिल्प / कार्य",
+    "washCareTitle": "धुलाई और देखभाल निर्देश",
+    "legalMetrologyTitle": "वैधानिक लीगल मेट्रोलॉजी और मूल विवरण",
+    "lmNetQty": "शुद्ध मात्रा",
+    "lmPackContains": "पैक सामग्री",
+    "lmOrigin": "मूल देश",
+    "lmManufacture": "निर्माण माह व वर्ष",
+    "lmManufacturer": "निर्माता / पैकर",
+    "lmGstin": "विक्रेता GSTIN",
+    "lmCare": "ग्राहक सेवा",
+    "dualFitTitle": "शरीर बनाम तैयार परिधान माप गाइड",
+    "dualFitEaseNote": "शरीर के माप से +{ease} इंच अतिरिक्त बस्ट ईज़",
+    "dualFitInches": "इंच (in)",
+    "dualFitCm": "सेंटीमीटर (cm)",
+    "dualFitBodyTab": "शरीर का माप",
+    "dualFitGarmentTab": "तैयार परिधान माप",
+    "dualFitModelPrefix": "मॉडल",
+    "dualFitWears": "पहना हुआ साइज़",
+    "dualFitTranslatorTitle": "क्रॉस-ब्रांड भारतीय फिट अनुवादक",
+    "completeLookTitle": "लुक पूरा करें",
+    "similarStylesTitle": "आपके साइज़ में समान परिधान",
+    "simulateSseLabel": "QA लाइव स्टॉक डेमो",
+    "simulateSseBtn": "-1 स्टॉक SSE सिमुलेट करें",
+    "close": "बंद करें"
+  },
+  "dpdp": {
+    "title": "आपकी डेटा और गोपनीयता पसंद (DPDP नियम 2025)",
+    "subtitle": "प्रत्येक उद्देश्य अलग-अलग प्रस्तुत है। गैर-आवश्यक विकल्प डिफ़ॉल्ट रूप से अचयनित हैं और कभी भी बदले जा सकते हैं।",
+    "purposes": {
+      "ORDER_FULFILMENT": {
+        "label": "ऑर्डर पूर्ति और डिलीवरी अपडेट",
+        "desc": "केवल ऑर्डर देने या डिलीवरी जांचने के लिए आवश्यक।"
+      },
+      "ANALYTICS_ENGAGEMENT": {
+        "label": "उत्पाद सहभागिता विश्लेषण",
+        "desc": "sendBeacon के माध्यम से सक्रिय समय, ज़ूम और शेयर टेलीमेट्री की अनुमति देता है।"
+      },
+      "MARKETING_WHATSAPP": {
+        "label": "WhatsApp एटेलियर लुकबुक",
+        "desc": "Meta INR WhatsApp पर रीस्टॉक और मौसमी शिल्प अपडेट।"
+      },
+      "MARKETING_EMAIL": {
+        "label": "ईमेल शिल्प पत्रिका",
+        "desc": "चंदेरी और जयपुर एटेलियर के नए संग्रह की जानकारी।"
+      },
+      "AD_PERSONALIZATION": {
+        "label": "विज्ञापन वैयक्तिकरण",
+        "desc": "Consent Mode v2 और Meta CAPI अभियान मापन।"
+      }
+    },
+    "essentialOnly": "केवल आवश्यक",
+    "savePreferences": "चयन सहेजें",
+    "acceptAll": "सभी स्वीकार करें",
+    "reopenTrigger": "गोपनीयता विकल्प"
+  },
+  "aboutUs": {
+    "overline": "जयपुर विरासत और शिल्प प्रामाणिकता",
+    "title": "हस्तनिर्मित भारतीय कॉउचर, वस्त्र ईमानदारी पर आधारित",
+    "subtitle": "हैंडलूम चंदेरी और लखनऊ की चिकनकारी से लेकर जयपुर के ब्लॉक प्रिंट तक, हर परिधान प्रमाणित बैच और स्पष्ट फाइबर विवरण के साथ आता है।",
+    "campaignLabel": "सत्यापित हैंगटैग बैच",
+    "campaignDefault": "जयपुर एटेलियर स्टोरफ्रंट",
+    "verifiedAuthenticityTitle": "सत्यापित एटेलियर प्रामाणिकता",
+    "verifiedBatchLabel": "बैच कोड",
+    "verifiedOriginLabel": "मूल केंद्र",
+    "pillarsTitle": "एटेलियर शिल्प स्तंभ",
+    "pillarOneTitle": "वस्त्र घटक पारदर्शिता",
+    "pillarOneBody": "हर कुर्ता, बॉटम और दुपट्टे के लिए फाइबर प्रतिशत, GSM, अस्तर और अपारदर्शिता स्कोर का स्पष्ट विवरण।",
+    "pillarTwoTitle": "दोहरा भारतीय साइज़",
+    "pillarTwoBody": "30/XS से 46/4XL तक +2.5 इंच चेस्ट ईज़ और अनस्टिच्ड 2.5 मी. लंबाई के साथ।",
+    "heritageHeading": "हमारी जयपुर और करघा विरासत",
+    "heritageBody": "जौहरी क्राफ्ट एन्क्लेव, जयपुर में स्थापित पेटल्स एंड कंपनी सीधे चंदेरी के बुनकरों, सांगानेर के ब्लॉक प्रिंटर और लखनऊ के चिकनकारी कारीगरों के साथ काम करती है।",
+    "weavesHeading": "बुनाई और शिल्प प्रामाणिकता प्रदर्शनी",
+    "weaves": [
+      {
+        "name": "हैंडलूम चंदेरी सिल्क-कॉटन",
+        "origin": "मध्य प्रदेश और जयपुर",
+        "detail": "हल्का सिल्क ताना और सांस लेने योग्य कॉटन बाना (95 GSM, कॉटन मलमल अस्तर के साथ 4/5 अपारदर्शिता)।"
+      },
+      {
+        "name": "मलमल पर लखनवी चिकनकारी",
+        "origin": "लखनऊ कारीगर समूह",
+        "detail": "100% कॉटन मलमल पर पारंपरिक बखिया और फंदा हाथ की कढ़ाई।"
+      },
+      {
+        "name": "जयपुर सांगानेर हैंडब्लॉक",
+        "origin": "सांगानेर, राजस्थान",
+        "detail": "2.50 मी. टॉप + 2.50 मी. बॉटम + 2.25 मी. दुपट्टा अनस्टिच्ड पैक (फ्लैट 5% GST)।"
+      },
+      {
+        "name": "एटेलियर गोटा पत्ती और ज़री",
+        "origin": "जयपुर और बनारस",
+        "detail": "त्वचा की सुरक्षा के लिए अंदर की सिलाई पर मुलायम फिनिश के साथ उत्सव बॉर्डर।"
+      }
+    ],
+    "washCareHeading": "परिधान धुलाई और देखभाल नियम",
+    "washCareTips": [
+      "हैंडलूम चंदेरी और ज़री: केवल ड्राई क्लीन या हल्का ठंडा पानी; रेशम को कभी मरोड़ें नहीं।",
+      "कॉटन मलमल और ब्लॉक प्रिंट: उल्टा करके हल्के लिक्विड से ठंडे पानी में धोएं और छाया में सुखाएं।",
+      "प्रेस और भंडारण: कम तापमान पर उल्टी तरफ से स्टीम प्रेस करें और सूती मलमल में लपेटकर रखें।"
+    ],
+    "whatsappCtaLabel": "WhatsApp पर जयपुर एटेलियर स्टाइलिस्ट से बात करें",
+    "shopNewArrivalsHeading": "नया हस्तनिर्मित संग्रह",
+    "browseAllCta": "पूरा संग्रह देखें",
+    "backHome": "स्टोरफ्रंट पर वापस जाएं"
+  },
+  "notFound": {
+    "title": "पृष्ठ उपलब्ध नहीं है",
+    "body": "आपके द्वारा खोजा गया संग्रह या पृष्ठ उपलब्ध नहीं है।",
+    "backHome": "मुख्य पृष्ठ पर लौटें"
+  },
+  "auth": {
+    "modalTitle": "साइन इन करें या नया खाता बनाएं",
+    "modalSubtitle": "बैग, विश-लिस्ट, पतों और DPDP गोपनीयता अधिकारों के लिए एक मुख्य खाता (PNC-ACC-XXXXXX)।",
+    "tabEmail": "ईमेल + पासवर्ड",
+    "tabOtp": "+91 मोबाइल OTP",
+    "signInMode": "साइन इन",
+    "signUpMode": "नया खाता",
+    "fullNameLabel": "पूरा नाम",
+    "emailLabel": "ईमेल पता",
+    "passwordLabel": "पासवर्ड (न्यूनतम 8 अक्षर)",
+    "verifyCodeLabel": "6-अंकीय सत्यापन कोड",
+    "sendVerificationNote": "मॉक डेमो कोड: 123456 (सत्यापित ईमेल ऑनबोर्डिंग सिमुलेशन)।",
+    "emailLoginBtn": "ईमेल से साइन इन करें",
+    "emailRegisterBtn": "सत्यापित खाता बनाएं",
+    "phoneLabel": "+91 मोबाइल नंबर (10 अंक)",
+    "channelSms": "SMS OTP",
+    "channelWhatsApp": "WhatsApp OTP",
+    "sendOtpBtn": "6-अंकीय OTP भेजें",
+    "otpInputLabel": "6-अंकीय OTP दर्ज करें (डेमो: 123456)",
+    "verifyOtpBtn": "सत्यापित करें और साइन इन करें",
+    "resendIn": "{seconds} सेकंड में OTP पुनः भेजें",
+    "resendReady": "अब OTP पुनः भेजें",
+    "mergedBanner": "{accountCode} में साइन इन सफल। {cartCount} बैग आइटम और {wishlistCount} विश-लिस्ट शैली मर्ज हो गईं।",
+    "invalidEmail": "कृपया मान्य ईमेल और कम से कम 8 अक्षरों का पासवर्ड दर्ज करें।",
+    "invalidPhone": "कृपया मान्य 10-अंकीय भारतीय मोबाइल नंबर दर्ज करें।",
+    "invalidOtp": "कृपया मान्य 6-अंकीय OTP दर्ज करें।",
+    "close": "बंद करें"
+  },
+  "account": {
+    "pageTitle": "मेरा पेटल्स खाता",
+    "guestTitle": "अपने एटेलियर खाते को प्रबंधित करने के लिए साइन इन करें",
+    "guestSubtitle": "सहेजे गए पते, ऑर्डर GST चालान, विश-लिस्ट और DPDP 2025 गोपनीयता अधिकार देखें।",
+    "openLoginBtn": "साइन इन / +91 OTP",
+    "canonicalIdLabel": "खाता आईडी",
+    "storeCreditLabel": "स्टोर क्रेडिट शेष",
+    "signOutBtn": "साइन आउट",
+    "tabs": {
+      "profile": "प्रोफ़ाइल",
+      "wishlist": "विश-लिस्ट",
+      "addresses": "पते",
+      "orders": "ऑर्डर और चालान",
+      "privacy": "गोपनीयता और DPDP",
+      "returns": "रिटर्न और एक्सचेंज"
+    },
+    "profile": {
+      "heading": "प्रोफ़ाइल और फिट प्राथमिकताएं",
+      "verifiedBadge": "सत्यापित",
+      "unverifiedBadge": "सत्यापन लंबित",
+      "emailLabel": "ईमेल",
+      "phoneLabel": "मोबाइल",
+      "fullNameLabel": "पूरा नाम",
+      "preferredSizeLabel": "पसंदीदा भारतीय साइज़",
+      "preferredLocaleLabel": "पसंदीदा भाषा",
+      "saveBtn": "प्राथमिकताएं सहेजें",
+      "savedToast": "प्रोफ़ाइल प्राथमिकताएं अपडेट हो गईं।"
+    },
+    "wishlist": {
+      "heading": "सहेजी गई विश-लिस्ट",
+      "empty": "आपकी विश-लिस्ट खाली है। चंदेरी सूट और हस्तनिर्मित परिधान देखें।",
+      "exploreBtn": "संग्रह देखें",
+      "moveToBagBtn": "बैग में जोड़ें",
+      "movedToast": "पसंदीदा उपलब्ध साइज़ में बैग में जोड़ा गया।",
+      "removeBtn": "हटाएं"
+    },
+    "addresses": {
+      "heading": "सहेजे गए शिपिंग और बिलिंग पते",
+      "addNewBtn": "नया पता जोड़ें",
+      "editBtn": "संपादित करें",
+      "deleteBtn": "हटाएं",
+      "defaultShippingBadge": "डिफ़ॉल्ट शिपिंग",
+      "defaultBillingBadge": "डिफ़ॉल्ट बिलिंग",
+      "setShippingBtn": "डिफ़ॉल्ट शिपिंग चुनें",
+      "setBillingBtn": "डिफ़ॉल्ट बिलिंग चुनें",
+      "labelField": "पते का प्रकार",
+      "recipientField": "प्राप्तकर्ता का पूरा नाम",
+      "phoneField": "मोबाइल (+91XXXXXXXXXX)",
+      "line1Field": "मकान / सड़क पता",
+      "line2Field": "क्षेत्र / अपार्टमेंट (वैकल्पिक)",
+      "landmarkField": "लैंडमार्क (वैकल्पिक)",
+      "cityField": "शहर",
+      "stateNameField": "राज्य का नाम",
+      "stateCodeField": "2-अंकीय GST राज्य कोड",
+      "pincodeField": "6-अंकीय पिनकोड",
+      "checkPinBtn": "डिलीवरी जांचें",
+      "defaultShippingCheck": "डिफ़ॉल्ट शिपिंग पते के रूप में सेट करें",
+      "defaultBillingCheck": "डिफ़ॉल्ट बिलिंग पते के रूप में सेट करें",
+      "saveAddressBtn": "पता सहेजें",
+      "cancelBtn": "रद्द करें"
+    },
+    "orders": {
+      "heading": "ऑर्डर इतिहास और GST चालान",
+      "empty": "अभी तक कोई ऑर्डर नहीं दिया गया है।",
+      "orderLabel": "ऑर्डर",
+      "placedOn": "तारीख",
+      "totalLabel": "कुल राशि",
+      "paymentModeLabel": "भुगतान माध्यम",
+      "finalSaleFlag": "NORETURN5 फ़ाइनल-सेल प्रोमो",
+      "viewInvoiceBtn": "GST टैक्स चालान देखें",
+      "invoiceTitle": "टैक्स चालान (GST 2.0 मानक)",
+      "printInvoiceBtn": "चालान प्रिंट / PDF सहेजें",
+      "sellerLabel": "विक्रेता और मूल स्थान",
+      "sellerGstinLabel": "विक्रेता GSTIN",
+      "buyerGstinLabel": "खरीदार GSTIN",
+      "placeOfSupplyLabel": "आपूर्ति स्थान राज्य कोड",
+      "hsnCol": "HSN",
+      "taxableCol": "कर योग्य",
+      "gstRateCol": "GST %",
+      "cgstSgstCol": "CGST + SGST",
+      "igstCol": "IGST",
+      "totalCol": "कुल (कर सहित)",
+      "close": "बंद करें",
+      "steps": {
+        "confirmed": "पुष्ट",
+        "packed": "पैक",
+        "inTransit": "रास्ते में",
+        "delivered": "डिलीवर"
+      },
+      "requestReturnBtn": "रिटर्न / एक्सचेंज अनुरोध"
+    },
+    "privacy": {
+      "heading": "DPDP नियम 2025 — गोपनीयता और डेटा अधिकार",
+      "subtitle": "अलग-अलग उद्देश्य सहमतियां प्रबंधित करें और एक्सेस, सुधार, विलोपन या शिकायत अनुरोध दर्ज करें।",
+      "backToAccount": "खाते पर वापस जाएं",
+      "consentHeading": "पृथक सहमति विकल्प",
+      "saveConsentsBtn": "गोपनीयता सहमति सहेजें",
+      "savedConsentsToast": "गोपनीयता सहमति रिकॉर्ड अपडेट हो गया।",
+      "dprHeading": "डेटा प्रिंसिपल अधिकार अनुरोध दर्ज करें",
+      "dprSlaNote": "वैधानिक SLA: 48 घंटे में पावती • DPDP नियम 2025 के तहत 30 दिनों में समाधान।",
+      "dprTypeLabel": "अनुरोध का प्रकार",
+      "dprDetailsLabel": "विवरण (न्यूनतम 5 अक्षर)",
+      "dprSubmitBtn": "DPDP अनुरोध सबमिट करें",
+      "dprSubmittedToast": "डेटा प्रिंसिपल अनुरोध दर्ज कर लिया गया।",
+      "dprHistoryHeading": "सबमिट किए गए DPDP अनुरोध",
+      "dprEmpty": "इस सत्र में कोई DPDP अनुरोध दर्ज नहीं हुआ है।",
+      "types": {
+        "ACCESS": "ACCESS — व्यक्तिगत डेटा और सहमति लॉग की प्रति",
+        "CORRECTION": "CORRECTION — खाता प्रोफ़ाइल विवरण में सुधार",
+        "ERASURE": "ERASURE — गैर-वैधानिक डेटा का विलोपन / गुमनामीकरण",
+        "GRIEVANCE": "GRIEVANCE — DPO को गोपनीयता शिकायत भेजें",
+        "NOMINATION": "NOMINATION — प्रतिनिधि नामित करें"
+      }
+    }
+  },
+  "cartDrawer": {
+    "title": "आपका एटेलियर बैग",
+    "emptyTitle": "आपका बैग अभी खाली है",
+    "emptyBody": "चंदेरी सिल्क सूट, चिकनकारी कुर्ता और जयपुर क्रॉफ्ट सेट देखें।",
+    "browseBtn": "नया संग्रह देखें",
+    "freeShippingUnlocked": "निःशुल्क घरेलू शिपिंग अनलॉक (₹1,499 से अधिक ऑर्डर)",
+    "freeShippingRemaining": "निःशुल्क घरेलू शिपिंग के लिए {amount} और जोड़ें",
+    "subtotalLabel": "अनुमानित बैग कुल (GST सहित)",
+    "zeroFeesNote": "शून्य प्लेटफ़ॉर्म या सुविधा शुल्क • GST 2.0 प्रति पीस गणना",
+    "removeBtn": "हटाएं",
+    "checkoutCta": "1-क्लिक चेकआउट पर जाएं",
+    "signInPrompt": "साइन इन / खाता मर्ज",
+    "close": "बंद करें"
+  },
+  "checkout": {
+    "title": "1-क्लिक एटेलियर चेकआउट",
+    "subtitle": "सटीक GST 2.0 गणना, शून्य प्लेटफ़ॉर्म शुल्क, UPI-प्रथम भुगतान व्यवस्था।",
+    "emptyTitle": "आपका बैग खाली है",
+    "emptyCta": "संग्रह पर वापस जाएं",
+    "guestAuthBanner": "गेस्ट के रूप में खरीदारी — सहेजे गए पते और स्टोर क्रेडिट के लिए साइन इन करें, या नीचे डिलीवरी पता भरें।",
+    "signInBtn": "साइन इन / +91 OTP",
+    "addressSectionTitle": "1. डिलीवरी पता और आपूर्ति स्थान",
+    "guestAddressTitle": "गेस्ट डिलीवरी पता",
+    "useSavedAddressBtn": "सहेजे गए पते का उपयोग करें",
+    "enterGuestAddressBtn": "नए गेस्ट पते पर डिलीवरी",
+    "recipientLabel": "प्राप्तकर्ता का पूरा नाम",
+    "phoneLabel": "+91 मोबाइल नंबर",
+    "line1Label": "पता पंक्ति 1",
+    "cityLabel": "शहर",
+    "stateCodeLabel": "GST राज्य",
+    "pincodeLabel": "6-अंकीय पिनकोड",
+    "buyerGstinLabel": "वैकल्पिक B2B खरीदार GSTIN (15 अंक)",
+    "promoSectionTitle": "2. कूपन, क्लोज़्ड-लूप गिफ्ट वाउचर और स्टोर क्रेडिट",
+    "couponPlaceholder": "कूपन दर्ज करें (WELCOME10 या NORETURN5)",
+    "applyCouponBtn": "लागू करें",
+    "clearCouponBtn": "हटाएं",
+    "noreturnWaiverLabel": "मैं स्पष्ट रूप से स्वीकार करती/करता हूं कि NORETURN5 कूपन फ़ाइनल सेल है और मानक 7-दिन की रिटर्न पात्रता को समाप्त करता है।",
+    "noreturnWaiverRequired": "NORETURN5 लागू करने से पहले कृपया ऊपर दिया गया फ़ाइनल-सेल स्वीकृति बॉक्स टिक करें।",
+    "voucherPlaceholder": "गिफ्ट वाउचर कोड (जैसे PETALS2000)",
+    "applyVoucherBtn": "वाउचर लागू करें",
+    "voucherNote": "क्लोज़्ड-लूप RBI साधन: वाउचर उपयोग पर शून्य GST।",
+    "storeCreditToggle": "उपलब्ध स्टोर क्रेडिट उपयोग करें ({balance})",
+    "marketPreviewTitle": "मार्केट और DDP मुद्रा पूर्वावलोकन",
+    "marketPreviewNote": "अंतर्राष्ट्रीय बाजार सांकेतिक DDP शुल्क दिखाते हैं। भारतीय UPI/COD केवल INR में सक्रिय होते हैं।",
+    "paymentSectionTitle": "3. भुगतान माध्यम (UPI इंटेंट प्रथम • शून्य अधिभार)",
+    "zeroUpiBadge": "₹0 UPI शुल्क",
+    "rtoLowBanner": "कम RTO जोखिम — कैश ऑन डिलीवरी और तत्काल UPI दोनों उपलब्ध।",
+    "rtoMediumBanner": "मध्यम RTO जोखिम — मानक COD बंद; आंशिक COD ({deposit} UPI जमा अभी + शेष डिलीवरी पर) या प्रीपेड चुनें।",
+    "rtoHighBanner": "उच्च RTO जोखिम — इस पिनकोड के लिए केवल प्रीपेड भुगतान उपलब्ध है।",
+    "methods": {
+      "UPI_INTENT": "UPI इंटेंट (GPay, PhonePe, Paytm, BHIM)",
+      "RUPAY_CC_UPI": "UPI पर RuPay क्रेडिट कार्ड",
+      "CARD_TOKEN": "टोकनयुक्त कार्ड (बिना PAN/CVV सहेजे)",
+      "NETBANKING": "नेटबैंकिंग (HDFC / ICICI / SBI / Axis)",
+      "NO_COST_EMI": "नो-कॉस्ट EMI (₹5,000 से अधिक ऑर्डर)",
+      "COD": "कैश ऑन डिलीवरी (COD)",
+      "PARTIAL_COD": "आंशिक COD (अग्रिम UPI जमा + शेष डिलीवरी पर)",
+      "APPLE_PAY": "अंतर्राष्ट्रीय एक्सप्रेस (DDP कार्ड / वॉलेट)"
+    },
+    "cardTokenNote": "PCIDSS टोकन वॉल्ट: केवल मॉक टोकन और अंतिम 4 अंक सहेजे जाते हैं; वास्तविक PAN या CVV कभी सहेजा नहीं जाता।",
+    "generateCardTokenBtn": "टोकनयुक्त VISA •••• 4242 उपयोग करें",
+    "summaryTitle": "ऑर्डर और GST 2.0 सारांश",
+    "mrpTotalLabel": "कुल MRP",
+    "discountLabel": "छूट और कूपन",
+    "taxable5Label": "5% GST कर योग्य मूल्य",
+    "taxable18Label": "18% GST कर योग्य मूल्य",
+    "cgstSgstLabel": "CGST + SGST (राज्य के भीतर RJ 08)",
+    "igstLabel": "IGST (अंतर-राज्यीय आपूर्ति)",
+    "shippingLabel": "शिपिंग शुल्क",
+    "freeShipping": "निःशुल्क",
+    "platformFeeLabel": "प्लेटफ़ॉर्म / सुविधा शुल्क",
+    "voucherDeductedLabel": "क्लोज़्ड-लूप गिफ्ट वाउचर",
+    "storeCreditDeductedLabel": "स्टोर क्रेडिट लागू",
+    "ddpDutiesLabel": "सांकेतिक DDP शुल्क ({pct}%)",
+    "totalPayableLabel": "कुल देय राशि",
+    "placeOrderBtn": "ऑर्डर पूरा करें",
+    "placingOrder": "ऑर्डर की पुष्टि हो रही है...",
+    "success": {
+      "title": "धन्यवाद — आपका एटेलियर ऑर्डर पुष्ट हो गया है",
+      "orderNumberLabel": "ऑर्डर संख्या",
+      "invoiceNumberLabel": "GST चालान",
+      "paymentSummaryLabel": "भुगतान माध्यम",
+      "prepaidLabel": "अभी भुगतान",
+      "codCollectibleLabel": "डिलीवरी पर देय",
+      "finalSaleNotice": "इस ऑर्डर पर NORETURN5 फ़ाइनल-सेल शर्त दर्ज की गई है।",
+      "viewOrdersBtn": "खाते में ऑर्डर और GST चालान देखें",
+      "continueShoppingBtn": "खरीदारी जारी रखें"
+    }
+  },
+  "legal": {
+    "effectiveLabel": "प्रभावी तिथि: 15 दिसंबर 2026",
+    "breadcrumbHome": "होम",
+    "terms": {
+      "title": "बिक्री के नियम एवं शर्तें",
+      "subtitle": "पेटल्स एंड कंपनी (जयपुर एटेलियर) से किए गए ऑर्डर पर लागू पारदर्शी अनुबंध शर्तें।",
+      "sections": [
+        {
+          "heading": "1. विक्रेता विवरण और GST अनुपालन",
+          "body": "सभी घरेलू ऑर्डर पेटल्स एंड कंपनी एटेलियर प्रा. लि., जौहरी क्राफ्ट एन्क्लेव, सी-स्कीम, जयपुर 302001 (GSTIN: 08AAACP2710K1Z5) द्वारा भेजे जाते हैं। अधिसूचना 9/2025-CT(R) के तहत प्रत्येक पीस पर छूट के बाद GST की गणना होती है।"
+        },
+        {
+          "heading": "2. मूल्य निर्धारण, भारतीय साइज़ और वस्त्र पारदर्शिता",
+          "body": "प्रत्येक उत्पाद पृष्ठ पर फाइबर प्रतिशत, GSM, अस्तर, अपारदर्शिता स्कोर और छूट होने पर पिछले 30 दिनों का न्यूनतम मूल्य दिखाया जाता है।"
+        },
+        {
+          "heading": "3. फ़ाइनल-सेल प्रोमो कूपन (NORETURN5)",
+          "body": "NORETURN5 जैसे फ़ाइनल-सेल कोड लागू करने के लिए चेकआउट पर बिना पहले से टिक किए स्पष्ट सहमति बॉक्स चुनना अनिवार्य है।"
+        }
+      ]
+    },
+    "returns": {
+      "title": "रिटर्न, एक्सचेंज और डोरस्टेप QC नीति",
+      "subtitle": "डिलीवरी के 7 दिनों के भीतर आसान रिटर्न और हैंगटैग सत्यापन नियम।",
+      "sections": [
+        {
+          "heading": "1. 7-दिन की रिटर्न अवधि और टैम्पर-एविडेंट हैंगटैग",
+          "body": "बिना पहने, बिना धोए और मूल सीरियल हैंगटैग लगे भारतीय परिधान डिलीवरी के 7 दिनों के भीतर साइज़ एक्सचेंज या रिफंड के पात्र हैं।"
+        },
+        {
+          "heading": "2. डिस्पैच पूर्व रद्दीकरण और अनस्टिच्ड अपवाद",
+          "body": "डिस्पैच से पहले ऑर्डर रद्द किए जा सकते हैं। सिले हुए या कटे हुए अनस्टिच्ड सूट तथा NORETURN5 फ़ाइनल-सेल आइटम रिटर्न योग्य नहीं हैं (दोषपूर्ण उत्पाद को छोड़कर)।"
+        },
+        {
+          "heading": "3. हैंड-इन-हैंड एक्सचेंज",
+          "body": "चयनित पिनकोड पर कूरियर द्वारा डोरस्टेप QC जांच के बाद तुरंत एक्सचेंज सुविधा उपलब्ध है।"
+        }
+      ]
+    },
+    "shipping": {
+      "title": "घरेलू और अंतर्राष्ट्रीय DDP शिपिंग नीति",
+      "subtitle": "₹1,499 से अधिक पर निःशुल्क घरेलू डिलीवरी, शून्य छिपे शुल्क और CSB-V निर्यात।",
+      "sections": [
+        {
+          "heading": "1. घरेलू शिपिंग शुल्क और डिस्पैच समय",
+          "body": "₹1,499 या उससे अधिक के ऑर्डर पर निःशुल्क शिपिंग; कम राशि पर ₹99 फ्लैट शुल्क। जयपुर या बेंगलुरु हब से 24–48 कार्य घंटों में डिस्पैच।"
+        },
+        {
+          "heading": "2. कैश ऑन डिलीवरी और आंशिक COD",
+          "body": "कम जोखिम पिनकोड पर COD मुफ्त है। मध्यम जोखिम पर आंशिक COD (₹250–₹500 अग्रिम UPI जमा) लागू होता है।"
+        },
+        {
+          "heading": "3. अंतर्राष्ट्रीय CSB-V निर्यात",
+          "body": "US, UK, UAE, सिंगापुर, ऑस्ट्रेलिया और कनाडा के ऑर्डर LUT के अंतर्गत 0% IGST और पारदर्शी DDP शुल्क के साथ भेजे जाते हैं।"
+        }
+      ]
+    },
+    "privacyNotice": {
+      "title": "DPDP नियम 2025 — सरल गोपनीयता सूचना (नियम 3)",
+      "subtitle": "पृथक उद्देश्यों, डेटा सुरक्षा और डेटा प्रिंसिपल अधिकारों की स्पष्ट जानकारी।",
+      "sections": [
+        {
+          "heading": "1. उद्देश्य पृथक्करण",
+          "body": "ऑर्डर पूर्ति, प्रथम-पक्ष उत्पाद एनालिटिक्स (ANALYTICS_ENGAGEMENT), WhatsApp लुकबुक, ईमेल जर्नल और विज्ञापन वैयक्तिकरण प्रत्येक के लिए अलग सहमति ली जाती है।"
+        },
+        {
+          "heading": "2. सहमति वापसी",
+          "body": "सभी गैर-अनिवार्य टॉगल शुरुआत में अनटिक रहते हैं और आप कभी भी गोपनीयता पेज से सहमति वापस ले सकते हैं।"
+        },
+        {
+          "heading": "3. डेटा संरक्षण अधिकारी (DPO)",
+          "body": "सभी DPDP अनुरोध 48 घंटे में स्वीकार और 30 दिनों में निस्तारित किए जाते हैं। संपर्क: dpo@petalsandcompany.in।"
+        }
+      ]
+    },
+    "ccpa": {
+      "title": "वार्षिक CCPA डार्क पैटर्न स्व-ऑडिट प्रमाणपत्र",
+      "subtitle": "CCPA दिशानिर्देशों के सभी 13 निषिद्ध डार्क पैटर्न के विरुद्ध स्व-प्रमाणित अनुपालन।",
+      "sections": [
+        {
+          "heading": "1. UI सुरक्षा मानक",
+          "body": "कोई झूठा टाइमर नहीं, कोई बास्केट स्नीकिंग नहीं, कोई पहले से टिक किया हुआ NORETURN5 बॉक्स नहीं, और ₹0 छिपे शुल्क।"
+        },
+        {
+          "heading": "2. शिकायत अधिकारी और समय-सीमा",
+          "body": "शिकायत अधिकारी: कविता राठौड़ • ईमेल: grievance@petalsandcompany.in • हेल्पलाइन: +91-141-4002710 (48 घंटे में पावती, 1 माह में निस्तारण)।"
+        },
+        {
+          "heading": "3. राष्ट्रीय उपभोक्ता हेल्पलाइन (NCH)",
+          "body": "उपभोक्ता 1915 पर कॉल कर सकते हैं या consumerhelpline.gov.in पर शिकायत दर्ज कर सकते हैं।"
+        }
+      ]
+    }
+  },
+  "customerCare": {
+    "triggerLabel": "पेटल्स केयर",
+    "drawerTitle": "पेटल्स कंसीर्ज और हाइब्रिड केयर",
+    "aiDisclosureBadge": "पेटल्स वर्चुअल स्टाइलिस्ट (AI)",
+    "aiGreeting": "नमस्ते! मैं पेटल्स वर्चुअल स्टाइलिस्ट (AI) हूं — मैं केवल सत्यापित उत्पाद विवरण, भारतीय साइज़ और पिनकोड नियम साझा करता हूं। मैं रिफंड या छूट स्वीकृत नहीं कर सकता।",
+    "presetsHeading": "त्वरित उत्तर (Zapier प्री-सेट)",
+    "aiInputPlaceholder": "चंदेरी कपड़ा, Biba/Libas साइज़ या 6-अंकीय पिनकोड पूछें...",
+    "sendBtn": "भेजें",
+    "sendingLabel": "सत्यापित एटेलियर डेटा जांच रहे हैं...",
+    "escalationNotice": "विशेषज्ञ सहायता चाहिए? इस विषय के लिए पेटल्स केयर टीम की सीधी समीक्षा आवश्यक है।",
+    "escalateBtn": "पेटल्स केयर टीम से बात करें",
+    "guestContactLabel": "गेस्ट ईमेल या +91 मोबाइल नंबर (कॉल/उत्तर के लिए आवश्यक)",
+    "guestContactPlaceholder": "ananya@example.in या +919829012345",
+    "guestContactError": "एस्केलेट करने से पहले मान्य ईमेल या 10-अंकीय +91 नंबर दर्ज करें।",
+    "escalatedSuccess": "पेटल्स केयर टीम के लिए टिकट दर्ज हो गया ({ref})। हमारे जयपुर विशेषज्ञ शीघ्र संपर्क करेंगे।",
+    "citationsLabel": "स्रोत",
+    "toolsLabel": "रीड-ओनली टूल्स",
+    "close": "बंद करें"
+  },
+  "returnsPortal": {
+    "pageTitle": "रिटर्न और एक्सचेंज पोर्टल",
+    "pageSubtitle": "पारदर्शी 3-चरणीय पूर्व-T&C सत्यापन ताकि सही और तेज़ पिकअप सुनिश्चित हो सके।",
+    "signInRequiredTitle": "रिटर्न अनुरोध के लिए साइन इन आवश्यक है",
+    "signInRequiredBody": "सभी रिटर्न और एक्सचेंज अनुरोध आपके पेटल्स खाता ID (PNC-ACC-XXXXXX) और ऑर्डर स्वामित्व से सत्यापित होते हैं।",
+    "signInCta": "साइन इन / +91 OTP",
+    "steps": {
+      "screenA": "1. पात्रता जांच",
+      "screenB": "2. रिटर्न नियम और T&C",
+      "screenC": "3. प्रमाण और समाधान"
+    },
+    "screenA": {
+      "heading": "स्क्रीन A — डिलीवर परिधान चुनें और पात्रता जांचें",
+      "selectItemLabel": "ऑर्डर आइटम",
+      "noOrders": "इस खाते में कोई डिलीवर आइटम नहीं मिला।",
+      "checkEligibilityBtn": "रिटर्न पात्रता जांचें",
+      "blockedTitle": "ऑनलाइन रिटर्न के लिए अपात्र",
+      "windowEndsLabel": "रिटर्न अंतिम तिथि",
+      "eligibleContinueBtn": "नियम एवं शर्तें देखें (स्क्रीन B)"
+    },
+    "screenB": {
+      "heading": "स्क्रीन B — रिटर्न एवं एक्सचेंज नियम और शर्तें",
+      "versionLabel": "नियम संस्करण",
+      "consentLabel": "मैं स्पष्ट रूप से पुष्टि करती/करता हूं कि परिधान बिना पहने, बिना धोए और साबुत हैंगटैग के साथ है, और मैं ऊपर दिए गए नियम स्वीकार करती/करता हूं।",
+      "consentRequiredError": "फोटो अपलोड करने से पहले कृपया स्पष्ट सहमति बॉक्स टिक करें।",
+      "backBtn": "आइटम चयन पर वापस",
+      "proceedBtn": "शर्तें स्वीकार करें और फोटो अपलोड करें (स्क्रीन C)"
+    },
+    "screenC": {
+      "heading": "स्क्रीन C — प्रमाण फोटो और समाधान चयन",
+      "reasonLabel": "रिटर्न / एक्सचेंज का कारण",
+      "reasons": {
+        "SIZE_ISSUE": "साइज़ फिट समस्या",
+        "DEFECTIVE": "निर्माण दोष / दाग / सिलाई समस्या",
+        "WRONG_PRODUCT": "गलत उत्पाद / गलत साइज़ प्राप्त हुआ",
+        "FABRIC_COLOR_MISMATCH": "कपड़ा / रंग अपेक्षा से भिन्न"
+      },
+      "noteLabel": "अतिरिक्त टिप्पणी (वैकल्पिक)",
+      "notePlaceholder": "फिट या समस्या का विवरण साझा करें...",
+      "proofHeading": "परिधान प्रमाण फोटो अपलोड करें (JPEG / PNG / WebP, अधिकतम 5 MB)",
+      "slot1Label": "1. पूरा फ्रंट परिधान (अनिवार्य)",
+      "slot2Label": "2. साबुत ब्रांड टैग / बारकोड (अनिवार्य)",
+      "slot3RequiredLabel": "3. दोष या गलत आइटम का क्लोज़-अप (इस कारण के लिए अनिवार्य)",
+      "slot3OptionalLabel": "3. वैकल्पिक क्लोज़-अप फोटो",
+      "qaAttachSamplesBtn": "मॉक QA: नमूना प्रमाण फोटो जोड़ें",
+      "invalidFileError": "केवल 5 MB तक की JPEG, PNG या WebP छवियां मान्य हैं।",
+      "resolutionHeading": "समाधान विकल्प चुनें",
+      "handInHandBadge": "डोरस्टेप हैंड-इन-हैंड एक्सचेंज उपलब्ध",
+      "resolutions": {
+        "SIZE_EXCHANGE": "साइज़ एक्सचेंज (उपलब्ध भारतीय साइज़ चुनें)",
+        "REFUND_SOURCE": "मूल प्रीपेड माध्यम (UPI / कार्ड) में रिफंड",
+        "REFUND_COD_PAYOUT": "COD बैंक / UPI पेआउट लिंक",
+        "INSTANT_STORE_CREDIT": "तत्काल एटेलियर स्टोर क्रेडिट"
+      },
+      "exchangeSizeLabel": "नया भारतीय साइज़ चुनें",
+      "exchangeDisabledCurrent": "वर्तमान",
+      "exchangeDisabledOos": "स्टॉक समाप्त",
+      "exchangeRequiredError": "साइज़ एक्सचेंज के लिए कृपया उपलब्ध नया साइज़ चुनें।",
+      "proofMissingError": "सबमिट करने से पहले सभी अनिवार्य प्रमाण फोटो अपलोड करें।",
+      "backBtn": "नियमों पर वापस",
+      "submitBtn": "रिटर्न अनुरोध सबमिट करें",
+      "submittingBtn": "अनुरोध सबमिट हो रहा है..."
+    },
+    "submittedBanner": "अनुरोध सबमिट हो गया ({status})। पिकअप शेड्यूल करने से पहले पेटल्स केयर टीम आपके प्रमाण फोटो और ऑर्डर इतिहास की जांच करेगी।",
+    "trackerHeading": "मेरे रिटर्न और एक्सचेंज",
+    "trackerEmpty": "अभी तक कोई रिटर्न या एक्सचेंज अनुरोध सबमिट नहीं हुआ है।"
+  }
+}

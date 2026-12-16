@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" fill="none">
+  <rect width="400" height="500" fill="#F3EFE6"/>
+  <rect x="24" y="24" width="352" height="452" stroke="#DDD7C9" stroke-width="1.5"/>
+  <path d="M150 118L200 100L250 118L276 218L246 226L240 184L248 395H152L160 184L154 226L124 218L150 118Z" fill="#066E73"/>
+  <circle cx="180" cy="180" r="6" fill="#FAF8F2"/>
+  <circle cx="200" cy="196" r="6" fill="#FAF8F2"/>
+  <circle cx="220" cy="180" r="6" fill="#FAF8F2"/>
+  <circle cx="200" cy="164" r="6" fill="#FAF8F2"/>
+  <text x="200" y="438" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#112F2C">Jaipur Bandhani Silk Set</text>
+</svg>

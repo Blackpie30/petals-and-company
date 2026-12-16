@@ -1,0 +1,124 @@
+/* src/app/tokens.css — Petals and Company Combination #271 Production Design System (Tailwind CSS v4) */
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+}
+
+@theme {
+  /* === Pillar 1: 60% Canvas & Surface Helpers (CIELAB Chroma C* < 5 for textile fidelity) === */
+  --color-canvas: #FAF8F2;           /* Warm Silk Ivory (L*=97.6, C*=3.1) — primary page background */
+  --color-surface-card: #F3EFE6;     /* Soft Chanderi Alabaster — PLP card frame, summary boxes */
+  --color-surface-elevated: #FFFFFF; /* Pure White — modals, drawers, inputs, packshot backdrops */
+  --color-surface-shimmer: #EDE8DC;  /* Skeleton shimmer surface */
+  --color-border-hairline: #DDD7C9;  /* Decorative card/section dividers */
+  --color-border-input: #76827F;     /* Interactive form borders (3.98:1 on #FFF, 3.75:1 on #FAF8F2) */
+
+  /* === Pillar 1: 30% Structural Brand Identity (Exact Sanzo Wada Combination #271) === */
+  --color-brand-anchor: #112F2C;         /* Deep Slate Green — nav, H1-H3, active size pill, footer bg */
+  --color-brand-anchor-hover: #1B4742;   /* Dark hover elevation */
+  --color-brand-cobalt: #96D1AA;         /* Cobalt Green — announcement ribbon, dark-footer links */
+  --color-brand-teal: #099197;           /* Green Blue — icons, focus rings, active tab border (SC 1.4.11) */
+  --color-brand-teal-link: #066E73;      /* Accessible inline text link derivative (5.67:1 AA on canvas) */
+  --color-brand-teal-link-hover: #045559;
+  --color-brand-teal-tint: #E6F5F5;      /* Info chips, craft provenance badges */
+
+  /* === Pillar 1: 10% Protected Conversion Accent (Exact Sanzo Wada Combination #271) === */
+  --color-cta-primary: #B71F57;      /* Pomegranite Purple — Add to Bag, Buy Now, Proceed to Pay */
+  --color-cta-hover: #961645;        /* Hover state (8.41:1 AAA white text) */
+  --color-cta-active: #7A1037;       /* Active pressed state (10.73:1 AAA white text) */
+  --color-cta-tint: #FCEBF1;         /* Soft Rani tint for promo coupon pills */
+
+  /* === Pillar 1: Typography Ink & Admin Semantic States === */
+  --color-ink-heading: #112F2C;      /* 13.48:1 AAA on canvas */
+  --color-ink-body: #243533;         /* 12.12:1 AAA on canvas */
+  --color-ink-muted: #4C5E5C;        /* 6.46:1 AA — MRP strikethrough, SKU, wash care */
+  --color-ink-placeholder: #5C6E6B;  /* 5.39:1 AA on #FFFFFF inputs */
+  --color-ink-inverse: #FAF8F2;      /* 13.48:1 AAA on Deep Slate Green */
+  --color-disabled-bg: #E6E2D8;
+  --color-disabled-ink: #6D7876;
+
+  --color-semantic-success: #1A7444;     /* Wada Diamine Green — In Stock, Pincode Verified */
+  --color-semantic-success-bg: #E9F5EE;  /* 5.17:1 AA */
+  --color-semantic-warning-ink: #6E4E00; /* Admin warning ink (7.05:1 AAA on #FFF6D6, 6.15:1 AA on #FBE6A0) */
+  --color-semantic-warning-bg: #FBE6A0;  /* Wada Naples Yellow — Low Stock ("Only 2 left in 34/M") */
+  --color-semantic-warning-border: #B88A16;
+  --color-semantic-cliff-bg: #FFF6D6;    /* Admin Excel GST Pricing Cliff warning surface */
+  --color-semantic-error: #A62C37;       /* Wada Carmine Red — Validation / Unserviceable Pincode */
+  --color-semantic-error-bg: #FBECEE;    /* 6.04:1 AA */
+
+  /* === Pillar 2: Multi-Script Typography === */
+  --font-display: var(--font-playfair, "Playfair Display"), var(--font-tiro-hi, "Tiro Devanagari Hindi"), Georgia, serif;
+  --font-sans: var(--font-jakarta, "Plus Jakarta Sans"), var(--font-noto-hi, "Noto Sans Devanagari"), var(--font-inter, "Inter"), system-ui, sans-serif;
+  --font-price: var(--font-inter, "Inter"), var(--font-jakarta, "Plus Jakarta Sans"), system-ui, sans-serif;
+
+  /* === Pillar 3: Spacing (8px Spatial Rhythm) === */
+  --spacing-1: 0.25rem;   /* 4px */
+  --spacing-2: 0.5rem;    /* 8px */
+  --spacing-3: 0.75rem;   /* 12px */
+  --spacing-4: 1rem;      /* 16px */
+  --spacing-5: 1.25rem;   /* 20px */
+  --spacing-6: 1.5rem;    /* 24px */
+  --spacing-8: 2rem;      /* 32px */
+  --spacing-12: 3rem;     /* 48px */
+  --spacing-16: 4rem;     /* 64px */
+  --spacing-24: 6rem;     /* 96px */
+
+  /* === Pillar 4: Corner-Radius (Tailored Luxury Sharpness) === */
+  --radius-none: 0px;
+  --radius-sm: 4px;       /* Product cards, primary buttons, form inputs */
+  --radius-md: 8px;       /* Modals, drawers, Admin KPI cards, Component Textile Matrix */
+  --radius-pill: 9999px;  /* Category Toggle pills, Indian Size Pills, Status Badges */
+
+  /* === Pillar 5: Warm Pine-Tinted Elevations === */
+  --shadow-card-hover: 0 8px 24px -4px rgba(17, 47, 44, 0.08);
+  --shadow-sticky-bar: 0 -4px 16px rgba(17, 47, 44, 0.08);
+  --shadow-drawer: -8px 0 32px rgba(17, 47, 44, 0.14);
+  --shadow-modal: 0 20px 48px -8px rgba(17, 47, 44, 0.22);
+
+  /* === Pillar 8: Motion Durations & Easing === */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 350ms;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* === Pillar 7 & 8: Global Focus Ring & Tabular Indian Rupee Formatting === */
+:focus-visible {
+  outline: 2px solid var(--color-brand-teal);
+  outline-offset: 2px;
+}
+
+.price-tabular {
+  font-family: var(--font-price);
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  .petals-print-invoice,
+  .petals-print-invoice * {
+    visibility: visible !important;
+  }
+
+  .petals-print-invoice {
+    position: absolute !important;
+    inset: 0 auto auto 0 !important;
+    width: 100% !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

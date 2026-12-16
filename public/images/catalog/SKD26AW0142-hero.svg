@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" fill="none">
+  <rect width="400" height="500" fill="#F3EFE6"/>
+  <rect x="24" y="24" width="352" height="452" stroke="#DDD7C9" stroke-width="1.5"/>
+  <path d="M145 120L200 100L255 120L280 220L250 230L242 185L248 395H152L158 185L150 230L120 220L145 120Z" fill="#B71F57" fill-opacity="0.9"/>
+  <path d="M175 112L200 140L225 112" stroke="#FAF8F2" stroke-width="2"/>
+  <path d="M156 375H244" stroke="#FBE6A0" stroke-width="2" stroke-dasharray="4 4"/>
+  <text x="200" y="438" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#112F2C">Chanderi Silk 3-Piece</text>
+</svg>

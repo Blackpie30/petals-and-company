@@ -1,0 +1,16 @@
+import { hasLocale } from "next-intl";
+import { setRequestLocale } from "next-intl/server";
+import { notFound } from "next/navigation";
+import { routing } from "@/i18n/routing";
+import { LegalDocumentView } from "@/components/compliance/LegalDocumentView";
+
+export default async function ShippingPolicyPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
+  setRequestLocale(locale);
+  return <LegalDocumentView locale={locale} namespaceKey="shipping" />;
+}

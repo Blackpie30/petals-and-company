@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <rect width="1200" height="675" fill="#112F2C"/>
+  <circle cx="930" cy="220" r="240" fill="#1B4742"/>
+  <circle cx="930" cy="220" r="170" stroke="#96D1AA" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <path d="M930 70C968 142 1022 186 1094 220C1022 254 968 298 930 370C892 298 838 254 766 220C838 186 892 142 930 70Z" fill="#B71F57" fill-opacity="0.88"/>
+  <path d="M930 120C952 162 985 190 1028 220C985 250 952 278 930 320C908 278 875 250 832 220C875 190 908 162 930 120Z" stroke="#FAF8F2" stroke-width="1.5"/>
+  <path d="M720 520H1140" stroke="#FBE6A0" stroke-opacity="0.6" stroke-width="1.5" stroke-dasharray="8 8"/>
+  <rect x="760" y="420" width="340" height="175" rx="4" fill="#FAF8F2" fill-opacity="0.06" stroke="#96D1AA" stroke-opacity="0.35"/>
+  <text x="930" y="495" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#FAF8F2">Chanderi • Chikankari • Ajrakh</text>
+  <text x="930" y="535" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" letter-spacing="3" fill="#96D1AA">JAIPUR ATELIER • COMBINATION #271</text>
+</svg>

@@ -1,0 +1,896 @@
+{
+  "metadata": {
+    "title": "Petals and Company — Artisanal Indian Ethnic Couture",
+    "description": "Handcrafted Chanderi suit sets, kurtas, and unstitched couture dress materials rooted in Jaipur atelier craft."
+  },
+  "accessibility": {
+    "skipToContent": "Skip to main content",
+    "languageSwitcherLabel": "Select storefront language",
+    "englishLabel": "EN",
+    "hindiLabel": "HI",
+    "primaryNavLabel": "Primary ethnic collections",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "openSearch": "Open predictive search",
+    "closeSearch": "Close search",
+    "accountLabel": "Account & Orders",
+    "wishlistLabel": "Wish-List",
+    "cartLabel": "Shopping Bag"
+  },
+  "announcement": {
+    "banner": "Complimentary domestic shipping on orders above ₹1,499 • Handcrafted in Jaipur, India"
+  },
+  "brand": {
+    "name": "Petals and Company",
+    "craftOrigin": "Jaipur Atelier • Artisanal Indian Couture"
+  },
+  "header": {
+    "searchPlaceholder": "Search chikankari, chanderi, anarkali, mulmul, unstitched...",
+    "searchSubmit": "Search",
+    "searchPopularTitle": "Trending Crafts & Silhouettes",
+    "searchResultsTitle": "Matching Styles",
+    "searchNoResults": "No styles matched your search. Try \"Chanderi\", \"Chikankari\", or \"Unstitched\".",
+    "searchViewAll": "View all results in catalog",
+    "cartDrawerTitle": "Your Bag",
+    "cartDrawerPreview": "Bag Drawer & GST 2.0 Checkout arrive in Step 6. Currently staged items are shown below.",
+    "close": "Close",
+    "pillars": {
+      "suitSets": {
+        "label": "Suit Sets",
+        "href": "/c/suit-sets",
+        "description": "Tailored 2-piece & 3-piece ensembles with breathable cotton mulmul linings.",
+        "links": [
+          {
+            "label": "3-Piece Chanderi Sets",
+            "href": "/c/suit-sets?craft=Chanderi"
+          },
+          {
+            "label": "2-Piece Kurta & Palazzo",
+            "href": "/c/suit-sets?set=TWO_PIECE_SET"
+          },
+          {
+            "label": "Everyday Cotton Sets",
+            "href": "/c/suit-sets?occasion=Office"
+          }
+        ]
+      },
+      "kurtas": {
+        "label": "Kurtas",
+        "href": "/c/kurtas",
+        "description": "Straight, A-line, and Kalidar kurtas engineered with +2.5 in bust ease.",
+        "links": [
+          {
+            "label": "Lucknowi Chikankari",
+            "href": "/c/kurtas?craft=Chikankari"
+          },
+          {
+            "label": "100% Cotton Mulmul",
+            "href": "/c/kurtas?fabric=Cotton+Mulmul"
+          },
+          {
+            "label": "Office & Daywear",
+            "href": "/c/kurtas?occasion=Office"
+          }
+        ]
+      },
+      "unstitched": {
+        "label": "Unstitched Couture",
+        "href": "/c/unstitched-couture",
+        "description": "Generous 2.5m Top, 2.5m Bottom & 2.25m Dupatta dress materials (Flat 5% GST).",
+        "links": [
+          {
+            "label": "Sanganeri Handblock Packs",
+            "href": "/c/unstitched-couture?craft=Sanganeri+Block+Print"
+          },
+          {
+            "label": "Kota Doria Sets",
+            "href": "/c/unstitched-couture?craft=Kota+Doria"
+          },
+          {
+            "label": "All Unstitched Couture",
+            "href": "/c/unstitched-couture"
+          }
+        ]
+      },
+      "festive": {
+        "label": "Festive & Wedding",
+        "href": "/c/festive-wedding",
+        "description": "Haldi marigolds, Sangeet gota patti, and zari silk couture.",
+        "links": [
+          {
+            "label": "Haldi & Mehendi Edits",
+            "href": "/c/festive-wedding?occasion=Haldi"
+          },
+          {
+            "label": "Gota Patti Anarkalis",
+            "href": "/c/festive-wedding?craft=Gota+Patti"
+          },
+          {
+            "label": "Wedding Guest Silks",
+            "href": "/c/festive-wedding?occasion=Wedding+Guest"
+          }
+        ]
+      },
+      "craftWeaves": {
+        "label": "Craft & Weaves",
+        "href": "/c/craft-weaves",
+        "description": "Traceable Indian handloom provenance from Chanderi, Jaipur, and Kutch.",
+        "links": [
+          {
+            "label": "Ajrakh Modal Silk",
+            "href": "/c/craft-weaves?craft=Ajrakh"
+          },
+          {
+            "label": "Bandhani & Leheriya",
+            "href": "/c/festive-wedding?craft=Bandhani"
+          },
+          {
+            "label": "Jaipur Atelier Story",
+            "href": "/about-us"
+          }
+        ]
+      },
+      "separates": {
+        "label": "Separates & Dupattas",
+        "href": "/c/separates-dupattas",
+        "description": "Handwoven zari organza dupattas and shantoon palazzos.",
+        "links": [
+          {
+            "label": "Zari Organza Dupattas",
+            "href": "/c/separates-dupattas"
+          }
+        ]
+      }
+    }
+  },
+  "footer": {
+    "categoriesHeading": "Shop By Category",
+    "paymentsComplianceHeading": "Payments & Statutory Trust",
+    "paymentsLabel": "Accepted Payment Rails",
+    "paymentMethods": [
+      "UPI Intent",
+      "RuPay",
+      "Visa",
+      "Mastercard",
+      "Netbanking",
+      "COD"
+    ],
+    "complianceLinks": [
+      {
+        "label": "Terms & Conditions",
+        "href": "/terms-and-conditions"
+      },
+      {
+        "label": "Return & Exchange Policy",
+        "href": "/return-exchange-policy"
+      },
+      {
+        "label": "Shipping Policy",
+        "href": "/shipping-policy"
+      },
+      {
+        "label": "DPDP Privacy Notice",
+        "href": "/privacy-notice"
+      },
+      {
+        "label": "CCPA Dark Pattern Audit",
+        "href": "/compliance/ccpa-dark-patterns"
+      },
+      {
+        "label": "Track Order & Returns",
+        "href": "/account"
+      },
+      {
+        "label": "About Our Jaipur Atelier",
+        "href": "/about-us"
+      }
+    ],
+    "grievanceOfficer": "Grievance Officer: grievance@petalsandcompany.in (48h ack • 1-mo resolution) • NCH Partner",
+    "socialConciergeHeading": "Concierge & Atelier Updates",
+    "careHours": "Atelier Care: Mon–Sat, 10:00 AM – 7:00 PM IST • +91-141-4002710",
+    "socialLinks": [
+      {
+        "label": "Instagram",
+        "href": "https://instagram.com",
+        "external": true
+      },
+      {
+        "label": "WhatsApp Concierge",
+        "href": "https://wa.me/911414002710",
+        "external": true
+      },
+      {
+        "label": "Pinterest",
+        "href": "https://pinterest.com",
+        "external": true
+      },
+      {
+        "label": "Facebook",
+        "href": "https://facebook.com",
+        "external": true
+      },
+      {
+        "label": "YouTube",
+        "href": "https://youtube.com",
+        "external": true
+      }
+    ],
+    "newsletterTitle": "Atelier Lookbook & Craft Notes",
+    "newsletterEmailLabel": "Email address",
+    "newsletterEmailPlaceholder": "you@example.in",
+    "newsletterConsentLabel": "I explicitly consent to receive Petals and Company craft updates by email (DPDP Rules 2025; withdraw anytime).",
+    "newsletterSubmit": "Subscribe",
+    "newsletterConsentRequired": "Please tick the unbundled consent box to subscribe.",
+    "newsletterEmailInvalid": "Please enter a valid email address.",
+    "newsletterSuccess": "Thank you — your email opt-in has been recorded.",
+    "copyright": "© 2026 Petals and Company Atelier Pvt. Ltd., Jaipur. All rights reserved."
+  },
+  "catalog": {
+    "allCategories": "All",
+    "constructionAll": "All Constructions",
+    "constructionStitched": "Ready-to-Wear",
+    "constructionUnstitched": "Unstitched",
+    "inStockOnly": "In-Stock Only",
+    "featuredBadge": "Featured",
+    "unstitchedBadge": "Unstitched 2.5m+",
+    "priorLowestLabel": "30d lowest",
+    "discountOff": "OFF",
+    "addToBag": "Quick Add",
+    "addedToBag": "Added",
+    "addWishlist": "Add to Wish-List",
+    "removeWishlist": "Remove from Wish-List",
+    "viewAll": "View All",
+    "prevSlide": "Previous styles",
+    "nextSlide": "Next styles"
+  },
+  "home": {
+    "heroOverline": "AUTUMN WINTER '26 • JAIPUR ATELIER",
+    "heroTitle": "Handwoven Chanderi & Mulmul Couture, Built on Textile Fidelity.",
+    "heroBody": "Full-price artisanal ethnic wear crafted on Warm Silk Ivory looms with 100% cotton mulmul linings, transparent component GSM disclosures, and calibrated Indian sizing (30/XS–46/4XL).",
+    "heroPrimaryCta": "Shop Festive Edit",
+    "heroSecondaryCta": "Explore Unstitched 2.5m",
+    "heroCraftCaption": "100% Traceable Handloom • +2.5 in Bust Ease",
+    "toggleSectionTitle": "Curated Inventory Explorer",
+    "toggleSectionSubtitle": "Filter across ready-to-wear and unstitched atelier editions in real time.",
+    "toggleMatchingCount": "{count} styles available",
+    "newArrivalsTitle": "New Festive Arrivals",
+    "newArrivalsSubtitle": "Pit-loom Chanderi silks, hand-tied bandhej, and 16-kali gota patti silhouettes.",
+    "craftGridOverline": "PROVENANCE & WEAVES",
+    "craftGridTitle": "Four Regional Ateliers, Zero Synthetic Shortcuts",
+    "crafts": [
+      {
+        "title": "Chanderi Zari Silk",
+        "origin": "Madhya Pradesh",
+        "note": "Sheer silk-cotton warp paired with 100% cotton mulmul lining.",
+        "href": "/c/suit-sets?craft=Chanderi"
+      },
+      {
+        "title": "Lucknowi Chikankari",
+        "origin": "Uttar Pradesh",
+        "note": "Hand-stitched bakhiya shadow work on fine 100s-count mulmul.",
+        "href": "/c/kurtas?craft=Chikankari"
+      },
+      {
+        "title": "Sanganeri Handblock",
+        "origin": "Jaipur, Rajasthan",
+        "note": "Carved teakwood block prints on 2.5m + 2.5m + 2.25m unstitched packs.",
+        "href": "/c/unstitched-couture?craft=Sanganeri+Block+Print"
+      },
+      {
+        "title": "Kutch Ajrakh Resist",
+        "origin": "Gujarat",
+        "note": "16-stage natural indigo & mineral resist dyeing on modal silk.",
+        "href": "/c/craft-weaves?craft=Ajrakh"
+      }
+    ],
+    "mostLovedTitle": "Most Loved by Collectors",
+    "mostLovedSubtitle": "Highest active dwell and wardrobe-share styles across our ateliers.",
+    "unstitchedTitle": "Unstitched Craft Editions",
+    "unstitchedSubtitle": "Tailor to your exact fit with 2.50m Top, 2.50m Bottom & 2.25m Dupatta cuts (Flat 5% GST).",
+    "heritageOverline": "HANGTAG QR PROVENANCE",
+    "heritageTitle": "Scan Any Petals Hangtag to Verify Craft Origin & Care Rituals.",
+    "heritageBody": "Every garment carries an ISO Level-H QR hangtag linking directly to its weave origin, GSM textile matrix, and Jaipur care concierge.",
+    "heritageCta": "Visit Jaipur Atelier Story"
+  },
+  "plp": {
+    "homeBreadcrumb": "Home",
+    "allCatalogTitle": "All Ethnic Couture",
+    "allCatalogIntro": "Explore full-price Chanderi suit sets, Lucknowi chikankari kurtas, and unstitched 2.5m craft editions.",
+    "resultsCount": "{count} styles",
+    "filtersButton": "Filters",
+    "applyFilters": "Show {count} Styles",
+    "clearAllFilters": "Clear All",
+    "sortByLabel": "Sort By",
+    "sortFeatured": "Featured",
+    "sortPopular": "Most Engaged",
+    "sortNewest": "Newest First",
+    "sortPriceAsc": "Price: Low to High",
+    "sortPriceDesc": "Price: High to Low",
+    "sortDiscountDesc": "Discount %",
+    "organicNotice": "Organic results are never covertly re-ordered; promoted styles carry an explicit Featured label.",
+    "emptyTitle": "No matching styles found",
+    "emptyBody": "Try clearing one or more filters or turning off In-Stock Only.",
+    "facetSetType": "Set Composition",
+    "facetSize": "Indian Size",
+    "facetColor": "Color Family",
+    "facetKurtaFabric": "Kurta / Top Fabric",
+    "facetCraft": "Craft & Embroidery",
+    "facetOccasion": "Occasion",
+    "facetLining": "Lining Included",
+    "facetLiningOnly": "With Cotton Lining Only",
+    "facetPrice": "Price Band (₹)",
+    "facetOrigin": "Country of Origin",
+    "originSearchPlaceholder": "Search country (e.g. India)",
+    "originIndia": "India (IN)",
+    "priceUnder2500": "Under ₹2,500",
+    "price2500To4500": "₹2,500 – ₹4,500",
+    "priceAbove4500": "Above ₹4,500"
+  },
+  "pdp": {
+    "homeBreadcrumb": "Home",
+    "styleCodeLabel": "Style",
+    "inclusiveTaxes": "Inclusive of all taxes",
+    "prior30dLowest": "30-day lowest prior price",
+    "photosTab": "Studio Photos",
+    "drapeReelTab": "8s Drape Reel",
+    "zoomTrigger": "Macro Embroidery Zoom",
+    "zoomModalTitle": "Embroidery & Weave Macro Inspection",
+    "zoomOut": "Zoom Out",
+    "zoomIn": "Zoom In",
+    "shareLabel": "Share",
+    "shareWhatsApp": "Share on WhatsApp",
+    "shareCopyLink": "Copy Link",
+    "shareCopiedToast": "Product link copied with attribution",
+    "drapeReelPlay": "Play 8s Drape Reel",
+    "drapeReelPlaying": "Playing 8s Atelier Drape Preview",
+    "selectSizeTitle": "Select Indian Size",
+    "sizeGuideTrigger": "Dual Size Guide & Brand Translator",
+    "unstitchedSpecTitle": "Unstitched Cut Lengths (Free Size)",
+    "unstitchedSpecBody": "2.50m Top • 2.50m Bottom • 2.25m Dupatta (Flat 5% GST)",
+    "stockInStock": "In Stock • Ready to Dispatch",
+    "stockLow": "Only {qty} left in {size}",
+    "stockOut": "Out of Stock in {size}",
+    "addToBag": "Add to Bag",
+    "addedToBag": "Added to Bag",
+    "notifyMe": "Notify Me on Restock",
+    "notifySaved": "Restock alert registered for {size}",
+    "pincodeTitle": "Check Delivery & COD Availability",
+    "pincodePlaceholder": "Enter 6-digit pincode (e.g. 302001)",
+    "pincodeCheckBtn": "Check",
+    "pincodeInvalid": "Enter a valid 6-digit Indian pincode.",
+    "pincodeEdd": "Estimated delivery by {minDate} – {maxDate} via {carrier}",
+    "pincodeCodAllowed": "COD & Reverse QC available",
+    "pincodePartialCod": "Partial COD (₹{deposit} UPI deposit required)",
+    "pincodeBopis": "Pickup & Alteration: {store}",
+    "componentMatrixTitle": "Component Textile Matrix",
+    "componentMatrixSubtitle": "Independent fiber disclosure, GSM weight, lining, and opacity per garment piece.",
+    "fabricLabel": "Fabric",
+    "fiberLabel": "Fiber Composition",
+    "liningLabel": "Lining",
+    "noLining": "Unlined",
+    "gsmLabel": "Weight",
+    "opacityLabel": "Opacity",
+    "cutLengthLabel": "Cut Length",
+    "craftLabel": "Craft / Finish",
+    "washCareTitle": "Wash & Care Ritual",
+    "legalMetrologyTitle": "Statutory Legal Metrology & Origin",
+    "lmNetQty": "Net Quantity",
+    "lmPackContains": "Pack Contains",
+    "lmOrigin": "Country of Origin",
+    "lmManufacture": "Month & Year of Mfg.",
+    "lmManufacturer": "Manufacturer / Packer",
+    "lmGstin": "Seller GSTIN",
+    "lmCare": "Consumer Care",
+    "dualFitTitle": "Dual Body vs. Finished Garment Fit Guide",
+    "dualFitEaseNote": "+{ease} in garment bust ease over body measurements",
+    "dualFitInches": "Inches (in)",
+    "dualFitCm": "Centimeters (cm)",
+    "dualFitBodyTab": "Body Measurements",
+    "dualFitGarmentTab": "Finished Garment",
+    "dualFitModelPrefix": "Model",
+    "dualFitWears": "wears size",
+    "dualFitTranslatorTitle": "Cross-Brand Indian Fit Translator",
+    "completeLookTitle": "Complete the Look",
+    "similarStylesTitle": "Similar in Your Size",
+    "simulateSseLabel": "QA Live Stock Demo",
+    "simulateSseBtn": "Simulate -1 Stock SSE",
+    "close": "Close"
+  },
+  "dpdp": {
+    "title": "Your Data & Privacy Choices (DPDP Rules 2025)",
+    "subtitle": "We present every purpose separately. Non-essential toggles start unticked and can be changed anytime.",
+    "purposes": {
+      "ORDER_FULFILMENT": {
+        "label": "Order Fulfilment & Delivery Updates",
+        "desc": "Required only when placing an order or checking delivery SLAs."
+      },
+      "ANALYTICS_ENGAGEMENT": {
+        "label": "Product Engagement Analytics",
+        "desc": "Allows first-party dwell, zoom, and share telemetry via sendBeacon."
+      },
+      "MARKETING_WHATSAPP": {
+        "label": "WhatsApp Atelier Lookbooks",
+        "desc": "Occasional restock and seasonal craft updates via Meta INR WhatsApp."
+      },
+      "MARKETING_EMAIL": {
+        "label": "Email Craft Journal",
+        "desc": "Curated Chanderi and Jaipur atelier launch dispatches."
+      },
+      "AD_PERSONALIZATION": {
+        "label": "Ad Personalization",
+        "desc": "Consent Mode v2 and Meta CAPI campaign attribution."
+      }
+    },
+    "essentialOnly": "Essential Only",
+    "savePreferences": "Save Selected",
+    "acceptAll": "Accept All",
+    "reopenTrigger": "Privacy Choices"
+  },
+  "aboutUs": {
+    "overline": "Jaipur Heritage & Craft Authenticity",
+    "title": "Handcrafted Indian Couture, Built on Textile Honesty",
+    "subtitle": "From handloom Chanderi warps and Lucknowi Chikankari to pure Jaipur block prints, every piece carries serialized provenance and transparent textile disclosure.",
+    "campaignLabel": "Verified Hangtag Batch",
+    "campaignDefault": "Jaipur Atelier Storefront",
+    "verifiedAuthenticityTitle": "Verified Atelier Authenticity",
+    "verifiedBatchLabel": "Batch Code",
+    "verifiedOriginLabel": "Origin Hub",
+    "pillarsTitle": "Atelier Craft Pillars",
+    "pillarOneTitle": "Component Textile Transparency",
+    "pillarOneBody": "Independent fiber percentages, GSM weights, lining disclosures, and opacity scores for every kurta, bottom, and dupatta.",
+    "pillarTwoTitle": "Dual Indian Sizing",
+    "pillarTwoBody": "Calibrated across 30/XS to 46/4XL with explicit +2.5 in bust ease and unstitched 2.5m cut lengths.",
+    "heritageHeading": "Our Jaipur & Loom Provenance",
+    "heritageBody": "Founded at Johari Craft Enclave in Jaipur, Petals and Company works directly with weaving clusters in Chanderi, Sanganer block printers, and Lucknowi Chikankari artisan collectives. Every serialized hangtag traces back to dye-lot inspection and dual bust-calibrated tailoring.",
+    "weavesHeading": "Weave & Craft Authenticity Showcase",
+    "weaves": [
+      {
+        "name": "Handloom Chanderi Silk-Cotton",
+        "origin": "Madhya Pradesh & Jaipur",
+        "detail": "Featherlight silk warp paired with breathable combed cotton weft (95 GSM, 4/5 opacity with cotton mulmul lining)."
+      },
+      {
+        "name": "Lucknowi Chikankari on Mulmul",
+        "origin": "Lucknow Artisan Guilds",
+        "detail": "Traditional bakhiya and phanda hand-embroidery mapped on 100% long-staple cotton mulmul."
+      },
+      {
+        "name": "Jaipur Sanganer Handblock",
+        "origin": "Sanganer, Rajasthan",
+        "detail": "2.50m Top + 2.50m Bottom + 2.25m Dupatta unstitched packs printed with carved wooden blocks (Flat 5% GST)."
+      },
+      {
+        "name": "Atelier Gota Patti & Zari",
+        "origin": "Jaipur & Benares",
+        "detail": "Curated festive borders finished cleanly on reverse seams to prevent skin abrasion."
+      }
+    ],
+    "washCareHeading": "Garment Wash & Care Rituals",
+    "washCareTips": [
+      "Handloom Chanderi & Zari: Dry clean strictly or gentle cold dip; never wring twisted silk warps.",
+      "Cotton Mulmul & Block Prints: Cold mild liquid wash inside-out; dry flat in shade to lock natural pigments.",
+      "Pressing & Storage: Low-heat steam iron on reverse only; store folded in breathable muslin away from moisture."
+    ],
+    "whatsappCtaLabel": "Chat with a Jaipur Atelier Stylist on WhatsApp",
+    "shopNewArrivalsHeading": "Curated New Arrivals",
+    "browseAllCta": "Explore Full Collection",
+    "backHome": "Return to Storefront"
+  },
+  "notFound": {
+    "title": "Page Not Found",
+    "body": "The collection or story you requested could not be located.",
+    "backHome": "Return Home"
+  },
+  "auth": {
+    "modalTitle": "Sign In or Create Account",
+    "modalSubtitle": "One canonical account (PNC-ACC-XXXXXX) for bags, wish-list, addresses, and DPDP privacy rights.",
+    "tabEmail": "Email + Password",
+    "tabOtp": "+91 Mobile OTP",
+    "signInMode": "Sign In",
+    "signUpMode": "Create Account",
+    "fullNameLabel": "Full Name",
+    "emailLabel": "Email Address",
+    "passwordLabel": "Password (min 8 chars)",
+    "verifyCodeLabel": "6-Digit Verification Code",
+    "sendVerificationNote": "Mock demo code: 123456 (simulates verified email onboarding).",
+    "emailLoginBtn": "Sign In with Email",
+    "emailRegisterBtn": "Create Verified Account",
+    "phoneLabel": "+91 Mobile Number (10 digits)",
+    "channelSms": "SMS OTP",
+    "channelWhatsApp": "WhatsApp OTP",
+    "sendOtpBtn": "Send 6-Digit OTP",
+    "otpInputLabel": "Enter 6-Digit OTP (Demo: 123456)",
+    "verifyOtpBtn": "Verify & Sign In",
+    "resendIn": "Resend OTP in {seconds}s",
+    "resendReady": "Resend OTP Now",
+    "mergedBanner": "Signed in as {accountCode}. Merged {cartCount} bag item(s) and {wishlistCount} wish-list style(s).",
+    "invalidEmail": "Please enter a valid email and an 8+ character password.",
+    "invalidPhone": "Enter a valid 10-digit Indian mobile number.",
+    "invalidOtp": "Enter a valid 6-digit OTP.",
+    "close": "Close"
+  },
+  "account": {
+    "pageTitle": "My Petals Account",
+    "guestTitle": "Sign In to Manage Your Atelier Account",
+    "guestSubtitle": "Access saved shipping addresses, order GST invoices, wish-list picks, and DPDP 2025 privacy rights.",
+    "openLoginBtn": "Sign In / +91 OTP",
+    "canonicalIdLabel": "Account ID",
+    "storeCreditLabel": "Store Credit Balance",
+    "signOutBtn": "Sign Out",
+    "tabs": {
+      "profile": "Profile",
+      "wishlist": "Wish-List",
+      "addresses": "Addresses",
+      "orders": "Orders & Invoices",
+      "privacy": "Privacy & DPDP",
+      "returns": "Returns & Exchanges"
+    },
+    "profile": {
+      "heading": "Profile & Fit Preferences",
+      "verifiedBadge": "Verified",
+      "unverifiedBadge": "Pending Verification",
+      "emailLabel": "Email",
+      "phoneLabel": "Mobile",
+      "fullNameLabel": "Full Name",
+      "preferredSizeLabel": "Preferred Indian Size",
+      "preferredLocaleLabel": "Preferred Storefront Language",
+      "saveBtn": "Save Profile Preferences",
+      "savedToast": "Profile preferences updated."
+    },
+    "wishlist": {
+      "heading": "Saved Wish-List",
+      "empty": "Your wish-list is currently empty. Explore Chanderi suits or unstitched ensembles.",
+      "exploreBtn": "Browse Collection",
+      "moveToBagBtn": "Move to Bag",
+      "movedToast": "Moved to bag in preferred available size.",
+      "removeBtn": "Remove"
+    },
+    "addresses": {
+      "heading": "Saved Shipping & Billing Addresses",
+      "addNewBtn": "Add New Address",
+      "editBtn": "Edit",
+      "deleteBtn": "Delete",
+      "defaultShippingBadge": "Default Shipping",
+      "defaultBillingBadge": "Default Billing",
+      "setShippingBtn": "Make Default Shipping",
+      "setBillingBtn": "Make Default Billing",
+      "labelField": "Address Label",
+      "recipientField": "Recipient Full Name",
+      "phoneField": "Mobile (+91XXXXXXXXXX)",
+      "line1Field": "House / Flat / Street",
+      "line2Field": "Area / Apartment (Optional)",
+      "landmarkField": "Landmark (Optional)",
+      "cityField": "City",
+      "stateNameField": "State Name",
+      "stateCodeField": "2-Digit GST State Code",
+      "pincodeField": "6-Digit Pincode",
+      "checkPinBtn": "Check Delivery",
+      "defaultShippingCheck": "Set as Default Shipping Address",
+      "defaultBillingCheck": "Set as Default Billing Address",
+      "saveAddressBtn": "Save Address",
+      "cancelBtn": "Cancel"
+    },
+    "orders": {
+      "heading": "Order History & GST Invoices",
+      "empty": "No orders placed yet.",
+      "orderLabel": "Order",
+      "placedOn": "Placed",
+      "totalLabel": "Total",
+      "paymentModeLabel": "Payment Mode",
+      "finalSaleFlag": "NORETURN5 Final-Sale Promo",
+      "viewInvoiceBtn": "View GST Tax Invoice",
+      "invoiceTitle": "Tax Invoice (GST 2.0 Compliant)",
+      "printInvoiceBtn": "Print / Save PDF Invoice",
+      "sellerLabel": "Seller & Origin",
+      "sellerGstinLabel": "Seller GSTIN",
+      "buyerGstinLabel": "Buyer GSTIN",
+      "placeOfSupplyLabel": "Place of Supply State Code",
+      "hsnCol": "HSN",
+      "taxableCol": "Taxable",
+      "gstRateCol": "GST %",
+      "cgstSgstCol": "CGST + SGST",
+      "igstCol": "IGST",
+      "totalCol": "Total (Incl.)",
+      "close": "Close",
+      "steps": {
+        "confirmed": "Confirmed",
+        "packed": "Packed",
+        "inTransit": "In Transit",
+        "delivered": "Delivered"
+      },
+      "requestReturnBtn": "Request Return / Exchange"
+    },
+    "privacy": {
+      "heading": "DPDP Rules 2025 — Privacy & Data Principal Rights",
+      "subtitle": "Manage unbundled purpose consents and file formal Access, Correction, Erasure, Grievance, or Nomination requests.",
+      "backToAccount": "Back to Account",
+      "consentHeading": "Itemised Consent Toggles",
+      "saveConsentsBtn": "Save Privacy Consents",
+      "savedConsentsToast": "Privacy consent ledger updated.",
+      "dprHeading": "Submit a Data Principal Rights Request",
+      "dprSlaNote": "Statutory SLA: Acknowledged within 48 hours • Resolved within 30 days under DPDP Rules 2025.",
+      "dprTypeLabel": "Request Type",
+      "dprDetailsLabel": "Details (min 5 characters)",
+      "dprSubmitBtn": "Submit DPDP Request",
+      "dprSubmittedToast": "Data Principal request logged cleanly.",
+      "dprHistoryHeading": "Submitted DPDP Requests",
+      "dprEmpty": "No Data Principal requests submitted in this session.",
+      "types": {
+        "ACCESS": "ACCESS — Copy of personal data & consent logs",
+        "CORRECTION": "CORRECTION — Correct inaccurate account profile records",
+        "ERASURE": "ERASURE — Anonymize & erase non-statutory records",
+        "GRIEVANCE": "GRIEVANCE — Escalate privacy concern to DPO",
+        "NOMINATION": "NOMINATION — Nominate representative in case of incapacity"
+      }
+    }
+  },
+  "cartDrawer": {
+    "title": "Your Atelier Bag",
+    "emptyTitle": "Your bag is currently empty",
+    "emptyBody": "Discover breathable Chanderi suits, Chikankari kurtas, and Jaipur craft packs.",
+    "browseBtn": "Explore New Arrivals",
+    "freeShippingUnlocked": "Free domestic shipping unlocked (Orders >= ₹1,499)",
+    "freeShippingRemaining": "Add {amount} more for complimentary domestic shipping",
+    "subtotalLabel": "Estimated Bag Total (Incl. GST)",
+    "zeroFeesNote": "Zero platform or convenience fees • Evaluated per piece under GST 2.0",
+    "removeBtn": "Remove",
+    "checkoutCta": "Proceed to 1-Click Checkout",
+    "signInPrompt": "Sign in / Merge Account",
+    "close": "Close"
+  },
+  "checkout": {
+    "title": "1-Click Atelier Checkout",
+    "subtitle": "Deterministic GST 2.0 calculation, zero platform fees, UPI-first zero-surcharge orchestration.",
+    "emptyTitle": "Your bag is empty",
+    "emptyCta": "Return to Collection",
+    "guestAuthBanner": "Shopping as Guest — Sign in to merge saved addresses & store credit, or enter your shipping address directly below.",
+    "signInBtn": "Sign In / +91 OTP",
+    "addressSectionTitle": "1. Delivery Address & Place of Supply",
+    "guestAddressTitle": "Guest Delivery Address",
+    "useSavedAddressBtn": "Use Saved Address",
+    "enterGuestAddressBtn": "Deliver to New Guest Address",
+    "recipientLabel": "Recipient Full Name",
+    "phoneLabel": "+91 Mobile Number",
+    "line1Label": "Address Line 1",
+    "cityLabel": "City",
+    "stateCodeLabel": "GST State",
+    "pincodeLabel": "6-Digit Pincode",
+    "buyerGstinLabel": "Optional B2B Buyer GSTIN (15-char)",
+    "promoSectionTitle": "2. Promotions, Closed-Loop Gift Voucher & Store Credit",
+    "couponPlaceholder": "Enter coupon (WELCOME10 or NORETURN5)",
+    "applyCouponBtn": "Apply Coupon",
+    "clearCouponBtn": "Clear",
+    "noreturnWaiverLabel": "I explicitly acknowledge that coupon NORETURN5 is Final Sale and waives my standard 7-day return eligibility (no pre-checked consent).",
+    "noreturnWaiverRequired": "Please tick the explicit Final-Sale acknowledgment above before applying NORETURN5.",
+    "voucherPlaceholder": "Gift Voucher code (e.g. PETALS2000)",
+    "applyVoucherBtn": "Apply Voucher",
+    "voucherNote": "Closed-loop RBI tender: zero GST on voucher issuance or redemption.",
+    "storeCreditToggle": "Use available Store Credit ({balance})",
+    "marketPreviewTitle": "Market & DDP Currency Preview",
+    "marketPreviewNote": "International markets show indicative Delivered Duty Paid (DDP) duties & taxes in minor units. India UPI/COD rails require INR.",
+    "paymentSectionTitle": "3. Payment Method (UPI Intent First • Zero Surcharge)",
+    "zeroUpiBadge": "₹0 UPI Surcharge",
+    "rtoLowBanner": "LOW RTO Risk — Cash on Delivery & Instant UPI eligible.",
+    "rtoMediumBanner": "MEDIUM RTO Risk — Standard COD locked; choose Partial COD ({deposit} UPI deposit now + balance on delivery) or full Prepaid.",
+    "rtoHighBanner": "HIGH RTO Risk — Prepaid orders only for this pincode/profile.",
+    "methods": {
+      "UPI_INTENT": "UPI Intent (GPay, PhonePe, Paytm, BHIM)",
+      "RUPAY_CC_UPI": "RuPay Credit Card on UPI",
+      "CARD_TOKEN": "Tokenised Card (Zero raw PAN storage)",
+      "NETBANKING": "Netbanking (HDFC / ICICI / SBI / Axis)",
+      "NO_COST_EMI": "No-Cost EMI (Orders > ₹5,000)",
+      "COD": "Cash on Delivery (COD)",
+      "PARTIAL_COD": "Partial COD (Upfront UPI Deposit + Balance on Delivery)",
+      "APPLE_PAY": "International Express (DDP Card / Wallet)"
+    },
+    "cardTokenNote": "PCIDSS Tokenised Vault: Only mock token reference and last 4 digits are stored; never raw PAN or CVV.",
+    "generateCardTokenBtn": "Use Tokenised VISA •••• 4242",
+    "summaryTitle": "Order & GST 2.0 Summary",
+    "mrpTotalLabel": "Total MRP",
+    "discountLabel": "Discounts & Coupons",
+    "taxable5Label": "5% GST Taxable Value",
+    "taxable18Label": "18% GST Taxable Value",
+    "cgstSgstLabel": "CGST + SGST (Intra-State RJ 08)",
+    "igstLabel": "IGST (Inter-State Supply)",
+    "shippingLabel": "Shipping",
+    "freeShipping": "FREE",
+    "platformFeeLabel": "Platform / Convenience Fee",
+    "voucherDeductedLabel": "Closed-Loop Gift Voucher",
+    "storeCreditDeductedLabel": "Store Credit Applied",
+    "ddpDutiesLabel": "Indicative DDP Duties & Taxes ({pct}%)",
+    "totalPayableLabel": "Net Payable",
+    "placeOrderBtn": "Complete Order",
+    "placingOrder": "Confirming Order...",
+    "success": {
+      "title": "Thank You — Your Atelier Order is Confirmed",
+      "orderNumberLabel": "Order Number",
+      "invoiceNumberLabel": "GST Invoice",
+      "paymentSummaryLabel": "Payment Mode",
+      "prepaidLabel": "Paid Now",
+      "codCollectibleLabel": "Collectible on Delivery",
+      "finalSaleNotice": "Final-Sale NORETURN5 promotional terms recorded on this order.",
+      "viewOrdersBtn": "View Order & GST Invoice in Account",
+      "continueShoppingBtn": "Continue Exploring"
+    }
+  },
+  "legal": {
+    "effectiveLabel": "Effective Date: December 15, 2026",
+    "breadcrumbHome": "Home",
+    "terms": {
+      "title": "Terms & Conditions of Sale",
+      "subtitle": "Clear contractual terms governing craft ethnic apparel orders placed on Petals and Company (Jaipur Atelier).",
+      "sections": [
+        {
+          "heading": "1. Seller Identity & GST Compliance",
+          "body": "All domestic orders are supplied by Petals and Company Atelier Pvt. Ltd., Johari Craft Enclave, C-Scheme, Jaipur 302001 (GSTIN: 08AAACP2710K1Z5). Prices include statutory GST computed per garment piece after invoice discounts under Notification 9/2025-CT(R)."
+        },
+        {
+          "heading": "2. Pricing, Dual Sizing & Product Transparency",
+          "body": "Every product page discloses garment-specific fiber %, GSM, lining, opacity score, and 30-day lowest prior price whenever discounted. Unstitched dress materials are cut to standardized 2.50m Top, 2.50m Bottom, and 2.25m Dupatta lengths."
+        },
+        {
+          "heading": "3. Promotional Final-Sale Coupons (NORETURN5)",
+          "body": "Standard promotional discounts retain full 7-day return eligibility. Special final-sale promo codes such as NORETURN5 require an unbundled, unticked affirmative checkbox at checkout confirming return waiver."
+        }
+      ]
+    },
+    "returns": {
+      "title": "Return, Exchange & Doorstep QC Policy",
+      "subtitle": "Transparent 7-day post-delivery returns, instant size exchanges, and tamper-evident hangtag verification.",
+      "sections": [
+        {
+          "heading": "1. Standard 7-Day Window & Tamper-Evident Hangtags",
+          "body": "Stitched garments delivered in India are eligible for size exchange, source refund, or instant store credit within 7 calendar days of delivery when unworn, unwashed, and carrying the intact serialized hangtag."
+        },
+        {
+          "heading": "2. Pre-Delivery Cancellation & Unstitched Exclusions",
+          "body": "Orders can be cancelled before dispatch directly or via Petals Care. Custom-altered garments, unstitched cut fabrics once unsealed/tailored, and orders placed with explicit NORETURN5 waiver confirmation are non-returnable unless defective."
+        },
+        {
+          "heading": "3. Hand-in-Hand Exchange & Instant Payouts",
+          "body": "Selected pincodes support single-trip courier hand-in-hand exchange with doorstep quality verification before refund/credit release."
+        }
+      ]
+    },
+    "shipping": {
+      "title": "Domestic & International DDP Shipping Policy",
+      "subtitle": "Zero hidden platform fees, free domestic delivery at or above ₹1,499, and CSB-V export dispatch SLAs.",
+      "sections": [
+        {
+          "heading": "1. Domestic Shipping Thresholds & Dispatch SLA",
+          "body": "Complimentary insured domestic delivery applies to all orders >= ₹1,499 post-discount; orders below ₹1,499 carry a transparent flat ₹99 fee. Ready-to-ship inventory dispatches from Jaipur (RJ) or Bengaluru (KA) within 24–48 business hours."
+        },
+        {
+          "heading": "2. Cash on Delivery & Risk-Based Partial COD",
+          "body": "Eligible pincodes offer zero-fee COD. Medium-risk routes require a ₹250–₹500 upfront UPI deposit via Partial COD before dispatch; high-risk pincodes accept prepaid payment methods only."
+        },
+        {
+          "heading": "3. International CSB-V & DDP Export Shipping",
+          "body": "Overseas orders (US, UK, UAE, Singapore, Australia, Canada) clear customs via DHL CSB-V / Export Under LUT (0% IGST) with Delivered Duty Paid transparency."
+        }
+      ]
+    },
+    "privacyNotice": {
+      "title": "DPDP Rules 2025 — Plain-Language Privacy Notice (Rule 3)",
+      "subtitle": "Independent notice detailing itemised purposes, data minimization, and your statutory rights as a Data Principal.",
+      "sections": [
+        {
+          "heading": "1. Data Fiduciary & Purpose Separation",
+          "body": "Petals and Company processes personal data strictly per unbundled user consent: (a) Order Fulfilment & Delivery SLA checks, (b) First-party Product Engagement Analytics via sendBeacon (paused when unticked), (c) WhatsApp Lookbooks, (d) Email Craft Journal, and (e) Ad Personalization."
+        },
+        {
+          "heading": "2. Consent Withdrawal & Retention Limits",
+          "body": "Every non-essential toggle starts unticked. You may grant, inspect, or withdraw any purpose anytime from your Privacy & DPDP Rights dashboard without affecting core account access."
+        },
+        {
+          "heading": "3. Data Protection Officer & Statutory Timeline",
+          "body": "Data Principal requests (Access, Correction, Erasure, Grievance, Nomination) are acknowledged within 48 hours and resolved within 30 days. Reach our DPO at dpo@petalsandcompany.in."
+        }
+      ]
+    },
+    "ccpa": {
+      "title": "Annual CCPA Dark Patterns Self-Audit Certificate",
+      "subtitle": "Formal self-assessment under CCPA Guidelines for Prevention and Regulation of Dark Patterns across all 13 prohibited practices.",
+      "sections": [
+        {
+          "heading": "1. Certified Safeguards Across UI Flows",
+          "body": "Zero false urgency countdowns on static stock, zero basket sneaking, zero confirm-shaming copy, zero pre-ticked promotional waivers (NORETURN5), zero forced subscription traps, zero disguised native ads (Promoted cards labeled Featured), and ₹0 hidden drip/platform charges."
+        },
+        {
+          "heading": "2. Designated Grievance Officer & SLA",
+          "body": "Grievance Officer: Kavita Rathore • Email: grievance@petalsandcompany.in • Helpline: +91-141-4002710 (Mon–Sat 9:30 AM – 6:30 PM IST). Complaints are acknowledged within 48 hours and resolved within 1 month."
+        },
+        {
+          "heading": "3. National Consumer Helpline (NCH) Escalation",
+          "body": "Shoppers may independently escalate unresolved consumer disputes to the National Consumer Helpline (Dial 1915 or visit consumerhelpline.gov.in)."
+        }
+      ]
+    }
+  },
+  "customerCare": {
+    "triggerLabel": "Petals Care",
+    "drawerTitle": "Petals Concierge & Hybrid Care",
+    "aiDisclosureBadge": "Petals Virtual Stylist (AI)",
+    "aiGreeting": "Namaste! I am Petals Virtual Stylist (AI) — grounded only in verified catalog specs, Indian sizing, and pincode SLAs. I cannot authorize refunds or discounts directly.",
+    "presetsHeading": "Instant Answers (Zapier Quick-Replies)",
+    "aiInputPlaceholder": "Ask about Chanderi fabric, Biba/Libas size, or 6-digit pincode...",
+    "sendBtn": "Send",
+    "sendingLabel": "Checking verified atelier specs...",
+    "escalationNotice": "Need a human specialist? This topic requires direct Petals Care Team review.",
+    "escalateBtn": "Talk to Petals Care Team",
+    "guestContactLabel": "Guest Email or +91 Mobile (required for callback)",
+    "guestContactPlaceholder": "ananya@example.in or +919829012345",
+    "guestContactError": "Enter a valid email or 10-digit +91 mobile number before escalating.",
+    "escalatedSuccess": "Ticket logged cleanly for Petals Care Team ({ref}). Our Jaipur concierge will respond shortly.",
+    "citationsLabel": "Sources",
+    "toolsLabel": "Read-only tools",
+    "close": "Close"
+  },
+  "returnsPortal": {
+    "pageTitle": "Returns & Exchanges Portal",
+    "pageSubtitle": "Mandatory 3-step pre-T&C verification ensuring transparent, quick doorstep pickups and hand-in-hand exchanges.",
+    "signInRequiredTitle": "Sign In Required for Return Requests",
+    "signInRequiredBody": "All return and exchange requests are verified against your canonical Petals Account ID (PNC-ACC-XXXXXX) and order ownership.",
+    "signInCta": "Sign In / +91 OTP",
+    "steps": {
+      "screenA": "1. Eligibility Check",
+      "screenB": "2. Return & Exchange T&C",
+      "screenC": "3. Proof & Resolution"
+    },
+    "screenA": {
+      "heading": "Screen A — Select Delivered Garment & Verify Eligibility",
+      "selectItemLabel": "Order Line Items",
+      "noOrders": "No delivered items found in this account.",
+      "checkEligibilityBtn": "Verify Return Eligibility",
+      "blockedTitle": "Not Eligible for Online Return",
+      "windowEndsLabel": "Return Window Ends",
+      "eligibleContinueBtn": "Continue to Versioned Terms (Screen B)"
+    },
+    "screenB": {
+      "heading": "Screen B — Pre-Request Return & Exchange Terms",
+      "versionLabel": "Terms Version",
+      "consentLabel": "I explicitly confirm that this garment is unworn, unwashed, carries the intact tamper-evident hangtag, and I accept the Return & Exchange Terms above (unticked by default).",
+      "consentRequiredError": "Please tick the explicit terms checkbox before uploading proof photos.",
+      "backBtn": "Back to Item Selection",
+      "proceedBtn": "Accept Terms & Upload Proof (Screen C)"
+    },
+    "screenC": {
+      "heading": "Screen C — Proof Verification & Resolution Selection",
+      "reasonLabel": "Reason for Return / Exchange",
+      "reasons": {
+        "SIZE_ISSUE": "Size Fit Issue",
+        "DEFECTIVE": "Manufacturing Defect / Stain / Seam Issue",
+        "WRONG_PRODUCT": "Wrong Product / Wrong Size Received",
+        "FABRIC_COLOR_MISMATCH": "Fabric / Color Expectation Mismatch"
+      },
+      "noteLabel": "Additional Note (Optional)",
+      "notePlaceholder": "Share fit details or describe the issue...",
+      "proofHeading": "Upload Clear Garment Proof Photos (JPEG / PNG / WebP, max 5 MB each)",
+      "slot1Label": "1. Full Front Garment (Required)",
+      "slot2Label": "2. Intact Tamper-Evident Brand Tag / Barcode (Required)",
+      "slot3RequiredLabel": "3. Close-Up of Defect or Wrong Item (Required for this reason)",
+      "slot3OptionalLabel": "3. Optional Close-Up Photo",
+      "qaAttachSamplesBtn": "Mock QA: Attach Sample Proof Photos",
+      "invalidFileError": "Only JPEG, PNG, or WebP images up to 5 MB are allowed.",
+      "resolutionHeading": "Select Resolution Method",
+      "handInHandBadge": "Hand-in-Hand Doorstep Exchange Supported",
+      "resolutions": {
+        "SIZE_EXCHANGE": "Size Exchange (Select new in-stock Indian size)",
+        "REFUND_SOURCE": "Refund to Original Prepaid Source (UPI / Card)",
+        "REFUND_COD_PAYOUT": "COD Bank / UPI Payout Link",
+        "INSTANT_STORE_CREDIT": "Instant Atelier Store Credit"
+      },
+      "exchangeSizeLabel": "Select Replacement Indian Size",
+      "exchangeDisabledCurrent": "Current",
+      "exchangeDisabledOos": "OOS",
+      "exchangeRequiredError": "Please select an in-stock replacement size for Size Exchange.",
+      "proofMissingError": "Please upload all required proof photos before submitting.",
+      "backBtn": "Back to Terms",
+      "submitBtn": "Submit Return Request",
+      "submittingBtn": "Submitting Request..."
+    },
+    "submittedBanner": "Request submitted ({status}). Petals Care Team will validate your proof photos against order and account history before scheduling pickup.",
+    "trackerHeading": "My Returns & Exchanges",
+    "trackerEmpty": "No return or exchange requests submitted yet."
+  }
+}

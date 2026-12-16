@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" fill="none">
+  <rect width="400" height="500" fill="#F3EFE6"/>
+  <rect x="70" y="85" width="160" height="240" rx="4" fill="#099197" fill-opacity="0.88"/>
+  <rect x="130" y="135" width="160" height="240" rx="4" fill="#112F2C" fill-opacity="0.9"/>
+  <rect x="175" y="185" width="150" height="190" rx="4" fill="#96D1AA" fill-opacity="0.9"/>
+  <text x="200" y="438" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#112F2C">Unstitched 2.5m + 2.5m + 2.25m</text>
+</svg>
