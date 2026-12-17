@@ -185,33 +185,26 @@
         "href": "/about-us"
       }
     ],
-    "grievanceOfficer": "Grievance Officer: grievance@petalsandcompany.in (48h ack • 1-mo resolution) • NCH Partner",
     "socialConciergeHeading": "Concierge & Atelier Updates",
-    "careHours": "Atelier Care: Mon–Sat, 10:00 AM – 7:00 PM IST • +91-141-4002710",
+    "careHours": "Atelier Care: Mon–Sat, 10:00 AM – 7:00 PM IST",
+    "carePhone": "+91 9983692256",
+    "carePhoneHref": "+919983692256",
+    "careEmail": "petalsncompany@gmail.com",
+    "atelierAddress": "64-65 Arya Spaces, Gayatri Nagar Extension, Shipra Path, Mansarovar, Jaipur, Rajasthan 302020",
     "socialLinks": [
       {
         "label": "Instagram",
-        "href": "https://instagram.com",
+        "href": "https://www.instagram.com/saragemstonep?evlk=dWtpcTFmMWtyYWg=",
         "external": true
       },
       {
         "label": "WhatsApp Concierge",
-        "href": "https://wa.me/911414002710",
-        "external": true
-      },
-      {
-        "label": "Pinterest",
-        "href": "https://pinterest.com",
+        "href": "https://wa.me/919983692256",
         "external": true
       },
       {
         "label": "Facebook",
-        "href": "https://facebook.com",
-        "external": true
-      },
-      {
-        "label": "YouTube",
-        "href": "https://youtube.com",
+        "href": "https://www.facebook.com/profile.php?id=61596768471411",
         "external": true
       }
     ],
@@ -223,7 +216,7 @@
     "newsletterConsentRequired": "Please tick the unbundled consent box to subscribe.",
     "newsletterEmailInvalid": "Please enter a valid email address.",
     "newsletterSuccess": "Thank you — your email opt-in has been recorded.",
-    "copyright": "© 2026 Petals and Company Atelier Pvt. Ltd., Jaipur. All rights reserved."
+    "copyright": "© 2026 Petals and Company • 64-65 Arya Spaces, Gayatri Nagar Extension, Shipra Path, Mansarovar, Jaipur, Rajasthan 302020. All rights reserved."
   },
   "catalog": {
     "allCategories": "All",

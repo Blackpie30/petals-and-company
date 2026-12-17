@@ -185,33 +185,26 @@
         "href": "/about-us"
       }
     ],
-    "grievanceOfficer": "शिकायत अधिकारी: grievance@petalsandcompany.in (48 घंटे में पावती • 1 माह में समाधान) • NCH भागीदार",
     "socialConciergeHeading": "कंसीयर्ज और एटेलियर समाचार",
-    "careHours": "एटेलियर सहायता: सोम–शनि, सुबह 10:00 – शाम 7:00 IST • +91-141-4002710",
+    "careHours": "एटेलियर सहायता: सोम–शनि, सुबह 10:00 – शाम 7:00 IST",
+    "carePhone": "+91 9983692256",
+    "carePhoneHref": "+919983692256",
+    "careEmail": "petalsncompany@gmail.com",
+    "atelierAddress": "64-65 आर्य स्पेसेस, गायत्री नगर एक्सटेंशन, शिप्रा पथ, मानसरोवर, जयपुर, राजस्थान 302020",
     "socialLinks": [
       {
         "label": "Instagram",
-        "href": "https://instagram.com",
+        "href": "https://www.instagram.com/saragemstonep?evlk=dWtpcTFmMWtyYWg=",
         "external": true
       },
       {
         "label": "WhatsApp कंसीयर्ज",
-        "href": "https://wa.me/911414002710",
-        "external": true
-      },
-      {
-        "label": "Pinterest",
-        "href": "https://pinterest.com",
+        "href": "https://wa.me/919983692256",
         "external": true
       },
       {
         "label": "Facebook",
-        "href": "https://facebook.com",
-        "external": true
-      },
-      {
-        "label": "YouTube",
-        "href": "https://youtube.com",
+        "href": "https://www.facebook.com/profile.php?id=61596768471411",
         "external": true
       }
     ],
@@ -223,7 +216,7 @@
     "newsletterConsentRequired": "सदस्यता लेने के लिए कृपया सहमति बॉक्स चुनें।",
     "newsletterEmailInvalid": "कृपया एक मान्य ईमेल पता दर्ज करें।",
     "newsletterSuccess": "धन्यवाद — आपकी ईमेल सहमति दर्ज कर ली गई है।",
-    "copyright": "© 2026 पेटल्स एंड कंपनी एटेलियर प्रा. लि., जयपुर। सर्वाधिकार सुरक्षित।"
+    "copyright": "© 2026 पेटल्स एंड कंपनी • 64-65 आर्य स्पेसेस, गायत्री नगर एक्सटेंशन, शिप्रा पथ, मानसरोवर, जयपुर, राजस्थान 302020। सर्वाधिकार सुरक्षित।"
   },
   "catalog": {
     "allCategories": "सभी",

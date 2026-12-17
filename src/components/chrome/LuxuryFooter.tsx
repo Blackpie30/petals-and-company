@@ -79,10 +79,6 @@ export async function LuxuryFooter({ locale }: { locale: string }) {
           </li>
         ))}
       </ul>
-
-      <p className="text-xs leading-relaxed text-ink-inverse/80">
-        {tFooter("grievanceOfficer")}
-      </p>
     </div>
   );
 
@@ -102,9 +98,25 @@ export async function LuxuryFooter({ locale }: { locale: string }) {
         ))}
       </div>
 
-      <p className="text-xs leading-relaxed text-ink-inverse/80">
-        {tFooter("careHours")}
-      </p>
+      <div className="space-y-1.5 text-xs leading-relaxed text-ink-inverse/85">
+        <p>{tFooter("careHours")}</p>
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <a
+            href={`tel:${tFooter("carePhoneHref")}`}
+            className="font-semibold text-brand-cobalt underline-offset-4 hover:underline"
+          >
+            {tFooter("carePhone")}
+          </a>
+          <span aria-hidden="true">•</span>
+          <a
+            href={`mailto:${tFooter("careEmail")}`}
+            className="font-semibold text-brand-cobalt underline-offset-4 hover:underline"
+          >
+            {tFooter("careEmail")}
+          </a>
+        </p>
+        <p className="text-ink-inverse/80">{tFooter("atelierAddress")}</p>
+      </div>
 
       <FooterNewsletterForm />
     </div>

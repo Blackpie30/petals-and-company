@@ -13,14 +13,14 @@ export const BENGALURU_NODE_ID = "11111111-1111-4111-8111-111111111002";
 export const STANDARD_LEGAL_METROLOGY: LegalMetrologyDTO = {
   net_quantity: "3N (1 Kurta, 1 Palazzo, 1 Dupatta)",
   pack_contains: "1 Kurta, 1 Bottom, 1 Dupatta",
-  manufacturer_name: "Petals and Company Atelier Pvt. Ltd.",
+  manufacturer_name: "Petals and Company",
   manufacturer_address:
-    "Plot 14, Johari Craft Enclave, C-Scheme, Jaipur, Rajasthan 302001",
+    "64-65 Arya Spaces, Gayatri Nagar Extension, Shipra Path, Mansarovar, Jaipur, Rajasthan 302020",
   packer_name: "Petals and Company Fulfillment House, Jaipur",
   month_year_of_manufacture: "11/2026",
   country_of_origin: "India",
-  consumer_care_email: "care@petalsandcompany.in",
-  consumer_care_phone: "+91-141-4002710",
+  consumer_care_email: "petalsncompany@gmail.com",
+  consumer_care_phone: "+91 9983692256",
   seller_gstin: "08AAACP2710K1Z5",
 };
 
