@@ -45,6 +45,7 @@ import type {
   ReturnEligibilityResponseDTO,
   ReturnRequestDTO,
   ServiceabilityDTO,
+  SiteConfigDTO,
   StaffAuditLogDTO,
   StaffLoginRequest,
   StaffUserDTO,
@@ -64,6 +65,7 @@ export interface CatalogService {
   getCategories(locale: Locale): Promise<CategoryDTO[]>;
   getBanners(locale: Locale): Promise<BannerDTO[]>;
   getHomepageSections(locale: Locale): Promise<HomepageSectionDTO[]>;
+  getSiteConfig(): Promise<SiteConfigDTO>;
   searchCatalog(
     query: Partial<CatalogSearchQuery>
   ): Promise<CatalogSearchResponseDTO>;
@@ -91,6 +93,10 @@ export interface ServiceabilityService {
 export interface IdentityService {
   getCurrentCustomer(): Promise<CustomerProfileDTO | null>;
   loginWithEmail(input: EmailLoginRequest): Promise<AuthSessionDTO>;
+  loginUnified(input: import("@/contracts").UnifiedLoginRequest): Promise<import("@/contracts").UnifiedLoginResponseDTO>;
+  completeUnifiedStaffMfa(
+    input: import("@/contracts").UnifiedStaffMfaRequest
+  ): Promise<StaffUserDTO>;
   registerWithEmail(input: EmailRegisterRequest): Promise<AuthSessionDTO>;
   updateProfile(input: UpdateCustomerProfileInput): Promise<CustomerProfileDTO>;
   sendOtp(
@@ -216,6 +222,46 @@ export interface AdminService {
   dispatchCustomerMessage(
     input: OutboundMessageDispatchRequest
   ): Promise<OutboundMessageLogDTO>;
+  getSiteConfig(): Promise<SiteConfigDTO>;
+  updateSiteConfig(config: SiteConfigDTO): Promise<SiteConfigDTO>;
+  updateProductGallery(
+    productId: string,
+    media: Array<{
+      url: string;
+      alt_text?: string;
+      sort_order: number;
+      is_primary?: boolean;
+    }>
+  ): Promise<ProductDetailDTO>;
+  listProductsAdmin(options?: {
+    includeArchived?: boolean;
+  }): Promise<ProductDetailDTO[]>;
+  isProductReferenced(productId: string): Promise<{
+    referenced: boolean;
+    orderCount: number;
+    returnCount: number;
+  }>;
+  archiveProduct(productId: string): Promise<{
+    mode: "ARCHIVED" | "PROPOSAL_SUBMITTED";
+    product?: ProductDetailDTO;
+    proposal?: MerchandisingProposalDTO;
+  }>;
+  restoreProduct(productId: string): Promise<{
+    mode: "RESTORED" | "PROPOSAL_SUBMITTED";
+    product?: ProductDetailDTO;
+    proposal?: MerchandisingProposalDTO;
+  }>;
+  deleteProductPermanently(productId: string): Promise<{ deleted: boolean }>;
+  listOrdersAdmin(): Promise<OrderDTO[]>;
+  updateOrderFulfillmentStatus(
+    orderId: string,
+    input: {
+      order_status?: string;
+      payment_verification_status?: "VERIFIED" | "PENDING_VERIFICATION" | "FAILED";
+      awb_number?: string;
+      carrier_code?: "DELHIVERY" | "SHADOWFAX" | "BLUEDART" | "DHL_CSBV";
+    }
+  ): Promise<OrderDTO>;
 }
 
 export interface PetalsApiClient {

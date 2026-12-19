@@ -128,7 +128,7 @@ function OwnerFinanceDashboard() {
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-border-hairline pb-5">
         <div>
           <span className="inline-block rounded-pill bg-brand-anchor px-3 py-1 text-xs font-semibold text-brand-cobalt">
-            OWNER-ONLY CONFIDENTIAL LEDGER ({summary.period_label})
+            OWNER-ONLY CONFIDENTIAL LEDGER • {summary.period_label}
           </span>
           <h1 className="mt-2 font-display text-2xl font-semibold text-ink-heading">
             Finance, GST 2.0 &amp; Engagement ROI Dashboard

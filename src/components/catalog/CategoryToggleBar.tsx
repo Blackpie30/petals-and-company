@@ -27,13 +27,13 @@ export function CategoryToggleBar({
   const toggleCategories = categories.filter((c) => c.show_in_toggle_bar);
 
   return (
-    <div className="sticky top-14 z-20 border-y border-border-hairline bg-canvas/95 py-3 backdrop-blur-xs">
-      <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
+    <div className="sticky top-14 z-20 min-w-0 border-y border-border-hairline bg-canvas/95 py-3 backdrop-blur-xs">
+      <div className="flex min-w-0 flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
         {/* Horizontal scrollable category pill strip (wraps cleanly on desktop) */}
         <div
           role="tablist"
           aria-label={tCatalog("allCategories")}
-          className="flex max-w-full items-center gap-2 overflow-x-auto pb-1 lg:flex-wrap lg:overflow-visible lg:pb-0"
+          className="scrollbar-none flex max-w-full min-w-0 items-center gap-2 overflow-x-auto pb-1 lg:flex-wrap lg:overflow-visible lg:pb-0"
         >
           <button
             type="button"

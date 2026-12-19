@@ -4,8 +4,10 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
+import { isMockMode } from "@/services/config";
 import { getApiClient } from "@/services/api";
 import { SEED_PRODUCTS_EN } from "@/services/mocks/fixtures/catalog.fixtures";
+import { MockProductDetailClient } from "@/components/storefront/MockProductDetailClient";
 import { ProductDetailShell } from "@/components/storefront/ProductDetailShell";
 import type { ProductDetailLabels } from "@/components/storefront/ProductDetailView";
 import { ProductCardSkeleton } from "@/components/catalog/ProductCardSkeleton";
@@ -25,6 +27,12 @@ export async function generateMetadata({
   }
   const product = await getApiClient().catalog.getProductBySlug(slug, locale);
   if (!product) {
+    if (isMockMode()) {
+      const readableSlug = slug.replace(/-/g, " ");
+      return {
+        title: readableSlug,
+      };
+    }
     return { title: "Product Not Found" };
   }
   return {
@@ -37,10 +45,10 @@ function PdpSkeletonFallback() {
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6">
       <div className="grid gap-8 lg:grid-cols-12">
-        <div className="aspect-4/5 animate-pulse rounded-sm bg-surface-shimmer lg:col-span-6" />
+        <div className="aspect-4/5 rounded-2xl petals-shimmer lg:col-span-6" />
         <div className="space-y-4 lg:col-span-6">
-          <div className="h-8 w-3/4 animate-pulse rounded-sm bg-surface-shimmer" />
-          <div className="h-6 w-1/3 animate-pulse rounded-sm bg-surface-shimmer" />
+          <div className="h-8 w-3/4 rounded-xl petals-shimmer" />
+          <div className="h-6 w-1/3 rounded-xl petals-shimmer" />
           <div className="grid grid-cols-4 gap-2 pt-2">
             <ProductCardSkeleton />
             <ProductCardSkeleton />
@@ -66,29 +74,29 @@ async function PdpContent({
   setRequestLocale(locale);
 
   const api = getApiClient();
-  const [product, query, tPdp, tCatalog, relatedRes, defaultServiceability] =
-    await Promise.all([
-      api.catalog.getProductBySlug(slug, locale),
-      searchParams,
-      getTranslations({ locale, namespace: "pdp" }),
-      getTranslations({ locale, namespace: "catalog" }),
-      api.catalog.searchCatalog({ locale, sort: "popular", per_page: 12 }),
-      api.serviceability.checkPincode("302001"),
-    ]);
+  const [
+    product,
+    query,
+    tPdp,
+    tCatalog,
+    tNotFound,
+    relatedRes,
+    defaultServiceability,
+  ] = await Promise.all([
+    api.catalog.getProductBySlug(slug, locale),
+    searchParams,
+    getTranslations({ locale, namespace: "pdp" }),
+    getTranslations({ locale, namespace: "catalog" }),
+    getTranslations({ locale, namespace: "notFound" }),
+    api.catalog.searchCatalog({ locale, sort: "popular", per_page: 12 }),
+    api.serviceability.checkPincode("302001"),
+  ]);
 
-  if (!product) {
+  if (!product && !isMockMode()) {
     notFound();
   }
 
   const sizeQueryRaw = Array.isArray(query.size) ? query.size[0] : query.size;
-  const preferredVariant =
-    product.variants.find((v) => v.size_code === sizeQueryRaw) ??
-    product.variants.find((v) => v.available_qty > 0) ??
-    product.variants[0];
-
-  const others = relatedRes.items.filter((item) => item.id !== product.id);
-  const completeTheLookItems = others.slice(0, 4);
-  const similarItems = others.slice(2, 6);
 
   const labels: ProductDetailLabels = {
     homeBreadcrumb: tPdp("homeBreadcrumb"),
@@ -172,6 +180,36 @@ async function PdpContent({
       removeWishlist: tCatalog("removeWishlist"),
     },
   };
+
+  if (!product) {
+    return (
+      <main id="main-content">
+        <Suspense fallback={<PdpSkeletonFallback />}>
+          <MockProductDetailClient
+            slug={slug}
+            locale={locale}
+            preferredSize={sizeQueryRaw}
+            initialServiceability={defaultServiceability}
+            labels={labels}
+            notFoundCopy={{
+              title: tNotFound("title"),
+              body: tNotFound("body"),
+              backHome: tNotFound("backHome"),
+            }}
+          />
+        </Suspense>
+      </main>
+    );
+  }
+
+  const preferredVariant =
+    product.variants.find((v) => v.size_code === sizeQueryRaw) ??
+    product.variants.find((v) => v.available_qty > 0) ??
+    product.variants[0];
+
+  const others = relatedRes.items.filter((item) => item.id !== product.id);
+  const completeTheLookItems = others.slice(0, 4);
+  const similarItems = others.slice(2, 6);
 
   const productGroupJsonLd = {
     "@context": "https://schema.org",

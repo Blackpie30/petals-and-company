@@ -131,6 +131,11 @@ export const ConfirmCheckoutOrderRequestSchema = z.object({
   card_last4: z.string().regex(/^\d{4}$/).optional(),
   card_network: z.enum(["VISA", "MASTERCARD", "RUPAY"]).optional(),
   netbanking_bank_code: z.string().max(24).optional(),
+  emi_tenure_months: z.number().int().positive().optional(),
+  payment_reference: z.string().trim().max(64).optional(),
+  payment_verification_status: z
+    .enum(["NOT_REQUIRED", "VERIFIED", "PENDING_VERIFICATION"])
+    .optional(),
 });
 export type ConfirmCheckoutOrderRequest = z.infer<
   typeof ConfirmCheckoutOrderRequestSchema

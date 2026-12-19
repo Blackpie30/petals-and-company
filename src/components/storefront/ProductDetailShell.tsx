@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type {
   InventoryStreamEvent,
   Locale,
@@ -49,7 +49,27 @@ export function ProductDetailShell({
     isWishlisted,
   } = useStorefrontChrome();
 
-  const liveStockByVariant = useInventoryStream(product.id, product.variants);
+  const [liveProduct, setLiveProduct] = useState<ProductDetailDTO>(product);
+
+  useEffect(() => {
+    let active = true;
+    getApiClient()
+      .catalog.getProductBySlug(product.slug, locale)
+      .then((fresh) => {
+        if (active && fresh) setLiveProduct(fresh);
+      })
+      .catch(() => {
+        // Keep SSR snapshot
+      });
+    return () => {
+      active = false;
+    };
+  }, [locale, product.slug]);
+
+  const liveStockByVariant = useInventoryStream(
+    liveProduct.id,
+    liveProduct.variants
+  );
 
   const { trackEvent } = useEngagementTelemetry({
     productId: product.id,
@@ -154,7 +174,7 @@ export function ProductDetailShell({
   return (
     <div ref={pdpContainerRef}>
       <ProductDetailView
-        product={product}
+        product={liveProduct}
         liveStockByVariant={liveStockByVariant}
         locale={locale}
         previewMode={false}

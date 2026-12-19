@@ -1,7 +1,7 @@
 # UI/UX Design Specification — Petals and Company
 
-**Design Inspiration:** [Biba.in](https://www.biba.in/) Indian ethnic merchandising depth elevated into full-price artisanal luxury  
-**Color System:** Sanzo Wada *A Dictionary of Color Combinations* **Combination #271** + 60% Warm Silk Ivory canvas  
+**Design Inspiration:** [Biba.in](https://www.biba.in/) piece/size clarity, [Aza Fashions](https://www.azafashions.com/) multi-column lookbook mega-menu, and [Bonkers Corner](https://www.bonkerscorner.com/) diagonal shimmer polish  
+**Color System:** Ivory (`#FFFFF0`) canvas with Soft Blush-Mauve Tint (`#F2E9ED`) & White (`#FFFFFF`) elevated cards, Blush (`#F8BED7`), Mauve (`#C092AD`), and Deep Charcoal (`#1A1718`) anchor/CTAs  
 **Token Standard:** W3C Design Tokens Community Group (DTCG) `2025.10` compiled to Tailwind CSS v4 `@theme` ([tokens.css](file:///d:/Petals/docs/tokens.css))  
 **Accessibility Target:** WCAG 2.1/2.2 Level AA/AAA (**48 / 48 verified checks** across Storefront, Admin, Protanopia, and Deuteranopia)
 
@@ -55,15 +55,15 @@
 
 ### Pillar 2: Typography (Multi-Script & Crisp `₹` Alignment)
 Self-hosted at build time via `next/font/google` (`display: 'swap'`) to eliminate CLS:
-- **Display / Editorial:** `Playfair Display` (weights 500, 600, 700; verified `₹` U+20B9) + `Tiro Devanagari Hindi`
+- **Display / Editorial:** `Cormorant Garamond` (weights 500, 600, 700) + `Tiro Devanagari Hindi` (on `/hi`)
 - **UI & Body:** `Plus Jakarta Sans` (variable 400–700) + `Noto Sans Devanagari` (loaded on `/hi`)
 - **Tabular Currency (`₹`):** `Inter` with `font-variant-numeric: tabular-nums` (`.price-tabular`)
 
 | Token | Font Family | Desktop Size / LH | Mobile Size / LH | Weight & Tracking |
 |---|---|---|---|---|
-| `type-hero` | Playfair Display | `48px / 1.15` | `32px / 1.20` | `600`, `-0.02em` |
-| `type-h1` | Playfair Display | `36px / 1.22` | `26px / 1.25` | `600`, `-0.015em` |
-| `type-h2` | Playfair Display | `28px / 1.28` | `22px / 1.30` | `600`, `-0.01em` |
+| `type-hero` | Cormorant Garamond | `48px / 1.15` | `32px / 1.20` | `600`, `-0.02em` |
+| `type-h1` | Cormorant Garamond | `36px / 1.22` | `26px / 1.25` | `600`, `-0.015em` |
+| `type-h2` | Cormorant Garamond | `28px / 1.28` | `22px / 1.30` | `600`, `-0.01em` |
 | `type-h3` | Plus Jakarta Sans | `20px / 1.35` | `18px / 1.35` | `600`, `0em` |
 | `type-body` | Plus Jakarta Sans | `16px / 1.60` | `15px / 1.55` | `400`, `0em` |
 | `type-price` | Inter (tabular) | `18px / 1.25` | `16px / 1.25` | `600`, `0em` |
@@ -75,18 +75,17 @@ Self-hosted at build time via `next/font/google` (`display: 'swap'`) to eliminat
 - **Gutters & Container:** `16px` mobile (`<768px`), `32px` tablet (`768–1023px`), `48px` desktop (`max-w-[1360px] mx-auto`)
 - **PLP Grid Gaps:** `12px` mobile 2-column grid; `24px` desktop 4-column grid
 
-### Pillar 4: Corner-Radius (Tailored Luxury Sharpness)
-- `0px` (`radius-none`): Full-bleed heroes, top announcement ribbon
-- `4px` (`radius-sm`): Product cards, primary CTAs, form inputs (crisp editorial tailoring)
-- `8px` (`radius-md`): Modals, cart/filter drawers, Admin KPI cards, Component Textile Matrix
-- `9999px` (`radius-pill`): Category Inventory Toggle pills, Indian Size Pills, status badges, circular Share/Wishlist buttons
+### Pillar 4: Corner-Radius (Soft Rounded Geometry)
+- `rounded-2xl` (`16px`): Hero banners, mega-menus, modals, drawers, lookbook frames, Category Carousel cards
+- `rounded-xl` (`12px`): Product cards, form inputs, selects, summary boxes, accordions
+- `rounded-full` (`9999px`): Category Inventory Toggle pills, Indian Size Pills, Primary/Secondary CTAs, status badges, circular Share/Wishlist buttons
 
-### Pillar 5: Shadows (Warm Pine-Tinted Elevations)
-Using `#112F2C` alpha values prevents muddy grey shadows against Warm Silk Ivory:
-- `shadow-card-hover`: `0 8px 24px -4px rgba(17, 47, 44, 0.08)`
-- `shadow-sticky-bar`: `0 -4px 16px rgba(17, 47, 44, 0.08)`
-- `shadow-drawer`: `-8px 0 32px rgba(17, 47, 44, 0.14)`
-- `shadow-modal`: `0 20px 48px -8px rgba(17, 47, 44, 0.22)`
+### Pillar 5: Shadows (Deep Charcoal Elevations)
+Using `#1A1718` alpha values pairs naturally with `#FFFFF0`:
+- `shadow-card-hover`: `0 10px 28px -6px rgba(26, 23, 24, 0.12)`
+- `shadow-sticky-bar`: `0 -4px 18px rgba(26, 23, 24, 0.10)`
+- `shadow-drawer`: `-10px 0 36px rgba(26, 23, 24, 0.16)`
+- `shadow-modal`: `0 24px 52px -10px rgba(26, 23, 24, 0.24)`
 
 ### Pillar 6: Size (Ergonomic Mobile & Visual Proportions)
 - **Minimum Touch Target:** `44px × 44px` across all mobile size pills, category toggles, wishlist hearts, share icons, and carousel arrows
@@ -125,7 +124,7 @@ Every interactive component defines explicit **Default, Hover, Active, Focus-Vis
 | **Customer Care Drawer** | Floating `48px` `#112F2C` pill with `#96D1AA` status dot; slide-over drawer (`z-60`) | Displays (1) Zapier Pre-Set Quick-Reply Chips (`#E6F5F5` / `#066E73`) and (2) Guardrailed `Petals Virtual Stylist (AI)` input + `"Talk to Petals Care Team"` escalation button. |
 
 ### Pillar 10: Assets (Brand Identity, Inventory Imagery & Print QR Specs)
-- **Petals and Company Logo Suite (`< 10 KB` SVGs):** Horizontal serif wordmark (Playfair Display with botanical petal ligature) + stacked square monogram (`P&C` for favicons, hangtags, WhatsApp avatar) in 3 colorways: Deep Slate Green (`#112F2C` on ivory), Warm Silk Ivory (`#FAF8F2` on dark footer/packaging), and Monochrome Foil (garment boxes).
+- **Petals and Company Logo Suite (`< 10 KB` SVGs):** Horizontal serif wordmark (Cormorant Garamond botanical motif) + stacked square monogram (`P&C`) in Deep Charcoal (`#1A1718` on `#FFFFF0`), Ivory (`#FFFFF0` on Deep Charcoal footer), and Monochrome Foil.
 - **Inventory Image Pipeline:** Master studio uploads `2400×3000px` (`4:5`, sRGB) shot on neutral alabaster/pure-white sweeps. 5 standard shots per SKU (`HERO_FRONT`, `THREE_QUARTER`, `BACK`, `EMBROIDERY_MACRO`, `DUPATTA_DRAPE` or `UNSTITCHED_FLATLAY`) + optional 8s HLS drape video.
   - PLP Card: `tr=w-480,ar-4-5,c-maintain_ratio,q-78,f-auto`
   - PDP Hero (eager): `tr=w-960,q-82,f-auto`
@@ -138,7 +137,7 @@ Every interactive component defines explicit **Default, Hover, Active, Focus-Vis
 ## 3. Key Storefront & Admin Screen Layouts
 
 ### 3.1 Storefront Pages
-1. **Homepage (`/[locale]`):** Cobalt Green `#96D1AA` Announcement Ribbon → Sticky Header (`Logo | Search | Lang | Profile | Wishlist | Cart`) → Editorial Campaign Hero → **Category Inventory Toggle Bar** → Live-Filtered Product Carousel → Craft & Weaves Editorial Grid → *Most Loved* Engagement Carousel → Brand Story & QR Heritage Banner → 3-Pillar Dark Luxury Footer (`#112F2C`).
+1. **Homepage (`/[locale]`):** Blush `#F8BED7` Announcement Ribbon → Sticky Header (7-Category Aza Mega-Menu) → Rounded Editorial Campaign Hero → Swipeable **7-Category Carousel** → **Category Inventory Toggle Bar** → Live-Filtered Product Carousel → Craft & Weaves Editorial Grid → *Most Loved* Engagement Carousel → Brand Story & QR Heritage Banner → 2-Column Deep Charcoal Footer (`#1A1718`).
 2. **PLP (`/[locale]/c/[...slug]`):** Breadcrumbs + SEO intro → Category Toggle Bar + Construction/In-Stock Toggles → Desktop Facet Sidebar / Mobile Sticky Bottom Filter Sheet (with real-time SKU counts and Country-of-Origin filter) + Sort By → 2-col Mobile / 4-col Desktop `4:5` grid.
 3. **PDP (`/[locale]/p/[slug]`):** `4:5` Gallery + Macro Zoom + HLS Drape Video + Share button → Title, Craft Tag, `.price-tabular` `₹` + 30-Day Lowest Prior Price → `IndianSizeSelector` + `DualFitModal` (or Unstitched Meterage Card) → Live SSE Stock Badge → Pincode Delivery Widget → `ComponentTextileCard` → Legal Metrology Block → *Complete the Look* & *Similar in Your Size* carousels → `StickyMobileATCBar`.
 4. **QR About Us (`/[locale]/about-us`):** Clutter-free mobile-editorial provenance story (Jaipur/Indian artisan ateliers, weave close-ups, wash-care guide, direct WhatsApp stylist link, curated New Arrivals carousel).

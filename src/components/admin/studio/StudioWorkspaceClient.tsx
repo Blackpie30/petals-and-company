@@ -10,6 +10,7 @@ import type {
   MerchandisingProposalDTO,
   ProductCardDTO,
   ProductDetailDTO,
+  SiteConfigDTO,
   StaffAuditLogDTO,
   StaffUserDTO,
   StudioPublishPermission,
@@ -19,18 +20,25 @@ import type { LiveStockByVariantMap } from "@/hooks/useInventoryStream";
 import { canPublishDirectly } from "@/lib/admin-rbac";
 import { computeDiscountPct, formatMinorCurrency } from "@/lib/currency";
 import { isPriceInGstCliff } from "@/lib/gst";
+import { normalizeProductSlug } from "@/lib/slug";
 import { getApiClient, PetalsApiError } from "@/services/api";
+import { ConfirmRemoveProductModal } from "@/components/admin/ConfirmRemoveProductModal";
 import { ProductCardView } from "@/components/catalog/ProductCardView";
 import { ProductDetailView } from "@/components/storefront/ProductDetailView";
 import { HeroBannerView } from "@/components/catalog/HeroBannerView";
 import { HomepageSectionView } from "@/components/catalog/HomepageSectionView";
+import {
+  MediaDropzoneUploader,
+  ProductGalleryManager,
+} from "./MediaDropzoneUploader";
+import { SiteManagerPanel } from "./SiteManagerPanel";
 import {
   createBlankProductDraft,
   getStudioCardLabels,
   getStudioPdpLabels,
 } from "./StudioLabels";
 
-type StudioTab = "product" | "banner" | "homepage";
+type StudioTab = "product" | "banner" | "homepage" | "site";
 
 export function StudioWorkspaceClient({
   staff,
@@ -45,6 +53,15 @@ export function StudioWorkspaceClient({
   const [previewKind, setPreviewKind] = useState<"card" | "pdp">("card");
 
   const [catalogProducts, setCatalogProducts] = useState<ProductDetailDTO[]>([]);
+  const [studioStatusTab, setStudioStatusTab] = useState<"ACTIVE" | "ARCHIVED">("ACTIVE");
+  const [availableCategories, setAvailableCategories] = useState<Array<{ slug: string; name: string }>>([]);
+  const [removeTarget, setRemoveTarget] = useState<{
+    products: ProductDetailDTO[];
+    referenced: boolean;
+    orderCount: number;
+    returnCount: number;
+  } | null>(null);
+  const [removeBusy, setRemoveBusy] = useState(false);
   const [selectedSlug, setSelectedSlug] = useState<string>("");
   const [draftProduct, setDraftProduct] = useState<ProductDetailDTO | null>(null);
   const [hiTitleDraft, setHiTitleDraft] = useState("");
@@ -57,6 +74,7 @@ export function StudioWorkspaceClient({
   const [sections, setSections] = useState<HomepageSectionDTO[]>([]);
   const [selectedSectionId, setSelectedSectionId] = useState<string>("");
   const [allCatalogCards, setAllCatalogCards] = useState<ProductCardDTO[]>([]);
+  const [siteConfig, setSiteConfig] = useState<SiteConfigDTO | null>(null);
 
   const [proposals, setProposals] = useState<MerchandisingProposalDTO[]>([]);
   const [auditLogs, setAuditLogs] = useState<StaffAuditLogDTO[]>([]);
@@ -67,28 +85,28 @@ export function StudioWorkspaceClient({
   const [feedback, setFeedback] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
 
   const loadWorkspaceData = useCallback(
     async (localeToLoad: Locale) => {
       const api = getApiClient();
-      const [searchRes, bannerRows, sectionRows, propRows, logRows, priceRows] =
+      const [searchRes, bannerRows, sectionRows, propRows, logRows, priceRows, siteCfg, allAdminProds, cats] =
         await Promise.all([
-          api.catalog.searchCatalog({ locale: localeToLoad, per_page: 24 }),
+          api.catalog.searchCatalog({ locale: localeToLoad, per_page: 60 }),
           api.catalog.getBanners(localeToLoad),
           api.catalog.getHomepageSections(localeToLoad),
           api.admin.listStudioProposals(),
           api.admin.listStaffAuditLogs(),
           api.admin.listVariantPriceHistory(),
+          api.admin.getSiteConfig(),
+          api.admin.listProductsAdmin({ includeArchived: true }),
+          api.catalog.getCategories(localeToLoad),
         ]);
 
       setAllCatalogCards(searchRes.items);
-      const fullDetails = (
-        await Promise.all(
-          searchRes.items.map((c) =>
-            api.catalog.getProductBySlug(c.slug, localeToLoad)
-          )
-        )
-      ).filter((p): p is ProductDetailDTO => p !== null);
+      setSiteConfig(siteCfg);
+      setAvailableCategories(cats.map((c) => ({ slug: c.slug, name: c.name })));
+      const fullDetails = allAdminProds;
 
       setCatalogProducts(fullDetails);
       setBanners(bannerRows);
@@ -255,10 +273,12 @@ export function StudioWorkspaceClient({
       });
 
       if (res.mode === "PUBLISHED_LIVE") {
+        setHasUnsavedChanges(false);
         setFeedback(
           `Published Live (${params.permission}) — storefront & audit ledger updated.`
         );
       } else {
+        setHasUnsavedChanges(false);
         setFeedback(
           `Submitted Proposal to Owner (${res.proposal?.title}) — queued for /admin/owner/approvals.`
         );
@@ -280,19 +300,6 @@ export function StudioWorkspaceClient({
       setSubmitting(false);
     }
   }
-
-  const moveMedia = (idx: number, dir: -1 | 1) => {
-    if (!draftProduct) return;
-    const nextIdx = idx + dir;
-    if (nextIdx < 0 || nextIdx >= draftProduct.media.length) return;
-    const nextMedia = [...draftProduct.media];
-    const [moved] = nextMedia.splice(idx, 1);
-    nextMedia.splice(nextIdx, 0, moved!);
-    setDraftProduct({
-      ...draftProduct,
-      media: nextMedia.map((m, i) => ({ ...m, sort_order: i + 1 })),
-    });
-  };
 
   const moveSectionOrder = (idx: number, dir: -1 | 1) => {
     const nextIdx = idx + dir;
@@ -333,7 +340,9 @@ export function StudioWorkspaceClient({
       ? "catalog:publish"
       : activeTab === "banner"
         ? "banners:publish"
-        : "homepage:publish";
+        : activeTab === "site"
+          ? "site:manage"
+          : "homepage:publish";
   const canPublishCurrent = canPublishDirectly(staff, currentTabPermission);
   const canPublishPrice = canPublishDirectly(staff, "pricing:publish");
 
@@ -347,8 +356,9 @@ export function StudioWorkspaceClient({
           {(
             [
               ["product", "Product Studio"],
-              ["banner", "Visual Banner Manager"],
+              ["banner", "Hero & Banners"],
               ["homepage", "Front-Page Merchandiser"],
+              ["site", "Site Manager"],
             ] as const
           ).map(([key, label]) => (
             <button
@@ -426,15 +436,24 @@ export function StudioWorkspaceClient({
             <button
               type="button"
               disabled={submitting}
-              onClick={() =>
+              onClick={() => {
+                const normalizedSlug = normalizeProductSlug(
+                  draftProduct.slug || draftProduct.title
+                );
+                const normalizedProduct: ProductDetailDTO = {
+                  ...draftProduct,
+                  slug: normalizedSlug,
+                };
+                setDraftProduct(normalizedProduct);
+                setSelectedSlug(normalizedSlug);
                 void runStudioPublish({
                   permission: "catalog:publish",
                   entityType: "PRODUCT",
-                  entityId: draftProduct.id,
-                  title: `${draftProduct.style_code}: ${draftProduct.title}`,
-                  payload: { product: draftProduct },
-                })
-              }
+                  entityId: normalizedProduct.id,
+                  title: `${normalizedProduct.style_code}: ${normalizedProduct.title}`,
+                  payload: { product: normalizedProduct },
+                });
+              }}
               data-testid="studio-primary-catalog-cta"
               className={`min-h-11 rounded-sm px-4 text-xs font-semibold text-ink-inverse ${
                 canPublishCurrent
@@ -520,29 +539,124 @@ export function StudioWorkspaceClient({
         <section className="space-y-5 rounded-md border border-border-hairline bg-surface-elevated p-5 lg:col-span-5">
           {activeTab === "product" && draftProduct && (
             <div className="space-y-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setStudioStatusTab("ACTIVE")}
+                  className={`min-h-9 rounded-full px-3 text-xs font-semibold ${
+                    studioStatusTab === "ACTIVE"
+                      ? "bg-brand-anchor text-ink-inverse"
+                      : "border border-border-hairline bg-surface-card text-ink-heading"
+                  }`}
+                >
+                  Active ({catalogProducts.filter((p) => p.status !== "ARCHIVED").length})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setStudioStatusTab("ARCHIVED")}
+                  className={`min-h-9 rounded-full px-3 text-xs font-semibold ${
+                    studioStatusTab === "ARCHIVED"
+                      ? "bg-brand-anchor text-ink-inverse"
+                      : "border border-border-hairline bg-surface-card text-ink-heading"
+                  }`}
+                >
+                  Archived ({catalogProducts.filter((p) => p.status === "ARCHIVED").length})
+                </button>
+              </div>
+
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <select
                   value={selectedSlug}
                   onChange={(e) => void handleSelectProductSlug(e.target.value)}
                   aria-label="Select product to edit"
                   data-testid="studio-product-select"
-                  className="min-h-11 flex-1 rounded-sm border border-border-input bg-surface-elevated px-3 text-xs font-semibold"
+                  className="min-h-11 flex-1 rounded-full border border-border-input bg-surface-elevated px-3 text-xs font-semibold"
                 >
-                  {catalogProducts.map((p) => (
-                    <option key={p.id} value={p.slug}>
-                      {p.style_code} — {p.title}
-                    </option>
-                  ))}
+                  {catalogProducts
+                    .filter((p) =>
+                      studioStatusTab === "ARCHIVED"
+                        ? p.status === "ARCHIVED"
+                        : p.status !== "ARCHIVED"
+                    )
+                    .map((p) => (
+                      <option key={p.id} value={p.slug}>
+                        {p.style_code} — {p.title}
+                      </option>
+                    ))}
                 </select>
                 <button
                   type="button"
                   onClick={handleNewProduct}
                   data-testid="studio-new-product-btn"
-                  className="min-h-11 rounded-sm border border-brand-anchor px-3 text-xs font-semibold text-brand-anchor hover:bg-brand-teal-tint"
+                  className="min-h-11 rounded-full border border-brand-anchor px-3.5 text-xs font-semibold text-brand-anchor hover:bg-brand-teal-tint"
                 >
                   + New Product
                 </button>
+                {draftProduct.status === "ARCHIVED" ? (
+                  <button
+                    type="button"
+                    data-testid="studio-restore-product-btn"
+                    onClick={async () => {
+                      const res = await getApiClient().admin.restoreProduct(
+                        draftProduct.id
+                      );
+                      setFeedback(
+                        res.mode === "RESTORED"
+                          ? `Restored ${draftProduct.style_code} live.`
+                          : `Submitted restore request for ${draftProduct.style_code}.`
+                      );
+                      await loadWorkspaceData(studioLocale);
+                    }}
+                    className="min-h-11 rounded-full bg-brand-anchor px-3.5 text-xs font-semibold text-ink-inverse"
+                  >
+                    Restore Live
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    data-testid="studio-remove-product-btn"
+                    onClick={async () => {
+                      const ref = await getApiClient().admin.isProductReferenced(
+                        draftProduct.id
+                      );
+                      setRemoveTarget({
+                        products: [draftProduct],
+                        referenced: ref.referenced,
+                        orderCount: ref.orderCount,
+                        returnCount: ref.returnCount,
+                      });
+                    }}
+                    className="min-h-11 rounded-full border border-semantic-error/40 bg-semantic-error-bg px-3.5 text-xs font-semibold text-semantic-error"
+                  >
+                    Remove
+                  </button>
+                )}
               </div>
+
+              {availableCategories.length > 0 && (
+                <label className="block space-y-1 text-xs">
+                  <span className="font-semibold text-ink-heading">
+                    Storefront Category (10 Categories)
+                  </span>
+                  <select
+                    value={draftProduct.category_slug}
+                    onChange={(e) => {
+                      setHasUnsavedChanges(true);
+                      setDraftProduct({
+                        ...draftProduct,
+                        category_slug: e.target.value,
+                      });
+                    }}
+                    className="min-h-11 w-full rounded-full border border-border-input bg-surface-elevated px-3 text-xs font-semibold"
+                  >
+                    {availableCategories.map((cat) => (
+                      <option key={cat.slug} value={cat.slug}>
+                        {cat.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
 
               <div className="inline-flex rounded-sm border border-border-hairline bg-surface-card p-1 text-xs">
                 <button
@@ -776,38 +890,48 @@ export function StudioWorkspaceClient({
                 </div>
               )}
 
-              {/* Media Gallery Reorder */}
-              <div className="space-y-1.5 text-xs">
-                <p className="font-semibold text-ink-heading">
-                  Media Packshots & Ordering
-                </p>
-                {draftProduct.media.map((m, idx) => (
-                  <div
-                    key={m.id}
-                    className="flex items-center justify-between gap-2 rounded-sm border border-border-hairline bg-surface-card px-2.5 py-1.5"
-                  >
-                    <span className="truncate text-ink-body">
-                      {m.sort_order}. {m.shot_role}
-                    </span>
-                    <div className="flex gap-1">
-                      <button
-                        type="button"
-                        onClick={() => moveMedia(idx, -1)}
-                        className="min-h-11 min-w-11 rounded-sm border border-border-hairline bg-surface-elevated"
-                      >
-                        ↑
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => moveMedia(idx, 1)}
-                        className="min-h-11 min-w-11 rounded-sm border border-border-hairline bg-surface-elevated"
-                      >
-                        ↓
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
+              {/* Inventory Media Picture Uploader & Reorder */}
+              <ProductGalleryManager
+                media={draftProduct.media}
+                onChange={(mapped) => {
+                  setDraftProduct({ ...draftProduct, media: mapped });
+                }}
+              />
+              {canPublishCurrent && (
+                <button
+                  type="button"
+                  data-testid="studio-save-gallery-btn"
+                  onClick={async () => {
+                    setFeedback(null);
+                    setErrorMsg(null);
+                    try {
+                      const updated = await getApiClient().admin.updateProductGallery(
+                        draftProduct.id,
+                        draftProduct.media.map((m, idx) => ({
+                          url: m.url,
+                          alt_text: m.alt_text,
+                          sort_order: idx + 1,
+                          is_primary: idx === 0,
+                        }))
+                      );
+                      setDraftProduct(updated);
+                      setHasUnsavedChanges(false);
+                      setFeedback(
+                        "Product gallery images saved and live on Storefront PLP & PDP."
+                      );
+                    } catch (err) {
+                      setErrorMsg(
+                        err instanceof Error
+                          ? err.message
+                          : "Failed to save product gallery."
+                      );
+                    }
+                  }}
+                  className="min-h-11 w-full rounded-full bg-cta-primary px-4 text-xs font-semibold text-ink-inverse hover:bg-cta-hover"
+                >
+                  Save Gallery Live
+                </button>
+              )}
             </div>
           )}
 
@@ -928,6 +1052,57 @@ export function StudioWorkspaceClient({
                   />
                 </label>
               </div>
+
+              {/* Hero Picture Swapper */}
+              <div className="space-y-3 rounded-2xl border border-border-hairline bg-surface-card p-3">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-xs font-semibold text-ink-heading">
+                    Hero Studio Photo Swapper
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setDraftBanner({
+                        ...draftBanner,
+                        media_url: "/images/hero-lineup.jpg",
+                        mobile_media_url: null,
+                        focal_point: "TOP",
+                        headroom_crop_pct: 18,
+                        edge_blend: true,
+                      })
+                    }
+                    className="rounded-full border border-border-hairline bg-surface-elevated px-3 py-1 text-xs font-semibold text-brand-anchor"
+                  >
+                    Reset Default
+                  </button>
+                </div>
+
+                <MediaDropzoneUploader
+                  label="Upload Desktop Hero Photo"
+                  role="HERO_DESKTOP"
+                  onUploaded={(uploaded) => {
+                    if (uploaded[0]) {
+                      setDraftBanner({
+                        ...draftBanner,
+                        media_url: uploaded[0].url,
+                      });
+                    }
+                  }}
+                />
+
+                <MediaDropzoneUploader
+                  label="Upload Optional Mobile Hero Photo"
+                  role="HERO_MOBILE"
+                  onUploaded={(uploaded) => {
+                    if (uploaded[0]) {
+                      setDraftBanner({
+                        ...draftBanner,
+                        mobile_media_url: uploaded[0].url,
+                      });
+                    }
+                  }}
+                />
+              </div>
             </div>
           )}
 
@@ -1046,17 +1221,41 @@ export function StudioWorkspaceClient({
               )}
             </div>
           )}
+
+          {activeTab === "site" && siteConfig && (
+            <SiteManagerPanel
+              staff={staff}
+              config={siteConfig}
+              onChange={(nextCfg) => {
+                setHasUnsavedChanges(true);
+                setSiteConfig(nextCfg);
+              }}
+              onSaved={(saved, message) => {
+                setSiteConfig(saved);
+                setHasUnsavedChanges(false);
+                setFeedback(message);
+                setErrorMsg(null);
+              }}
+              onError={(msg) => setErrorMsg(msg)}
+            />
+          )}
         </section>
 
-        {/* Right Zero-Drift Preview Frame */}
-        <section className="space-y-3 rounded-md border border-border-hairline bg-surface-card p-4 lg:col-span-7">
+        {/* Right Zero-Drift Sticky Preview Frame */}
+        <section className="space-y-3 rounded-2xl border border-border-hairline bg-surface-card p-4 lg:sticky lg:top-20 lg:col-span-7 lg:self-start">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-hairline pb-3">
             <span
               data-testid="studio-preview-badge"
-              className="rounded-pill bg-semantic-cliff-bg px-3 py-1 text-xs font-semibold tracking-wider text-semantic-warning-ink uppercase"
+              className={`rounded-pill px-3 py-1 text-xs font-semibold tracking-wider uppercase ${
+                hasUnsavedChanges
+                  ? "bg-semantic-cliff-bg text-semantic-warning-ink"
+                  : "bg-semantic-success-bg text-semantic-success"
+              }`}
             >
-              LIVE PREVIEW — UNSAVED CHANGES ({viewport.toUpperCase()} •{" "}
-              {studioLocale.toUpperCase()})
+              {hasUnsavedChanges
+                ? "LIVE PREVIEW — UNSAVED CHANGES"
+                : "LIVE PREVIEW — SYNCED"}{" "}
+              ({viewport.toUpperCase()} • {studioLocale.toUpperCase()})
             </span>
             <span className="text-xs text-ink-muted">
               previewMode=true • Zero side effects
@@ -1126,6 +1325,48 @@ export function StudioWorkspaceClient({
                 }}
               />
             )}
+
+            {activeTab === "site" && siteConfig && (
+              <HeroBannerView
+                banner={{
+                  id: "preview-hero",
+                  placement: "HOME_HERO",
+                  locale: studioLocale,
+                  overline:
+                    studioLocale === "hi"
+                      ? siteConfig.hero_eyebrow_hi
+                      : siteConfig.hero_eyebrow_en,
+                  title: [
+                    studioLocale === "hi"
+                      ? siteConfig.hero_headline_line1_hi
+                      : siteConfig.hero_headline_line1_en,
+                    studioLocale === "hi"
+                      ? siteConfig.hero_headline_line2_hi
+                      : siteConfig.hero_headline_line2_en,
+                  ]
+                    .filter(Boolean)
+                    .join("\n"),
+                  body:
+                    studioLocale === "hi"
+                      ? siteConfig.hero_subtitle_hi
+                      : siteConfig.hero_subtitle_en,
+                  cta_label:
+                    studioLocale === "hi"
+                      ? siteConfig.hero_cta_label_hi
+                      : siteConfig.hero_cta_label_en,
+                  cta_href: siteConfig.hero_cta_href,
+                  media_url:
+                    siteConfig.hero_desktop_url || "/images/hero-lineup.jpg",
+                  mobile_media_url: siteConfig.hero_mobile_url ?? null,
+                  focal_point: siteConfig.hero_focal_point,
+                  headroom_crop_pct: siteConfig.hero_headroom_crop_pct,
+                  edge_blend: siteConfig.hero_edge_blend,
+                  is_active: true,
+                  sort_order: 1,
+                }}
+                previewMode
+              />
+            )}
           </div>
         </section>
       </div>
@@ -1191,6 +1432,57 @@ export function StudioWorkspaceClient({
           </ul>
         </section>
       </div>
+
+      <ConfirmRemoveProductModal
+        open={Boolean(removeTarget)}
+        products={removeTarget?.products ?? []}
+        isReferenced={Boolean(removeTarget?.referenced)}
+        orderCount={removeTarget?.orderCount ?? 0}
+        returnCount={removeTarget?.returnCount ?? 0}
+        canPublishDirect={canPublishCurrent}
+        submitting={removeBusy}
+        onClose={() => setRemoveTarget(null)}
+        onArchive={async () => {
+          if (!removeTarget?.products[0]) return;
+          setRemoveBusy(true);
+          try {
+            const res = await getApiClient().admin.archiveProduct(
+              removeTarget.products[0].id
+            );
+            setFeedback(
+              res.mode === "ARCHIVED"
+                ? `Archived ${removeTarget.products[0].style_code} — hidden from storefront.`
+                : `Submitted archive request for ${removeTarget.products[0].style_code} to Owner approvals.`
+            );
+            setRemoveTarget(null);
+            await loadWorkspaceData(studioLocale);
+          } finally {
+            setRemoveBusy(false);
+          }
+        }}
+        onDeletePermanent={async () => {
+          if (!removeTarget?.products[0]) return;
+          setRemoveBusy(true);
+          try {
+            await getApiClient().admin.deleteProductPermanently(
+              removeTarget.products[0].id
+            );
+            setFeedback(
+              `Permanently deleted ${removeTarget.products[0].style_code}.`
+            );
+            setRemoveTarget(null);
+            setDraftProduct(null);
+            await loadWorkspaceData(studioLocale);
+          } catch (err) {
+            setErrorMsg(
+              err instanceof Error ? err.message : "Delete failed."
+            );
+            setRemoveTarget(null);
+          } finally {
+            setRemoveBusy(false);
+          }
+        }}
+      />
     </div>
   );
 }

@@ -113,7 +113,7 @@ export default async function AboutUsPage({
 
         <div className="flex flex-wrap items-center gap-3 pt-2">
           <a
-            href="https://wa.me/911414002710?text=Hello%20Petals%20Jaipur%20Atelier%20Stylist"
+            href="https://wa.me/919983692256"
             target="_blank"
             rel="noopener noreferrer"
             data-testid="about-whatsapp-stylist-cta"

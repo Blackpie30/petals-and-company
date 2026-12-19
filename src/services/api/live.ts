@@ -26,12 +26,14 @@ import {
   ReturnEligibilityResponseSchema,
   ReturnRequestSchema,
   ServiceabilitySchema,
+  SiteConfigSchema,
   StaffAuditLogSchema,
   StaffUserSchema,
   StudioActionResponseSchema,
   SupportConversationSchema,
   SupportPresetChipSchema,
   SupportPresetTriggerResponseSchema,
+  UnifiedLoginResponseSchema,
   VariantPriceHistoryEntrySchema,
 } from "@/contracts";
 import { getApiBaseUrl } from "../config";
@@ -55,6 +57,10 @@ export function createLiveApiClient(): PetalsApiClient {
         apiFetch("/catalog/homepage-sections", {
           query: { locale },
           schema: z.array(HomepageSectionSchema),
+        }),
+      getSiteConfig: () =>
+        apiFetch("/catalog/site-config", {
+          schema: SiteConfigSchema,
         }),
       searchCatalog: (query) =>
         apiFetch("/catalog/search", {
@@ -124,6 +130,18 @@ export function createLiveApiClient(): PetalsApiClient {
           method: "POST",
           body: input,
           schema: AuthSessionSchema,
+        }),
+      loginUnified: (input) =>
+        apiFetch("/auth/login-unified", {
+          method: "POST",
+          body: input,
+          schema: UnifiedLoginResponseSchema,
+        }),
+      completeUnifiedStaffMfa: (input) =>
+        apiFetch("/auth/login-unified/mfa", {
+          method: "POST",
+          body: input,
+          schema: StaffUserSchema,
         }),
       registerWithEmail: (input) =>
         apiFetch("/auth/register-email", {
@@ -437,6 +455,68 @@ export function createLiveApiClient(): PetalsApiClient {
           method: "POST",
           body: input,
           schema: OutboundMessageLogSchema,
+        }),
+      getSiteConfig: () =>
+        apiFetch("/admin/site-config", {
+          schema: SiteConfigSchema,
+        }),
+      updateSiteConfig: (config) =>
+        apiFetch("/admin/site-config", {
+          method: "PUT",
+          body: config,
+          schema: SiteConfigSchema,
+        }),
+      updateProductGallery: (productId, media) =>
+        apiFetch(`/admin/products/${encodeURIComponent(productId)}/gallery`, {
+          method: "PUT",
+          body: { media },
+          schema: ProductDetailSchema,
+        }),
+      listProductsAdmin: (options) =>
+        apiFetch("/admin/products", {
+          query: options?.includeArchived ? { include_archived: "true" } : undefined,
+          schema: z.array(ProductDetailSchema),
+        }),
+      isProductReferenced: (productId) =>
+        apiFetch(`/admin/products/${encodeURIComponent(productId)}/references`, {
+          schema: z.object({
+            referenced: z.boolean(),
+            orderCount: z.number().int().nonnegative(),
+            returnCount: z.number().int().nonnegative(),
+          }),
+        }),
+      archiveProduct: (productId) =>
+        apiFetch(`/admin/products/${encodeURIComponent(productId)}/archive`, {
+          method: "POST",
+          schema: z.object({
+            mode: z.enum(["ARCHIVED", "PROPOSAL_SUBMITTED"]),
+            product: ProductDetailSchema.optional(),
+            proposal: MerchandisingProposalSchema.optional(),
+          }),
+        }),
+      restoreProduct: (productId) =>
+        apiFetch(`/admin/products/${encodeURIComponent(productId)}/restore`, {
+          method: "POST",
+          schema: z.object({
+            mode: z.enum(["RESTORED", "PROPOSAL_SUBMITTED"]),
+            product: ProductDetailSchema.optional(),
+            proposal: MerchandisingProposalSchema.optional(),
+          }),
+        }),
+      deleteProductPermanently: (productId) =>
+        apiFetch(`/admin/products/${encodeURIComponent(productId)}`, {
+          method: "DELETE",
+          schema: z.object({ deleted: z.boolean() }),
+        }),
+      listOrdersAdmin: () =>
+        apiFetch("/admin/orders", {
+          schema: z.array(OrderSchema),
+        }),
+      updateOrderFulfillmentStatus: (orderId, input) =>
+        apiFetch(`/admin/orders/${encodeURIComponent(orderId)}/status`, {
+          method: "PATCH",
+          body: JSON.stringify(input),
+          schema: OrderSchema,
         }),
     },
   };

@@ -4,10 +4,10 @@ import { getMessages, getTranslations, setRequestLocale } from "next-intl/server
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import {
+  cormorant,
   inter,
   jakarta,
   notoDevanagari,
-  playfair,
   tiroDevanagari,
 } from "@/lib/fonts";
 import { StorefrontProvider } from "@/components/chrome/StorefrontProvider";
@@ -15,7 +15,6 @@ import { AnnouncementRibbon } from "@/components/chrome/AnnouncementRibbon";
 import { HeaderChrome } from "@/components/chrome/HeaderChrome";
 import { LuxuryFooter } from "@/components/chrome/LuxuryFooter";
 import { DPDPConsentBanner } from "@/components/compliance/DPDPConsentBanner";
-import { StorefrontCareTrigger } from "@/components/care/StorefrontCareTrigger";
 import "../../tokens.css";
 
 export function generateStaticParams() {
@@ -66,7 +65,7 @@ export default async function StorefrontLocaleLayout({
   ]);
 
   const fontVariables = [
-    playfair.variable,
+    cormorant.variable,
     jakarta.variable,
     inter.variable,
     ...(locale === "hi" ? [tiroDevanagari.variable, notoDevanagari.variable] : []),
@@ -89,7 +88,6 @@ export default async function StorefrontLocaleLayout({
             <div className="flex flex-1 flex-col">{children}</div>
             <LuxuryFooter locale={locale} />
             <DPDPConsentBanner locale={locale} />
-            <StorefrontCareTrigger locale={locale} />
           </StorefrontProvider>
         </NextIntlClientProvider>
       </body>

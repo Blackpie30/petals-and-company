@@ -13,6 +13,7 @@ import {
   SEED_CUSTOMER,
   SEED_ORDERS,
 } from "@/services/mocks/fixtures/customer-orders-returns.fixtures";
+import { createBlankProductDraft } from "@/components/admin/studio/StudioLabels";
 import { createMockApiClient } from "@/services/mocks/mock-client";
 
 const VALID_TOTP = "123456";
@@ -276,5 +277,51 @@ describe("Step 8 Admin RBAC, Visual Studio, Excel Importer, Return Dossier & Gov
       await client.admin.getOwnerFinanceSummary()
     );
     expect(finance.gross_gmv_paise).toBeGreaterThan(0);
+  });
+
+  it("publishes a brand-new custom product from Studio and retrieves it via getProductBySlug in en and hi with case-insensitive normalized slug", async () => {
+    const client = createMockApiClient();
+    const owner = SEED_STAFF_USERS[0]!;
+    await client.admin.loginStaff({
+      email: owner.email,
+      password: "demo",
+      totp_code: VALID_TOTP,
+    });
+
+    const customDraft = createBlankProductDraft();
+    customDraft.title = "Jaipur Crimson Bandhej Pure Silk Suit Set";
+    customDraft.slug = "  Jaipur Crimson Bandhej Pure Silk Suit Set!  ";
+
+    const res = await client.admin.executeStudioAction({
+      permission: "catalog:publish",
+      entity_type: "PRODUCT",
+      entity_id: customDraft.id,
+      title: `${customDraft.style_code}: ${customDraft.title}`,
+      payload: { product: customDraft },
+    });
+    expect(res.mode).toBe("PUBLISHED_LIVE");
+
+    const expectedSlug = "jaipur-crimson-bandhej-pure-silk-suit-set";
+    const foundEn = await client.catalog.getProductBySlug(expectedSlug, "en");
+    const foundHi = await client.catalog.getProductBySlug(expectedSlug, "hi");
+    const foundUpper = await client.catalog.getProductBySlug(
+      expectedSlug.toUpperCase(),
+      "en"
+    );
+
+    expect(foundEn).not.toBeNull();
+    expect(foundEn?.slug).toBe(expectedSlug);
+    expect(foundEn?.title).toBe("Jaipur Crimson Bandhej Pure Silk Suit Set");
+    expect(foundHi).not.toBeNull();
+    expect(foundHi?.title).toBe("Jaipur Crimson Bandhej Pure Silk Suit Set");
+    expect(foundUpper?.id).toBe(customDraft.id);
+
+    const searchRes = await client.catalog.searchCatalog({
+      locale: "en",
+      per_page: 24,
+    });
+    expect(searchRes.items.some((item) => item.slug === expectedSlug)).toBe(
+      true
+    );
   });
 });

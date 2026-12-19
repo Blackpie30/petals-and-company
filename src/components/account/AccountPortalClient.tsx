@@ -13,22 +13,13 @@ import type {
 } from "@/contracts";
 import { Link } from "@/i18n/navigation";
 import { formatMinorCurrency } from "@/lib/currency";
+import { STANDARD_SIZES } from "@/lib/sizes";
 import { getApiClient } from "@/services/api";
 import { useStorefrontChrome } from "@/components/chrome/StorefrontProvider";
 import { ProductCardView } from "@/components/catalog/ProductCardView";
 import { GstInvoiceModal } from "./GstInvoiceModal";
 
-const SIZE_OPTIONS: IndianSizeCode[] = [
-  "30/XS",
-  "32/S",
-  "34/M",
-  "36/L",
-  "38/XL",
-  "40/2XL",
-  "42/3XL",
-  "44/4XL",
-  "46/4XL",
-];
+const SIZE_OPTIONS: IndianSizeCode[] = [...STANDARD_SIZES];
 
 const ADDRESS_LABELS: AddressLabel[] = ["HOME", "WORK", "GIFT", "OTHER"];
 
@@ -119,7 +110,7 @@ export function AccountPortalClient({
   const [allCards, setAllCards] = useState<ProductCardDTO[]>([]);
 
   const [profileName, setProfileName] = useState("");
-  const [profileSize, setProfileSize] = useState<IndianSizeCode>("34/M");
+  const [profileSize, setProfileSize] = useState<IndianSizeCode>("M - 38");
   const [profileLocale, setProfileLocale] = useState<Locale>(locale);
   const [profileSaved, setProfileSaved] = useState(false);
 
@@ -159,7 +150,7 @@ export function AccountPortalClient({
     Promise.resolve().then(() => {
       if (!customer) return;
       setProfileName(customer.full_name ?? "");
-      setProfileSize(customer.preferred_size_code ?? "34/M");
+      setProfileSize(customer.preferred_size_code ?? "M - 38");
       setProfileLocale(customer.preferred_locale);
     });
   }, [customer]);

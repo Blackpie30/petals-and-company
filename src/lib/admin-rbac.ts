@@ -45,6 +45,12 @@ export const TOGGLEABLE_EMPLOYEE_PERMISSIONS: ReadonlyArray<{
     description:
       "Publish homepage carousel slots and editorial merchandising order directly.",
   },
+  {
+    key: "site:manage",
+    label: "Site Manager & Media",
+    description:
+      "Add, edit, or hide header links, categories, hero imagery, sections, and footer blocks live.",
+  },
 ];
 
 const OWNER_ONLY_PERMISSION_SET = new Set<StaffPermission>([

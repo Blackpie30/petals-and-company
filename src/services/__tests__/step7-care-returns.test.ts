@@ -157,7 +157,7 @@ describe("Step 7 QR Provenance, Hybrid Care Guardrails & Pre-T&C Return Portal",
     const sizeQueryEn = AIChatResponseSchema.parse(
       await client.care.sendAiMessage({
         locale: "en",
-        message: "What size should I pick if I wear Biba 34/M?",
+        message: "What size should I pick if I wear Biba M - 38?",
       })
     );
     expect(sizeQueryEn.escalated).toBe(false);

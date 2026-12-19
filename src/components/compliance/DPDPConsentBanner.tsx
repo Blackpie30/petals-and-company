@@ -101,7 +101,7 @@ export function DPDPConsentBanner({ locale }: DPDPConsentBannerProps) {
           data-testid="dpdp-consent-banner"
           className="fixed inset-x-0 bottom-0 z-70 mx-auto max-w-4xl p-3 sm:bottom-4 sm:p-4"
         >
-          <div className="max-h-screen overflow-y-auto rounded-md border border-border-hairline bg-surface-elevated p-5 shadow-modal sm:p-6">
+          <div className="max-h-screen overflow-y-auto rounded-2xl border border-border-hairline bg-surface-elevated p-5 shadow-modal sm:p-6">
             <div className="flex items-start justify-between gap-4 border-b border-border-hairline pb-3">
               <div className="space-y-1">
                 <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-brand-teal-link uppercase">
@@ -120,7 +120,7 @@ export function DPDPConsentBanner({ locale }: DPDPConsentBannerProps) {
                 type="button"
                 onClick={closeConsentPreferences}
                 aria-label="Close"
-                className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-sm border border-border-hairline text-ink-body transition-colors hover:bg-brand-teal-tint"
+                className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full border border-border-hairline text-ink-body transition-colors hover:bg-brand-teal-tint"
               >
                 <CloseIcon className="h-4 w-4" />
               </button>
@@ -133,7 +133,7 @@ export function DPDPConsentBanner({ locale }: DPDPConsentBannerProps) {
                   <label
                     key={purpose}
                     htmlFor={`dpdp-purpose-${purpose}`}
-                    className="flex min-h-11 cursor-pointer items-start gap-3 rounded-sm border border-border-hairline bg-surface-card p-3 transition-colors hover:border-brand-anchor"
+                    className="flex min-h-11 cursor-pointer items-start gap-3 rounded-xl border border-border-hairline bg-surface-card p-3 transition-colors hover:border-brand-anchor"
                   >
                     <input
                       id={`dpdp-purpose-${purpose}`}
@@ -162,7 +162,7 @@ export function DPDPConsentBanner({ locale }: DPDPConsentBannerProps) {
                 disabled={saving}
                 onClick={handleEssentialOnly}
                 data-testid="dpdp-essential-only"
-                className="min-h-11 rounded-sm border border-border-input bg-canvas px-4 py-2 text-sm font-medium text-ink-body transition-colors hover:bg-surface-card disabled:opacity-50"
+                className="min-h-11 rounded-full border border-border-input bg-canvas px-4 py-2 text-sm font-medium text-ink-body transition-colors hover:bg-surface-card disabled:opacity-50"
               >
                 {t("essentialOnly")}
               </button>
@@ -171,7 +171,7 @@ export function DPDPConsentBanner({ locale }: DPDPConsentBannerProps) {
                 disabled={saving}
                 onClick={handleSaveSelected}
                 data-testid="dpdp-save-selected"
-                className="min-h-11 rounded-sm border border-brand-anchor bg-canvas px-4 py-2 text-sm font-medium text-brand-anchor transition-colors hover:bg-brand-teal-tint disabled:opacity-50"
+                className="min-h-11 rounded-full border border-brand-anchor bg-canvas px-4 py-2 text-sm font-medium text-brand-anchor transition-colors hover:bg-brand-teal-tint disabled:opacity-50"
               >
                 {t("savePreferences")}
               </button>
@@ -180,7 +180,7 @@ export function DPDPConsentBanner({ locale }: DPDPConsentBannerProps) {
                 disabled={saving}
                 onClick={handleAcceptAll}
                 data-testid="dpdp-accept-all"
-                className="min-h-11 rounded-sm bg-brand-anchor px-5 py-2 text-sm font-semibold text-ink-inverse transition-colors hover:bg-brand-anchor-hover disabled:opacity-50"
+                className="min-h-11 rounded-full bg-brand-anchor px-5 py-2 text-sm font-semibold text-ink-inverse transition-colors hover:bg-brand-anchor-hover disabled:opacity-50"
               >
                 {t("acceptAll")}
               </button>

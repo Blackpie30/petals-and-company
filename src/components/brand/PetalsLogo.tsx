@@ -33,7 +33,7 @@ export function PetalsLogo({
         />
         <circle cx="16" cy="28" r="1.5" fill="currentColor" />
       </svg>
-      <span className="max-w-28 font-display text-sm leading-tight font-semibold tracking-tight sm:max-w-none sm:text-lg sm:whitespace-nowrap">
+      <span className="font-display text-xs leading-tight font-semibold tracking-tight whitespace-nowrap sm:text-lg">
         {brandName}
       </span>
     </span>

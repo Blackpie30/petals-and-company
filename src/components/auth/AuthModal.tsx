@@ -29,7 +29,7 @@ export function AuthModal() {
       data-testid="auth-modal"
       className="fixed inset-0 z-70 flex items-center justify-center bg-brand-anchor/60 p-4"
     >
-      <div className="w-full max-w-md rounded-md border border-border-hairline bg-surface-elevated p-6 shadow-modal">
+      <div className="w-full max-w-md rounded-2xl border border-border-hairline bg-surface-elevated p-6 shadow-modal">
         <div className="flex items-start justify-between gap-3 border-b border-border-hairline pb-3">
           <div>
             <h2
@@ -45,14 +45,14 @@ export function AuthModal() {
             onClick={closeAuthModal}
             aria-label={t("close")}
             data-testid="auth-modal-close"
-            className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-sm border border-border-hairline text-ink-body hover:bg-brand-teal-tint"
+            className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full border border-border-hairline text-ink-body hover:bg-brand-teal-tint"
           >
             <CloseIcon className="h-4 w-4" />
           </button>
         </div>
 
         <div className="mt-4">
-          <DualAuthPanel onSuccess={closeAuthModal} />
+          <DualAuthPanel enableStaffLogin={false} onSuccess={closeAuthModal} />
         </div>
       </div>
     </div>

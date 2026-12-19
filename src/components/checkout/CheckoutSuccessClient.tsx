@@ -63,8 +63,38 @@ export function CheckoutSuccessClient({ orderId }: { orderId?: string }) {
             <span className="text-ink-muted">{t("paymentSummaryLabel")}</span>
             <span className="font-semibold text-ink-heading">
               {order.payment_mode}
+              {order.payment_method_detail &&
+              order.payment_method_detail !== order.payment_mode
+                ? ` (${order.payment_method_detail.replaceAll("_", " ")})`
+                : ""}
             </span>
           </div>
+          {order.payment_verification_status && (
+            <div className="flex items-center justify-between">
+              <span className="text-ink-muted">Order &amp; Payment Status</span>
+              <span
+                data-testid="success-verification-status"
+                className={`rounded-full px-3 py-0.5 text-xs font-semibold ${
+                  order.payment_verification_status === "PENDING_VERIFICATION"
+                    ? "bg-semantic-warning-bg text-semantic-warning-ink"
+                    : "bg-semantic-success-bg text-semantic-success"
+                }`}
+              >
+                {order.order_status.replaceAll("_", " ")}
+              </span>
+            </div>
+          )}
+          {order.payment_reference && (
+            <div className="flex justify-between">
+              <span className="text-ink-muted">Payment UTR / Ref</span>
+              <span
+                data-testid="success-payment-ref"
+                className="price-tabular font-semibold text-ink-heading"
+              >
+                {order.payment_reference}
+              </span>
+            </div>
+          )}
           {order.prepaid_paid_minor !== undefined && (
             <div className="flex justify-between">
               <span className="text-ink-muted">{t("prepaidLabel")}</span>

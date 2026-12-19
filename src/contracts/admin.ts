@@ -18,6 +18,7 @@ export const ToggleableEmployeePermissionSchema = z.enum([
   "pricing:publish",
   "banners:publish",
   "homepage:publish",
+  "site:manage",
 ]);
 export type ToggleableEmployeePermission = z.infer<
   typeof ToggleableEmployeePermissionSchema
@@ -28,6 +29,7 @@ export const StudioPublishPermissionSchema = z.enum([
   "pricing:publish",
   "banners:publish",
   "homepage:publish",
+  "site:manage",
 ]);
 export type StudioPublishPermission = z.infer<
   typeof StudioPublishPermissionSchema
@@ -40,6 +42,7 @@ export const StaffPermissionSchema = z.enum([
   "pricing:publish",
   "banners:publish",
   "homepage:publish",
+  "site:manage",
   "catalog:draft",
   "catalog:excel_import",
   "inventory:adjust_qty",
@@ -199,6 +202,7 @@ export const AdminInventoryRowSchema = z.object({
   is_fabric_flat_5pct: z.boolean(),
   gst_cliff_warning: z.boolean(),
   version: z.number().int().positive(),
+  status: z.enum(["ACTIVE", "ARCHIVED"]).optional(),
 });
 export type AdminInventoryRowDTO = z.infer<typeof AdminInventoryRowSchema>;
 

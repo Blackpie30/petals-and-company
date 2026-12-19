@@ -27,15 +27,14 @@ export const MarketCodeSchema = z.enum([
 export type MarketCode = z.infer<typeof MarketCodeSchema>;
 
 export const IndianSizeCodeSchema = z.enum([
-  "30/XS",
-  "32/S",
-  "34/M",
-  "36/L",
-  "38/XL",
-  "40/2XL",
-  "42/3XL",
-  "44/4XL",
-  "46/4XL",
+  "S - 36",
+  "M - 38",
+  "L - 40",
+  "XL - 42",
+  "XXL - 44",
+  "3XL - 46",
+  "4XL - 48",
+  "5XL - 50",
   "FREE_SIZE",
 ]);
 export type IndianSizeCode = z.infer<typeof IndianSizeCodeSchema>;

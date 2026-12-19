@@ -18,6 +18,11 @@ export const SetTypeSchema = z.enum([
   "SINGLE_KURTA",
   "TWO_PIECE_SET",
   "THREE_PIECE_SUIT_SET",
+  "INDO_WESTERN",
+  "CO_ORD_SET",
+  "KAFTAN",
+  "CASUAL_WEAR",
+  "GOWN_DRESS",
   "ANARKALI_DRESS",
   "BOTTOMWEAR",
   "DUPATTA_SHAWL",
@@ -48,6 +53,8 @@ export const CategorySchema = z.object({
   slug: z.string().min(1),
   name: z.string().min(1),
   intro_copy_md: z.string().nullable().optional(),
+  image_url: z.string().min(1).optional(),
+  piece_badge: z.string().min(1).optional(),
   show_in_toggle_bar: z.boolean(),
   show_in_footer: z.boolean(),
   display_order: z.number().int().nonnegative(),
@@ -203,6 +210,9 @@ export const ProductCardSchema = z.object({
   is_featured: z.boolean().default(false),
   featured_carousel_slots: z.array(z.string()).default([]),
   engagement_popularity_score: z.number().nonnegative(),
+  status: z.enum(["ACTIVE", "ARCHIVED"]).optional(),
+  published_at: z.string().optional(),
+  created_at: z.string().optional(),
 });
 export type ProductCardDTO = z.infer<typeof ProductCardSchema>;
 
@@ -234,6 +244,9 @@ export const ProductDetailSchema = z.object({
   is_returnable_default: z.boolean(),
   is_cod_eligible_default: z.boolean(),
   featured_carousel_slots: z.array(z.string()).default([]),
+  status: z.enum(["ACTIVE", "ARCHIVED"]).optional(),
+  published_at: z.string().optional(),
+  created_at: z.string().optional(),
 });
 export type ProductDetailDTO = z.infer<typeof ProductDetailSchema>;
 

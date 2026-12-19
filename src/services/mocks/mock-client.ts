@@ -21,10 +21,12 @@ import type {
   ReturnDossierDTO,
   ReturnRequestDTO,
   ReturnValidationReviewDTO,
+  SiteConfigDTO,
   StaffAuditLogDTO,
   StaffUserDTO,
   SupportConversationDTO,
   SupportToolAuditEntryDTO,
+  UnifiedLoginResponseDTO,
   VariantPriceHistoryEntryDTO,
 } from "@/contracts";
 import {
@@ -34,6 +36,8 @@ import {
 } from "@/lib/admin-rbac";
 import { computeDiscountPct } from "@/lib/currency";
 import { expandEthnicSearchTerms } from "@/lib/search-synonyms";
+import { getSizeSortOrder, normalizeSizeCode, STANDARD_SIZES } from "@/lib/sizes";
+import { normalizeProductSlug } from "@/lib/slug";
 import {
   buildCartGstBreakdown,
   estimateInternationalDdpPreview,
@@ -52,7 +56,12 @@ import {
   SEED_SERVICEABILITY,
 } from "./fixtures/catalog.fixtures";
 import {
+  normalizeAndExpandProductVariants,
+  STANDARD_EIGHT_SIZE_CHART,
+} from "./fixtures/catalog-expander";
+import {
   buildSeedHomepageSections,
+  getDefaultSiteConfig,
   getSeedBanners,
 } from "./fixtures/merchandising.fixtures";
 import {
@@ -97,6 +106,7 @@ interface PersistedMockStorefrontState {
   bannersHi?: BannerDTO[];
   homepageSectionsEn?: HomepageSectionDTO[];
   homepageSectionsHi?: HomepageSectionDTO[];
+  siteConfig?: SiteConfigDTO;
   products?: ProductDetailDTO[];
   cartItems: CartItemDTO[];
   appliedCouponCode: string | null;
@@ -105,7 +115,85 @@ interface PersistedMockStorefrontState {
   storeCreditUsedPaise: number;
 }
 
-export function toProductCard(product: ProductDetailDTO): ProductCardDTO {
+const LEGACY_CATEGORY_ALIASES: Record<string, string> = {
+  "suit-sets": "3-pcs-kurti-set",
+  "kurta-sets": "3-pcs-kurti-set",
+  "unstitched-couture": "unstitched-suit-materials",
+  kurtas: "daily-wear",
+  "festive-wedding": "festive-party-wear",
+  "craft-weaves": "2-pcs-kurti-set",
+  "separates-dupattas": "festive-party-wear",
+};
+
+function slugifyCategoryToken(raw: string): string {
+  return raw
+    .trim()
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[_\s]+/g, "-")
+    .replace(/[^a-z0-9-\u0900-\u097f]+/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+function resolveCanonicalCategorySlug(
+  raw: string | null | undefined,
+  categories: ReadonlyArray<{
+    id: string;
+    slug: string;
+    name_en?: string;
+    name_hi?: string;
+  }> = []
+): string {
+  if (!raw) return "";
+  const trimmed = raw.trim();
+  const lower = trimmed.toLowerCase();
+  if (lower === "all") return "all";
+
+  // Match directly against category id, slug, or translated names
+  for (const cat of categories) {
+    if (
+      cat.id.toLowerCase() === lower ||
+      cat.slug.toLowerCase() === lower ||
+      (cat.name_en && cat.name_en.trim().toLowerCase() === lower) ||
+      (cat.name_hi && cat.name_hi.trim().toLowerCase() === lower)
+    ) {
+      return cat.slug;
+    }
+  }
+
+  const slugified = slugifyCategoryToken(trimmed);
+  if (LEGACY_CATEGORY_ALIASES[slugified]) {
+    return LEGACY_CATEGORY_ALIASES[slugified]!;
+  }
+  for (const cat of categories) {
+    if (
+      slugifyCategoryToken(cat.slug) === slugified ||
+      (cat.name_en && slugifyCategoryToken(cat.name_en) === slugified) ||
+      (cat.name_hi && slugifyCategoryToken(cat.name_hi) === slugified)
+    ) {
+      return cat.slug;
+    }
+  }
+  return slugified;
+}
+
+function syncStaffSessionCookie(staff: StaffUserDTO | null) {
+  if (typeof document === "undefined") return;
+  if (!staff) {
+    document.cookie =
+      "petals_staff_session=; Path=/; Max-Age=0; SameSite=Lax";
+    return;
+  }
+  document.cookie = `petals_staff_session=${encodeURIComponent(
+    `${staff.role}:${staff.id}`
+  )}; Path=/; SameSite=Lax`;
+}
+
+export function toProductCard(
+  product: ProductDetailDTO,
+  locale: "en" | "hi" = "en"
+): ProductCardDTO {
   const defaultVariant = product.variants[0]!;
   const inStockSizes = product.variants
     .filter((v) => v.available_qty > 0)
@@ -141,14 +229,148 @@ export function toProductCard(product: ProductDetailDTO): ProductCardDTO {
       defaultVariant.mrp_paise,
       defaultVariant.selling_price_paise
     ),
-    in_stock_sizes: inStockSizes,
+    in_stock_sizes: [...inStockSizes].sort(
+      (a, b) => getSizeSortOrder(a) - getSizeSortOrder(b)
+    ),
     low_stock_label: lowStockVariant
-      ? `Only ${lowStockVariant.available_qty} left in ${lowStockVariant.size_code}`
+      ? locale === "hi"
+        ? `${lowStockVariant.size_code} में केवल ${lowStockVariant.available_qty} शेष`
+        : `Only ${lowStockVariant.available_qty} left in ${lowStockVariant.size_code}`
       : null,
     is_featured: product.featured_carousel_slots.includes("NEW_ARRIVALS"),
     featured_carousel_slots: product.featured_carousel_slots,
-    engagement_popularity_score: product.variants.length * 100,
+    engagement_popularity_score:
+      product.variants.reduce((sum, v) => sum + v.available_qty, 0) * 10 +
+      (product.featured_carousel_slots.includes("NEW_ARRIVALS") ? 500 : 0) +
+      product.variants.length * 25,
+    status: product.status ?? "ACTIVE",
+    published_at: product.published_at,
+    created_at: product.created_at,
   };
+}
+
+function enrichOrderSlipDefaults(
+  order: OrderDTO,
+  defaultAddr: CustomerAddressDTO
+): OrderDTO {
+  const isCod = order.payment_mode === "COD";
+  const isPartialCod = order.payment_mode === "PARTIAL_COD";
+  return {
+    ...order,
+    seller_gstin: order.seller_gstin ?? SELLER_GSTIN_JAIPUR,
+    place_of_supply_code: order.place_of_supply_code ?? defaultAddr.state_code,
+    prepaid_paid_minor:
+      order.prepaid_paid_minor ??
+      (isCod ? 0 : isPartialCod ? Math.min(30000, order.grand_total_minor) : order.grand_total_minor),
+    cod_collectible_minor:
+      order.cod_collectible_minor ??
+      (isCod ? order.grand_total_minor : isPartialCod ? Math.max(0, order.grand_total_minor - 30000) : 0),
+    payment_method_detail:
+      order.payment_method_detail ??
+      (order.sales_channel === "POS"
+        ? "POS"
+        : isCod
+          ? "COD"
+          : isPartialCod
+            ? "PARTIAL_COD"
+            : "UPI_INTENT"),
+    payment_verification_status:
+      order.payment_verification_status ??
+      (isCod ? "NOT_REQUIRED" : "VERIFIED"),
+    shipping_recipient_name:
+      order.shipping_recipient_name ?? defaultAddr.recipient_name,
+    shipping_phone_e164: order.shipping_phone_e164 ?? defaultAddr.phone_e164,
+    shipping_address_line_1:
+      order.shipping_address_line_1 ?? defaultAddr.address_line_1,
+    shipping_address_line_2:
+      order.shipping_address_line_2 ?? defaultAddr.address_line_2 ?? null,
+    shipping_landmark: order.shipping_landmark ?? defaultAddr.landmark ?? null,
+    shipping_city: order.shipping_city ?? defaultAddr.city,
+    shipping_state_name: order.shipping_state_name ?? defaultAddr.state_name,
+    shipping_postal_code: order.shipping_postal_code ?? defaultAddr.postal_code,
+    shipping_address_summary:
+      order.shipping_address_summary ??
+      `${defaultAddr.address_line_1}, ${defaultAddr.city}, ${defaultAddr.state_name} ${defaultAddr.postal_code}`,
+  };
+}
+
+function mergeSiteConfigDefaults(parsedCfg: SiteConfigDTO): SiteConfigDTO {
+  const defaultCfg = getDefaultSiteConfig();
+  const existingCatSlugs = new Set(parsedCfg.categories.map((c) => c.slug));
+  const missingCats = defaultCfg.categories.filter(
+    (c) => !existingCatSlugs.has(c.slug)
+  );
+  return {
+    ...defaultCfg,
+    ...parsedCfg,
+    upi_qr_image_url: parsedCfg.upi_qr_image_url ?? defaultCfg.upi_qr_image_url,
+    upi_id: parsedCfg.upi_id ?? defaultCfg.upi_id,
+    upi_payee_name: parsedCfg.upi_payee_name ?? defaultCfg.upi_payee_name,
+    partial_cod_deposit_paise:
+      parsedCfg.partial_cod_deposit_paise ??
+      defaultCfg.partial_cod_deposit_paise,
+    categories:
+      missingCats.length > 0
+        ? [
+            ...parsedCfg.categories,
+            ...missingCats.map((c, idx) => ({
+              ...c,
+              sort_order: parsedCfg.categories.length + idx + 1,
+            })),
+          ]
+        : parsedCfg.categories,
+  };
+}
+
+function migratePersistedProducts(
+  persisted: ProductDetailDTO[],
+  categories: ReadonlyArray<{
+    id: string;
+    slug: string;
+    name_en?: string;
+    name_hi?: string;
+  }> = []
+): ProductDetailDTO[] {
+  const migratedPersisted: ProductDetailDTO[] = persisted.map((p, pIdx) => {
+    const canonicalCat = p.category_slug
+      ? resolveCanonicalCategorySlug(p.category_slug, categories)
+      : p.category_slug;
+    const withCanonicalCat =
+      canonicalCat && canonicalCat !== p.category_slug
+        ? { ...p, category_slug: canonicalCat }
+        : p;
+    const isUnstitched =
+      withCanonicalCat.construction_type === "UNSTITCHED" ||
+      withCanonicalCat.is_fabric_flat_5pct ||
+      withCanonicalCat.size_chart?.size_system === "FREE_SIZE_UNSTITCHED";
+    const needsEightSizeUpgrade =
+      !isUnstitched &&
+      (withCanonicalCat.size_chart?.chart_code !==
+        STANDARD_EIGHT_SIZE_CHART.chart_code ||
+        withCanonicalCat.variants.length < STANDARD_SIZES.length ||
+        withCanonicalCat.variants.some(
+          (v) => normalizeSizeCode(v.size_code) !== v.size_code
+        ));
+
+    if (needsEightSizeUpgrade) {
+      return normalizeAndExpandProductVariants(withCanonicalCat, pIdx);
+    }
+
+    return {
+      ...withCanonicalCat,
+      status: withCanonicalCat.status ?? "ACTIVE",
+      variants: withCanonicalCat.variants.map((v, vIdx) => ({
+        ...v,
+        size_code: normalizeSizeCode(v.size_code),
+        size_sort_order: getSizeSortOrder(v.size_code) || vIdx + 1,
+      })),
+    };
+  });
+  const persistedIds = new Set(migratedPersisted.map((p) => p.id));
+  const missingSeeds = structuredClone(SEED_PRODUCTS_EN).filter(
+    (seed) => !persistedIds.has(seed.id)
+  );
+  return [...migratedPersisted, ...missingSeeds];
 }
 
 export function createMockApiClient(): PetalsApiClient {
@@ -171,11 +393,11 @@ export function createMockApiClient(): PetalsApiClient {
   let bannersHi: BannerDTO[] = getSeedBanners("hi");
   let homepageSectionsEn: HomepageSectionDTO[] = buildSeedHomepageSections(
     "en",
-    products.map(toProductCard)
+    products.map((p) => toProductCard(p))
   );
   let homepageSectionsHi: HomepageSectionDTO[] = buildSeedHomepageSections(
     "hi",
-    products.map((p) => toProductCard(localizeProductDetail(p, "hi")))
+    products.map((p) => toProductCard(localizeProductDetail(p, "hi"), "hi"))
   );
   const staffUsers: StaffUserDTO[] = structuredClone(SEED_STAFF_USERS);
   const staffAuditLogs: StaffAuditLogDTO[] = structuredClone(
@@ -188,13 +410,19 @@ export function createMockApiClient(): PetalsApiClient {
     SEED_MERCHANDISING_PROPOSALS
   );
 
-  let currentStaffId: string | null = SEED_STAFF_OWNER.id;
+  let currentStaffId: string | null =
+    typeof window === "undefined" ? SEED_STAFF_OWNER.id : null;
   if (typeof window !== "undefined") {
     const stored = window.sessionStorage.getItem("petals_mock_staff_id");
     if (stored === "NONE") {
       currentStaffId = null;
+      syncStaffSessionCookie(null);
     } else if (stored) {
       currentStaffId = stored;
+      const found = staffUsers.find((s) => s.id === stored) ?? null;
+      syncStaffSessionCookie(found);
+    } else {
+      syncStaffSessionCookie(null);
     }
   }
 
@@ -285,6 +513,7 @@ export function createMockApiClient(): PetalsApiClient {
   let appliedVoucherCode: string | null = null;
   let storeCreditUsedPaise = 0;
   let lastCheckoutSession: CheckoutSessionDTO | null = null;
+  let siteConfig: SiteConfigDTO = getDefaultSiteConfig();
 
   if (typeof window !== "undefined") {
     try {
@@ -359,8 +588,18 @@ export function createMockApiClient(): PetalsApiClient {
         if (Array.isArray(parsed.homepageSectionsHi)) {
           homepageSectionsHi = parsed.homepageSectionsHi;
         }
+        if (parsed.siteConfig) {
+          siteConfig = mergeSiteConfigDefaults(parsed.siteConfig);
+        }
         if (Array.isArray(parsed.products) && parsed.products.length > 0) {
-          products.splice(0, products.length, ...parsed.products);
+          // Preserve custom products & uploaded images while migrating legacy size codes,
+          // normalizing category slugs, expanding stitched variants to all 8 sizes,
+          // and merging any new seed products across all 10 categories.
+          const migrated = migratePersistedProducts(
+            parsed.products,
+            siteConfig.categories
+          );
+          products.splice(0, products.length, ...migrated);
         }
         if (Array.isArray(parsed.cartItems)) cartItems = parsed.cartItems;
         if (parsed.appliedCouponCode !== undefined) {
@@ -419,6 +658,7 @@ export function createMockApiClient(): PetalsApiClient {
         bannersHi,
         homepageSectionsEn,
         homepageSectionsHi,
+        siteConfig,
         products,
         cartItems,
         appliedCouponCode,
@@ -433,6 +673,47 @@ export function createMockApiClient(): PetalsApiClient {
     } catch {
       // Ignore quota errors
     }
+  }
+
+  function syncProductsFromStorage() {
+    if (typeof window === "undefined") return;
+    try {
+      const raw = window.localStorage.getItem(MOCK_STOREFRONT_STORAGE_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw) as Partial<PersistedMockStorefrontState>;
+      if (parsed.siteConfig) {
+        siteConfig = mergeSiteConfigDefaults(parsed.siteConfig);
+      }
+      if (Array.isArray(parsed.products) && parsed.products.length > 0) {
+        const migrated = migratePersistedProducts(
+          parsed.products,
+          siteConfig.categories
+        );
+        products.splice(0, products.length, ...migrated);
+      }
+      if (Array.isArray(parsed.homepageSectionsEn)) {
+        homepageSectionsEn = parsed.homepageSectionsEn;
+      }
+      if (Array.isArray(parsed.homepageSectionsHi)) {
+        homepageSectionsHi = parsed.homepageSectionsHi;
+      }
+    } catch {
+      // Ignore malformed storage snapshot
+    }
+  }
+
+  function rebuildHomepageSections() {
+    const activeProducts = products.filter((p) => p.status !== "ARCHIVED");
+    homepageSectionsEn = buildSeedHomepageSections(
+      "en",
+      activeProducts.map((p) => toProductCard(p))
+    );
+    homepageSectionsHi = buildSeedHomepageSections(
+      "hi",
+      activeProducts.map((p) =>
+        toProductCard(localizeProductDetail(p, "hi"), "hi")
+      )
+    );
   }
 
   function buildCart(placeOfSupplyCode = SELLER_STATE_CODE_RAJASTHAN): CartDTO {
@@ -477,28 +758,113 @@ export function createMockApiClient(): PetalsApiClient {
 
   return {
     catalog: {
-      getCategories: async (locale) => getSeedCategories(locale),
+      getCategories: async (locale) => {
+        if (siteConfig.categories.length > 0) {
+          return siteConfig.categories
+            .filter((c) => c.is_visible)
+            .sort((a, b) => a.sort_order - b.sort_order)
+            .map((c) => ({
+              id: c.id,
+              slug: c.slug,
+              name: locale === "hi" ? c.name_hi : c.name_en,
+              piece_badge:
+                locale === "hi" ? c.piece_badge_hi : c.piece_badge_en,
+              image_url: c.image_url ?? undefined,
+              show_in_toggle_bar: true,
+              show_in_footer: true,
+              display_order: c.sort_order,
+            }));
+        }
+        return getSeedCategories(locale);
+      },
       getBanners: async (locale) =>
         structuredClone(locale === "hi" ? bannersHi : bannersEn),
-      getHomepageSections: async (locale) =>
-        structuredClone(
+      getHomepageSections: async (locale) => {
+        syncProductsFromStorage();
+        const archivedIds = new Set(
+          products.filter((p) => p.status === "ARCHIVED").map((p) => p.id)
+        );
+        const list = structuredClone(
           locale === "hi" ? homepageSectionsHi : homepageSectionsEn
-        ),
+        ).map((sec) => ({
+          ...sec,
+          items: sec.items.filter((entry) => !archivedIds.has(entry.product_id)),
+        }));
+        if (locale === "hi") {
+          for (const sec of list) {
+            for (const entry of sec.items) {
+              const lbl = entry.product.low_stock_label;
+              if (lbl && lbl.startsWith("Only ")) {
+                const match = /^Only (\d+) left in (.+)$/.exec(lbl);
+                if (match) {
+                  entry.product.low_stock_label = `${match[2]} में केवल ${match[1]} शेष`;
+                }
+              }
+            }
+          }
+        }
+        return list;
+      },
+      getSiteConfig: async () => structuredClone(siteConfig),
 
       searchCatalog: async (query) => {
+        syncProductsFromStorage();
         const q = query.q?.trim().toLowerCase() ?? "";
-        const filtered = products.filter((p) => {
-          const defaultVariant = p.variants[0]!;
+        const normalizedCategory = query.category
+          ? resolveCanonicalCategorySlug(query.category, siteConfig.categories)
+          : undefined;
+
+        const lowerSet = (arr?: string[]) =>
+          arr && arr.length > 0
+            ? new Set(arr.map((x) => x.trim().toLowerCase()))
+            : null;
+
+        const setTypeSet = lowerSet(query.set_type);
+        const colorSet = lowerSet(query.color_families);
+        const kurtaFabricSet = lowerSet(query.kurta_fabrics);
+        const dupattaFabricSet = lowerSet(query.dupatta_fabrics);
+        const craftSet = lowerSet(query.craft_tags);
+        const occasionSet = lowerSet(query.occasion_tags);
+        const silhouetteSet = lowerSet(query.silhouette_fits);
+        const sizeSet =
+          query.sizes && query.sizes.length > 0
+            ? new Set(query.sizes.map((s) => normalizeSizeCode(s)))
+            : null;
+        const originTarget = query.country_of_origin?.trim().toLowerCase();
+
+        type FacetGroup =
+          | "category"
+          | "set_type"
+          | "sizes"
+          | "color_families"
+          | "kurta_fabrics"
+          | "craft_tags"
+          | "occasion_tags"
+          | "countries_of_origin";
+
+        function matchesQuery(
+          p: ProductDetailDTO,
+          ignoreFacet?: FacetGroup
+        ): boolean {
+          if (p.status === "ARCHIVED") {
+            return false;
+          }
+          const defaultVariant = p.variants[0];
+          if (!defaultVariant) return false;
           const kurta = p.components.find((c) => c.component_role === "KURTA");
           const dupatta = p.components.find(
             (c) => c.component_role === "DUPATTA"
           );
-          const primaryComp = kurta ?? p.components[0]!;
+          const primaryComp = kurta ?? p.components[0];
 
           if (
-            query.category &&
-            query.category !== "all" &&
-            p.category_slug !== query.category
+            ignoreFacet !== "category" &&
+            normalizedCategory &&
+            normalizedCategory !== "all" &&
+            resolveCanonicalCategorySlug(
+              p.category_slug,
+              siteConfig.categories
+            ) !== normalizedCategory
           ) {
             return false;
           }
@@ -509,66 +875,69 @@ export function createMockApiClient(): PetalsApiClient {
             return false;
           }
           if (
-            query.set_type &&
-            query.set_type.length > 0 &&
-            !query.set_type.includes(p.set_type)
+            ignoreFacet !== "set_type" &&
+            setTypeSet &&
+            !setTypeSet.has(p.set_type.trim().toLowerCase())
           ) {
             return false;
           }
           if (
-            query.country_of_origin &&
-            p.country_of_origin_code !== query.country_of_origin
+            ignoreFacet !== "countries_of_origin" &&
+            originTarget &&
+            p.country_of_origin_code.trim().toLowerCase() !== originTarget
           ) {
             return false;
           }
           if (
-            query.color_families &&
-            query.color_families.length > 0 &&
+            ignoreFacet !== "color_families" &&
+            colorSet &&
             !p.variants.some((v) =>
-              query.color_families!.includes(v.color_family)
+              colorSet.has(v.color_family.trim().toLowerCase())
             )
           ) {
             return false;
           }
           if (
-            query.kurta_fabrics &&
-            query.kurta_fabrics.length > 0 &&
-            !query.kurta_fabrics.includes(primaryComp.fabric_name)
+            ignoreFacet !== "kurta_fabrics" &&
+            kurtaFabricSet &&
+            (!primaryComp ||
+              !kurtaFabricSet.has(primaryComp.fabric_name.trim().toLowerCase()))
           ) {
             return false;
           }
           if (
-            query.dupatta_fabrics &&
-            query.dupatta_fabrics.length > 0 &&
-            (!dupatta || !query.dupatta_fabrics.includes(dupatta.fabric_name))
+            dupattaFabricSet &&
+            (!dupatta ||
+              !dupattaFabricSet.has(dupatta.fabric_name.trim().toLowerCase()))
           ) {
             return false;
           }
           if (
-            query.craft_tags &&
-            query.craft_tags.length > 0 &&
-            !p.craft_tags.some((tag) => query.craft_tags!.includes(tag))
+            ignoreFacet !== "craft_tags" &&
+            craftSet &&
+            !p.craft_tags.some((tag) => craftSet.has(tag.trim().toLowerCase()))
           ) {
             return false;
           }
           if (
-            query.occasion_tags &&
-            query.occasion_tags.length > 0 &&
-            !p.occasion_tags.some((tag) => query.occasion_tags!.includes(tag))
+            ignoreFacet !== "occasion_tags" &&
+            occasionSet &&
+            !p.occasion_tags.some((tag) =>
+              occasionSet.has(tag.trim().toLowerCase())
+            )
           ) {
             return false;
           }
           if (
-            query.silhouette_fits &&
-            query.silhouette_fits.length > 0 &&
-            (!primaryComp.silhouette_fit ||
-              !query.silhouette_fits.includes(primaryComp.silhouette_fit))
+            silhouetteSet &&
+            (!primaryComp?.silhouette_fit ||
+              !silhouetteSet.has(primaryComp.silhouette_fit.trim().toLowerCase()))
           ) {
             return false;
           }
           if (
             query.has_lining !== undefined &&
-            primaryComp.has_lining !== query.has_lining
+            primaryComp?.has_lining !== query.has_lining
           ) {
             return false;
           }
@@ -591,26 +960,32 @@ export function createMockApiClient(): PetalsApiClient {
             return false;
           }
           if (
-            query.sizes &&
-            query.sizes.length > 0 &&
+            ignoreFacet !== "sizes" &&
+            sizeSet &&
             !p.variants.some(
-              (v) => v.available_qty > 0 && query.sizes!.includes(v.size_code)
+              (v) =>
+                v.available_qty > 0 && sizeSet.has(normalizeSizeCode(v.size_code))
             )
           ) {
             return false;
           }
           if (q.length > 0) {
             const expandedTerms = expandEthnicSearchTerms(q);
-            const haystack = `${p.title} ${p.subtitle ?? ""} ${p.style_code} ${p.construction_type} ${p.set_type} ${p.craft_tags.join(" ")} ${p.occasion_tags.join(" ")} ${p.components.map((c) => c.fabric_name).join(" ")}`.toLowerCase();
+            const haystack = `${p.title} ${p.subtitle ?? ""} ${p.style_code} ${p.category_slug} ${p.construction_type} ${p.set_type} ${p.craft_tags.join(" ")} ${p.occasion_tags.join(" ")} ${p.components.map((c) => c.fabric_name).join(" ")}`.toLowerCase();
             if (!expandedTerms.some((term) => haystack.includes(term))) {
               return false;
             }
           }
           return true;
-        });
+        }
+
+        const filtered = products.filter((p) => matchesQuery(p));
 
         const cards = filtered.map((item) =>
-          toProductCard(localizeProductDetail(item, query.locale ?? "en"))
+          toProductCard(
+            localizeProductDetail(item, query.locale ?? "en"),
+            query.locale ?? "en"
+          )
         );
         const sort = query.sort ?? "featured";
         if (sort === "price_asc") {
@@ -624,19 +999,25 @@ export function createMockApiClient(): PetalsApiClient {
             (a, b) =>
               b.engagement_popularity_score - a.engagement_popularity_score
           );
+        } else if (sort === "newest") {
+          cards.sort((a, b) => {
+            const ta = Date.parse(a.published_at ?? a.created_at ?? "2026-01-01");
+            const tb = Date.parse(b.published_at ?? b.created_at ?? "2026-01-01");
+            return tb - ta;
+          });
         }
 
-        function tallyFacets(extractor: (p: ProductDetailDTO) => string[]) {
+        function tallyFacets(
+          facetGroup: FacetGroup,
+          extractor: (p: ProductDetailDTO) => string[]
+        ) {
           const map = new Map<string, number>();
           for (const item of products) {
-            if (
-              query.category &&
-              query.category !== "all" &&
-              item.category_slug !== query.category
-            ) {
+            if (!matchesQuery(item, facetGroup)) {
               continue;
             }
             for (const key of new Set(extractor(item))) {
+              if (!key) continue;
               map.set(key, (map.get(key) ?? 0) + 1);
             }
           }
@@ -657,30 +1038,52 @@ export function createMockApiClient(): PetalsApiClient {
           per_page: perPage,
           items: paged,
           facets: {
-            categories: tallyFacets((p) => [p.category_slug]),
-            set_types: tallyFacets((p) => [p.set_type]),
-            sizes: tallyFacets((p) =>
-              p.variants.filter((v) => v.available_qty > 0).map((v) => v.size_code)
+            categories: tallyFacets("category", (p) => [
+              resolveCanonicalCategorySlug(
+                p.category_slug,
+                siteConfig.categories
+              ),
+            ]),
+            set_types: tallyFacets("set_type", (p) => [p.set_type]),
+            sizes: tallyFacets("sizes", (p) =>
+              p.variants
+                .filter((v) => v.available_qty > 0)
+                .map((v) => normalizeSizeCode(v.size_code))
             ),
-            color_families: tallyFacets((p) =>
+            color_families: tallyFacets("color_families", (p) =>
               p.variants.map((v) => v.color_family)
             ),
-            kurta_fabrics: tallyFacets((p) => [
+            kurta_fabrics: tallyFacets("kurta_fabrics", (p) => [
               (
                 p.components.find((c) => c.component_role === "KURTA") ??
                 p.components[0]!
               ).fabric_name,
             ]),
-            craft_tags: tallyFacets((p) => p.craft_tags),
-            occasion_tags: tallyFacets((p) => p.occasion_tags),
-            countries_of_origin: tallyFacets((p) => [p.country_of_origin_code]),
+            craft_tags: tallyFacets("craft_tags", (p) => p.craft_tags),
+            occasion_tags: tallyFacets("occasion_tags", (p) => p.occasion_tags),
+            countries_of_origin: tallyFacets("countries_of_origin", (p) => [
+              p.country_of_origin_code,
+            ]),
           },
         };
       },
 
       getProductBySlug: async (slug, locale) => {
-        const found = products.find((p) => p.slug === slug);
-        return found ? localizeProductDetail(found, locale) : null;
+        syncProductsFromStorage();
+        let decoded = slug;
+        try {
+          decoded = decodeURIComponent(slug);
+        } catch {
+          // Use raw slug if malformed URI sequence
+        }
+        const normalizedTarget = decoded.trim().toLowerCase();
+        const found = products.find(
+          (p) => p.slug.trim().toLowerCase() === normalizedTarget
+        );
+        if (!found || found.status === "ARCHIVED") {
+          return null;
+        }
+        return structuredClone(localizeProductDetail(found, locale));
       },
 
       getQrCampaign: async (shortCode): Promise<QrCampaignDTO | null> => {
@@ -753,6 +1156,112 @@ export function createMockApiClient(): PetalsApiClient {
           merged_cart_items_count: cartItems.length,
           merged_wishlist_count: 1,
         };
+      },
+      loginUnified: async (input): Promise<UnifiedLoginResponseDTO> => {
+        const identifier = input.identifier.trim().toLowerCase();
+        if (input.password.trim().length < 8) {
+          throw new PetalsApiError({
+            status: 401,
+            code: "INVALID_CREDENTIALS",
+            message: "Invalid username/email or password.",
+            correlationId: "mock-unified-401",
+          });
+        }
+
+        const matchedStaff = staffUsers.find((s) => {
+          const emailLower = s.email.toLowerCase();
+          const localPart = emailLower.split("@")[0] ?? "";
+          const firstName = s.full_name.split(" ")[0]?.toLowerCase() ?? "";
+          return (
+            emailLower === identifier ||
+            localPart === identifier ||
+            firstName === identifier
+          );
+        });
+
+        if (matchedStaff) {
+          const access = evaluateStaffLoginAccess(matchedStaff);
+          if (!access.allowed) {
+            throw new PetalsApiError({
+              status: 403,
+              code: access.code ?? "STAFF_ACCESS_DENIED",
+              message: access.message ?? "Account cannot sign in.",
+              correlationId: "mock-unified-403",
+            });
+          }
+          return {
+            kind: "STAFF_MFA_REQUIRED",
+            challenge_token: matchedStaff.id,
+            masked_identifier: matchedStaff.email,
+          };
+        }
+
+        if (identifier.endsWith("@petalsandcompany.in")) {
+          throw new PetalsApiError({
+            status: 401,
+            code: "INVALID_CREDENTIALS",
+            message: "Invalid staff credentials.",
+            correlationId: "mock-unified-staff-401",
+          });
+        }
+
+        const customerEmail = identifier.includes("@")
+          ? identifier
+          : `${identifier.replace(/[^a-z0-9._-]/g, "")}@example.in`;
+        currentStaffId = null;
+        if (typeof window !== "undefined") {
+          window.sessionStorage.setItem("petals_mock_staff_id", "NONE");
+        }
+        syncStaffSessionCookie(null);
+
+        currentCustomer = {
+          ...(currentCustomer ?? SEED_CUSTOMER),
+          email: customerEmail,
+          email_verified_at: new Date().toISOString(),
+        };
+        persistState();
+        return {
+          kind: "CUSTOMER",
+          session: {
+            customer: structuredClone(currentCustomer),
+            merged_cart_items_count: cartItems.length,
+            merged_wishlist_count: 1,
+          },
+        };
+      },
+      completeUnifiedStaffMfa: async (input) => {
+        if (!/^\d{6}$/.test(input.totp_code.trim())) {
+          throw new PetalsApiError({
+            status: 401,
+            code: "INVALID_TOTP",
+            message: "Enter a valid 6-digit authenticator code.",
+            correlationId: "mock-mfa-401",
+          });
+        }
+        const found = staffUsers.find((s) => s.id === input.challenge_token);
+        if (!found) {
+          throw new PetalsApiError({
+            status: 401,
+            code: "INVALID_MFA_CHALLENGE",
+            message: "MFA session expired. Please sign in again.",
+            correlationId: "mock-mfa-expired",
+          });
+        }
+        const access = evaluateStaffLoginAccess(found);
+        if (!access.allowed) {
+          throw new PetalsApiError({
+            status: 403,
+            code: access.code ?? "STAFF_ACCESS_DENIED",
+            message: access.message ?? "Staff account cannot sign in.",
+            correlationId: "mock-mfa-403",
+          });
+        }
+        currentStaffId = found.id;
+        if (typeof window !== "undefined") {
+          window.sessionStorage.setItem("petals_mock_staff_id", found.id);
+        }
+        syncStaffSessionCookie(found);
+        return structuredClone(found);
       },
       registerWithEmail: async (input) => {
         currentCustomer = {
@@ -1084,6 +1593,14 @@ export function createMockApiClient(): PetalsApiClient {
       },
 
       confirmOrder: async (input) => {
+        if (!currentCustomer) {
+          throw new PetalsApiError({
+            status: 401,
+            code: "AUTH_REQUIRED",
+            message: "Please sign in to complete your order.",
+            correlationId: "mock-checkout-auth-required",
+          });
+        }
         if (cartItems.length === 0) {
           throw new PetalsApiError({
             status: 400,
@@ -1141,33 +1658,96 @@ export function createMockApiClient(): PetalsApiClient {
           0
         );
 
+        const isUpiVerificationMethod =
+          input.payment_preference === "UPI_INTENT" ||
+          input.payment_preference === "RUPAY_CC_UPI" ||
+          input.payment_preference === "PARTIAL_COD";
+        const effectiveVerificationStatus =
+          input.payment_verification_status ??
+          (input.payment_preference === "COD"
+            ? "NOT_REQUIRED"
+            : isUpiVerificationMethod
+              ? "PENDING_VERIFICATION"
+              : "VERIFIED");
+        const initialOrderStatus =
+          effectiveVerificationStatus === "PENDING_VERIFICATION"
+            ? "PENDING_PAYMENT_VERIFICATION"
+            : "CONFIRMED";
+
+        const resolvedPaymentMode =
+          session?.payment_mode ??
+          (input.payment_preference === "COD"
+            ? "COD"
+            : input.payment_preference === "PARTIAL_COD"
+              ? "PARTIAL_COD"
+              : "PREPAID");
+        const defaultDeposit = Math.min(
+          siteConfig.partial_cod_deposit_paise ?? 30000,
+          cart.gst_breakdown.payable_paise
+        );
+        const resolvedGrandTotal =
+          session?.grand_total_minor ?? cart.gst_breakdown.payable_paise;
+        const resolvedPrepaidPaid =
+          session?.prepaid_paid_minor ??
+          (resolvedPaymentMode === "COD"
+            ? 0
+            : resolvedPaymentMode === "PARTIAL_COD"
+              ? defaultDeposit
+              : resolvedGrandTotal);
+        const resolvedCodCollectible =
+          session?.cod_collectible_minor ??
+          (resolvedPaymentMode === "COD"
+            ? resolvedGrandTotal
+            : resolvedPaymentMode === "PARTIAL_COD"
+              ? Math.max(0, resolvedGrandTotal - defaultDeposit)
+              : 0);
+
         const createdOrder: OrderDTO = {
           id: orderId,
           order_number: `PNC-2612-${seqNum}`,
-          customer_id: currentCustomer?.id ?? SEED_CUSTOMER.id,
+          customer_id: currentCustomer.id,
           sales_channel: "WEB",
           currency_code: input.currency_code,
-          payment_mode: session?.payment_mode ?? "PREPAID",
+          payment_mode: resolvedPaymentMode,
           subtotal_minor: subtotalMinor,
           discount_minor: cart.gst_breakdown.total_discount_paise,
           shipping_fee_minor: cart.gst_breakdown.shipping_fee_paise,
-          grand_total_minor:
-            session?.grand_total_minor ?? cart.gst_breakdown.payable_paise,
+          grand_total_minor: resolvedGrandTotal,
           applied_coupon_code: cart.applied_coupon_code,
           return_waived_by_promo: cart.return_waived_by_promo,
-          order_status: "CONFIRMED",
+          order_status: initialOrderStatus,
           invoice_number: `INV/26-27/${seqNum}`,
           place_of_supply_code: posCode,
           seller_gstin: SELLER_GSTIN_JAIPUR,
           buyer_gstin: input.buyer_gstin ?? null,
-          prepaid_paid_minor:
-            session?.prepaid_paid_minor ?? cart.gst_breakdown.payable_paise,
-          cod_collectible_minor: session?.cod_collectible_minor ?? 0,
+          prepaid_paid_minor: resolvedPrepaidPaid,
+          cod_collectible_minor: resolvedCodCollectible,
+          payment_method_detail: input.payment_preference,
+          payment_verification_status: effectiveVerificationStatus,
+          payment_reference: input.payment_reference ?? null,
+          emi_tenure_months: input.emi_tenure_months,
+          netbanking_bank_code: input.netbanking_bank_code,
+          card_last4: input.card_last4,
+          card_network: input.card_network,
           shipping_recipient_name:
             savedAddr?.recipient_name ??
             guestAddr?.recipient_name ??
-            currentCustomer?.full_name ??
-            "Guest Shopper",
+            currentCustomer.full_name ??
+            "Customer",
+          shipping_phone_e164:
+            savedAddr?.phone_e164 ??
+            guestAddr?.phone_e164 ??
+            currentCustomer.phone_e164 ??
+            undefined,
+          shipping_address_line_1:
+            savedAddr?.address_line_1 ?? guestAddr?.address_line_1 ?? undefined,
+          shipping_address_line_2: savedAddr?.address_line_2 ?? null,
+          shipping_landmark: savedAddr?.landmark ?? null,
+          shipping_city: savedAddr?.city ?? guestAddr?.city ?? undefined,
+          shipping_state_name:
+            savedAddr?.state_name ?? guestAddr?.state_name ?? undefined,
+          shipping_postal_code:
+            savedAddr?.postal_code ?? guestAddr?.postal_code ?? undefined,
           shipping_address_summary: savedAddr
             ? `${savedAddr.address_line_1}, ${savedAddr.city}, ${savedAddr.state_name} ${savedAddr.postal_code}`
             : guestAddr
@@ -1180,7 +1760,7 @@ export function createMockApiClient(): PetalsApiClient {
               direction: "FORWARD",
               carrier_code: "BLUEDART",
               awb_number: `BD${seqNum}`,
-              shipment_status: "CONFIRMED",
+              shipment_status: initialOrderStatus,
               updated_at: nowIso,
             },
           ],
@@ -1423,11 +2003,11 @@ export function createMockApiClient(): PetalsApiClient {
               ? "ऑर्डर ट्रैक करने के लिए कृपया अपने खाते में साइन इन करें या ऑर्डर नंबर साझा करें।"
               : "Please sign in with your Petals account ID (PNC-ACC-XXXXXX) to inspect live AWB & shipment tracking.",
           INDIAN_SIZE_TRANSLATOR: isHi
-            ? "पेटल्स के सिले हुए कुर्तों में शरीर की माप से +2.5 इंच चेस्ट ईज़ शामिल है। Biba 34/M या Libas S के लिए हमारा 34/M चुनें।"
-            : "Petals stitched kurtas include +2.5 in finished garment bust ease. Select 34/M if you wear Biba 34/M, Fabindia M, Libas S, or W 10 (M).",
+            ? "पेटल्स के सिले हुए कुर्तों में शरीर की माप से +2.5 इंच चेस्ट ईज़ शामिल है। हम S - 36 से 5XL - 50 तक 8 भारतीय साइज़ प्रदान करते हैं।"
+            : "Petals stitched kurtas include +2.5 in finished garment bust ease across our 8-size Indian scale (S - 36, M - 38, L - 40, XL - 42, XXL - 44, 3XL - 46, 4XL - 48, 5XL - 50). Choose M - 38 if you wear 38 in bust.",
           UNSTITCHED_CUTS: isHi
             ? "हमारे अनस्टिच्ड कॉउचर पैक में 2.50 मी. टॉप, 2.50 मी. बॉटम और 2.25 मी. दुपट्टा (फ्लैट 5% GST) मिलता है।"
-            : "Every Unstitched Couture pack contains 2.50m Top, 2.50m Bottom, and 2.25m Dupatta (tailors comfortably up to 46/4XL, flat 5% GST).",
+            : "Every Unstitched Suit Material pack contains 2.50m Top, 2.50m Bottom, and 2.25m Dupatta (tailors comfortably up to 5XL - 50, flat 5% GST).",
           RETURN_ELIGIBILITY: isHi
             ? "डिलीवरी के 7 दिनों के भीतर बिना पहने और साबुत हैंगटैग वाले सिले हुए परिधान वापसी/एक्सचेंज के पात्र हैं (NORETURN5 और अनस्टिच्ड अपवाद सहित)।"
             : "Stitched garments delivered within 7 days with intact tamper-evident hangtags are eligible via Account > Returns. NORETURN5 promo orders and unstitched fabrics are non-returnable.",
@@ -1534,8 +2114,8 @@ export function createMockApiClient(): PetalsApiClient {
           conversation_id: input.conversation_id ?? crypto.randomUUID(),
           assistant_label: "Petals Virtual Stylist (AI)",
           reply_md: isHi
-            ? "हमारे चंदेरी सिल्क-कॉटन कुर्ते में 100% कॉटन मलमल अस्तर और +2.5 इंच चेस्ट ईज़ है। यदि आप Biba 34/M या Libas S पहनती हैं, तो 34/M चुनें। अनस्टिच्ड सेट में 2.50 मी. टॉप + 2.50 मी. बॉटम + 2.25 मी. दुपट्टा है।"
-            : "Our Chanderi Silk Cotton kurta includes a 100% cotton mulmul lining (4/5 opacity, 95 GSM) with +2.5 in bust ease. Select 34/M if you wear Biba 34/M or Libas S; Unstitched packs carry 2.50m Top • 2.50m Bottom • 2.25m Dupatta.",
+            ? "हमारे चंदेरी सिल्क-कॉटन कुर्ते में 100% कॉटन मलमल अस्तर और +2.5 इंच चेस्ट ईज़ है। हमारे सिले हुए साइज़ S - 36 से 5XL - 50 तक उपलब्ध हैं।"
+            : "Our Chanderi Silk Cotton kurta includes a 100% cotton mulmul lining (4/5 opacity, 95 GSM) with +2.5 in bust ease across S - 36 to 5XL - 50; Unstitched Suit Materials carry 2.50m Top • 2.50m Bottom • 2.25m Dupatta (flat 5% GST).",
           citations: ["product_components:SKD26AW0142", "size_charts:PNC-ETHNIC-DUAL-V1"],
           tools_invoked: ["lookup_product_specs", "convert_indian_size"],
           ai_tool_audit_json: [auditSpecs, auditSize],
@@ -1612,6 +2192,7 @@ export function createMockApiClient(): PetalsApiClient {
         if (typeof window !== "undefined") {
           window.sessionStorage.setItem("petals_mock_staff_id", found.id);
         }
+        syncStaffSessionCookie(found);
         return structuredClone(found);
       },
 
@@ -1620,6 +2201,7 @@ export function createMockApiClient(): PetalsApiClient {
         if (typeof window !== "undefined") {
           window.sessionStorage.setItem("petals_mock_staff_id", "NONE");
         }
+        syncStaffSessionCookie(null);
       },
 
       listStaffUsers: async () => {
@@ -1799,12 +2381,21 @@ export function createMockApiClient(): PetalsApiClient {
               | ProductDetailDTO
               | undefined;
             if (productPayload && productPayload.id) {
-              const idx = products.findIndex((p) => p.id === productPayload.id);
+              const normalizedProduct: ProductDetailDTO = {
+                ...structuredClone(productPayload),
+                slug: normalizeProductSlug(
+                  productPayload.slug || productPayload.title
+                ),
+                status: productPayload.status ?? "ACTIVE",
+                published_at:
+                  productPayload.published_at ?? new Date().toISOString(),
+              };
+              const idx = products.findIndex((p) => p.id === normalizedProduct.id);
               if (idx >= 0) {
-                products[idx] = structuredClone(productPayload);
+                products[idx] = normalizedProduct;
               } else {
-                products.unshift(structuredClone(productPayload));
-                for (const v of productPayload.variants) {
+                products.unshift(normalizedProduct);
+                for (const v of normalizedProduct.variants) {
                   inventoryRows.push({
                     variant_id: v.id,
                     product_id: productPayload.id,
@@ -1833,11 +2424,13 @@ export function createMockApiClient(): PetalsApiClient {
               }
               homepageSectionsEn = buildSeedHomepageSections(
                 "en",
-                products.map(toProductCard)
+                products.map((p) => toProductCard(p))
               );
               homepageSectionsHi = buildSeedHomepageSections(
                 "hi",
-                products.map((p) => toProductCard(localizeProductDetail(p, "hi")))
+                products.map((p) =>
+                  toProductCard(localizeProductDetail(p, "hi"), "hi")
+                )
               );
             }
           } else if (input.entity_type === "BANNER") {
@@ -2002,9 +2595,56 @@ export function createMockApiClient(): PetalsApiClient {
               | ProductDetailDTO
               | undefined;
             if (productPayload?.id) {
-              const idx = products.findIndex((p) => p.id === productPayload.id);
-              if (idx >= 0) products[idx] = structuredClone(productPayload);
-              else products.unshift(structuredClone(productPayload));
+              const normalizedProduct: ProductDetailDTO = {
+                ...structuredClone(productPayload),
+                slug: normalizeProductSlug(
+                  productPayload.slug || productPayload.title
+                ),
+              };
+              const idx = products.findIndex(
+                (p) => p.id === normalizedProduct.id
+              );
+              if (idx >= 0) {
+                products[idx] = normalizedProduct;
+              } else {
+                products.unshift(normalizedProduct);
+                for (const v of normalizedProduct.variants) {
+                  inventoryRows.push({
+                    variant_id: v.id,
+                    product_id: normalizedProduct.id,
+                    style_code: normalizedProduct.style_code,
+                    title: normalizedProduct.title,
+                    sku_code: v.sku_code,
+                    size_code: v.size_code,
+                    color_display_name: v.color_display_name,
+                    node_id: v.primary_node_id,
+                    node_code: "WH-JAI-01",
+                    on_hand_qty: v.available_qty + 2,
+                    reserved_qty: v.available_qty > 0 ? 1 : 0,
+                    damaged_qty: 1,
+                    available_qty: v.available_qty,
+                    mrp_paise: v.mrp_paise,
+                    selling_price_paise: v.selling_price_paise,
+                    is_fabric_flat_5pct: normalizedProduct.is_fabric_flat_5pct,
+                    gst_cliff_warning: isPriceInGstCliff(
+                      v.selling_price_paise,
+                      normalizedProduct.is_fabric_flat_5pct ||
+                        normalizedProduct.is_handicraft_shawl_5pct
+                    ),
+                    version: v.inventory_version,
+                  });
+                }
+              }
+              homepageSectionsEn = buildSeedHomepageSections(
+                "en",
+                products.map((p) => toProductCard(p))
+              );
+              homepageSectionsHi = buildSeedHomepageSections(
+                "hi",
+                products.map((p) =>
+                  toProductCard(localizeProductDetail(p, "hi"), "hi")
+                )
+              );
             }
           } else if (proposal.entity_type === "BANNER") {
             const bannerPayload = proposal.proposal_payload_json.banner as
@@ -2056,7 +2696,16 @@ export function createMockApiClient(): PetalsApiClient {
       listVariantPriceHistory: async () =>
         structuredClone(variantPriceHistory),
 
-      listInventory: async () => [...inventoryRows],
+      listInventory: async () => {
+        syncProductsFromStorage();
+        const statusByProductId = new Map(
+          products.map((p) => [p.id, p.status ?? "ACTIVE"])
+        );
+        return inventoryRows.map((row) => ({
+          ...row,
+          status: statusByProductId.get(row.product_id) ?? row.status ?? "ACTIVE",
+        }));
+      },
 
       adjustInventoryQty: async (input) => {
         const row = inventoryRows.find(
@@ -2475,6 +3124,484 @@ export function createMockApiClient(): PetalsApiClient {
         outboundMessageLogs.unshift(logEntry);
         persistState();
         return structuredClone(logEntry);
+      },
+
+      getSiteConfig: async () => structuredClone(siteConfig),
+
+      updateSiteConfig: async (nextConfig) => {
+        const staff = resolveCurrentStaff();
+        if (!staff) {
+          throw new PetalsApiError({
+            status: 401,
+            code: "STAFF_AUTH_REQUIRED",
+            message: "Staff session required.",
+            correlationId: crypto.randomUUID(),
+          });
+        }
+        if (
+          staff.role !== "OWNER" &&
+          !canPublishDirectly(staff, "site:manage") &&
+          !canPublishDirectly(staff, "banners:publish")
+        ) {
+          throw new PetalsApiError({
+            status: 403,
+            code: "FORBIDDEN",
+            message: "You do not have direct site:manage permission.",
+            correlationId: crypto.randomUUID(),
+          });
+        }
+
+        const updated: SiteConfigDTO = {
+          ...nextConfig,
+          updated_at: new Date().toISOString(),
+        };
+        siteConfig = updated;
+
+        const syncBannerLocale = (
+          list: BannerDTO[],
+          localeCode: "en" | "hi"
+        ) => {
+          const hero = list.find((b) => b.placement === "HOME_HERO");
+          if (hero) {
+            hero.overline =
+              localeCode === "hi"
+                ? updated.hero_eyebrow_hi
+                : updated.hero_eyebrow_en;
+            const l1 =
+              localeCode === "hi"
+                ? updated.hero_headline_line1_hi
+                : updated.hero_headline_line1_en;
+            const l2 =
+              localeCode === "hi"
+                ? updated.hero_headline_line2_hi
+                : updated.hero_headline_line2_en;
+            hero.title = [l1, l2].filter(Boolean).join("\n") || hero.title;
+            hero.body =
+              localeCode === "hi"
+                ? updated.hero_subtitle_hi
+                : updated.hero_subtitle_en;
+            hero.cta_label =
+              localeCode === "hi"
+                ? updated.hero_cta_label_hi
+                : updated.hero_cta_label_en;
+            hero.cta_href = updated.hero_cta_href;
+            hero.media_url =
+              updated.hero_desktop_url || "/images/hero-lineup.jpg";
+            hero.mobile_media_url = updated.hero_mobile_url ?? null;
+            hero.focal_point = updated.hero_focal_point;
+            hero.headroom_crop_pct = updated.hero_headroom_crop_pct;
+            hero.edge_blend = updated.hero_edge_blend;
+          }
+          const ribbon = list.find((b) => b.placement === "ANNOUNCEMENT_RIBBON");
+          if (ribbon) {
+            ribbon.is_active = updated.announcement_enabled;
+            ribbon.title =
+              localeCode === "hi"
+                ? updated.announcement_hi
+                : updated.announcement_en;
+          }
+        };
+
+        syncBannerLocale(bannersEn, "en");
+        syncBannerLocale(bannersHi, "hi");
+
+        staffAuditLogs.unshift({
+          id: staffAuditLogs.length + 1,
+          staff_user_id: staff.id,
+          staff_name: staff.full_name,
+          staff_role: staff.role,
+          action: "SITE_CONFIG_UPDATED",
+          entity_type: "SITE_CONFIG",
+          entity_id: null,
+          before_json: null,
+          after_json: {
+            announcement_enabled: updated.announcement_enabled,
+            hero_desktop_url: updated.hero_desktop_url ?? null,
+            nav_count: updated.nav_items.length,
+            section_count: updated.homepage_sections.length,
+          },
+          created_at: new Date().toISOString(),
+        });
+
+        persistState();
+        return structuredClone(siteConfig);
+      },
+
+      updateProductGallery: async (productId, media) => {
+        const staff = resolveCurrentStaff();
+        if (!staff) {
+          throw new PetalsApiError({
+            status: 401,
+            code: "STAFF_AUTH_REQUIRED",
+            message: "Staff session required.",
+            correlationId: crypto.randomUUID(),
+          });
+        }
+        const target = products.find((p) => p.id === productId);
+        if (!target) {
+          throw new PetalsApiError({
+            status: 404,
+            code: "NOT_FOUND",
+            message: "Product not found.",
+            correlationId: crypto.randomUUID(),
+          });
+        }
+        const defaultColor =
+          target.media[0]?.color_display_name ?? "Studio Default";
+        const sorted: ProductDetailDTO["media"] = [...media]
+          .sort((a, b) => a.sort_order - b.sort_order)
+          .map((item, idx) => ({
+            id: `media-${productId.slice(0, 8)}-${idx + 1}`,
+            color_display_name: defaultColor,
+            media_type: "IMAGE",
+            url: item.url,
+            s3_object_key: `studio/${productId.slice(0, 8)}-${idx + 1}.webp`,
+            alt_text: item.alt_text || target.title,
+            shot_role: (item.is_primary || idx === 0
+              ? "HERO_FRONT"
+              : idx === 1
+                ? "THREE_QUARTER"
+                : "BACK") as ProductDetailDTO["media"][number]["shot_role"],
+            aspect_ratio: "4:5",
+            sort_order: idx + 1,
+          }));
+
+        if (sorted.length > 0) {
+          target.media = sorted;
+          homepageSectionsEn = buildSeedHomepageSections(
+            "en",
+            products.map((p) => toProductCard(p))
+          );
+          homepageSectionsHi = buildSeedHomepageSections(
+            "hi",
+            products.map((p) =>
+              toProductCard(localizeProductDetail(p, "hi"), "hi")
+            )
+          );
+        }
+
+        staffAuditLogs.unshift({
+          id: staffAuditLogs.length + 1,
+          staff_user_id: staff.id,
+          staff_name: staff.full_name,
+          staff_role: staff.role,
+          action: "PRODUCT_GALLERY_UPDATED",
+          entity_type: "PRODUCT",
+          entity_id: productId,
+          before_json: null,
+          after_json: { media_count: target.media.length },
+          created_at: new Date().toISOString(),
+        });
+
+        persistState();
+        return structuredClone(target);
+      },
+
+      listProductsAdmin: async (options) => {
+        syncProductsFromStorage();
+        const includeArchived = options?.includeArchived ?? true;
+        return structuredClone(
+          includeArchived
+            ? products
+            : products.filter((p) => p.status !== "ARCHIVED")
+        );
+      },
+
+      isProductReferenced: async (productId) => {
+        const target = products.find((p) => p.id === productId);
+        const variantIds = new Set(target?.variants.map((v) => v.id) ?? []);
+        const stylePrefix = target?.style_code ?? "";
+        const matchingOrders = orders.filter((o) =>
+          o.items.some(
+            (item) =>
+              variantIds.has(item.variant_id) ||
+              (stylePrefix.length > 0 &&
+                item.sku_snapshot.startsWith(stylePrefix))
+          )
+        );
+        const orderIds = new Set(matchingOrders.map((o) => o.id));
+        const returnCount = returnsList.filter((r) =>
+          orderIds.has(r.order_id)
+        ).length;
+        return {
+          referenced: matchingOrders.length > 0 || returnCount > 0,
+          orderCount: matchingOrders.length,
+          returnCount,
+        };
+      },
+
+      archiveProduct: async (productId) => {
+        const staff = resolveCurrentStaff();
+        if (!staff) {
+          throw new PetalsApiError({
+            status: 401,
+            code: "STAFF_AUTH_REQUIRED",
+            message: "Staff session required.",
+            correlationId: crypto.randomUUID(),
+          });
+        }
+        const target = products.find((p) => p.id === productId);
+        if (!target) {
+          throw new PetalsApiError({
+            status: 404,
+            code: "NOT_FOUND",
+            message: "Product not found.",
+            correlationId: crypto.randomUUID(),
+          });
+        }
+
+        if (!canPublishDirectly(staff, "catalog:publish")) {
+          const proposal: MerchandisingProposalDTO = {
+            id: crypto.randomUUID(),
+            proposed_by_staff_id: staff.id,
+            proposed_by_name: staff.full_name,
+            permission_required: "catalog:publish",
+            entity_type: "PRODUCT",
+            entity_id: target.id,
+            title: `Archive Product: ${target.style_code} — ${target.title}`,
+            proposal_payload_json: {
+              action: "ARCHIVE",
+              product: { ...target, status: "ARCHIVED" },
+            },
+            status: "PENDING_REVIEW",
+            reviewed_by_owner_id: null,
+            review_notes: null,
+            reviewed_at: null,
+            created_at: new Date().toISOString(),
+          };
+          merchandisingProposals.unshift(proposal);
+          persistState();
+          return { mode: "PROPOSAL_SUBMITTED", proposal: structuredClone(proposal) };
+        }
+
+        target.status = "ARCHIVED";
+        for (const row of inventoryRows) {
+          if (row.product_id === productId) row.status = "ARCHIVED";
+        }
+        cartItems = cartItems.filter((item) => item.product_id !== productId);
+        rebuildHomepageSections();
+        appendAuditLog({
+          staff,
+          action: "PRODUCT_ARCHIVED",
+          entityType: "PRODUCT",
+          entityId: productId,
+          beforeJson: { status: "ACTIVE" },
+          afterJson: { status: "ARCHIVED" },
+        });
+        persistState();
+        return { mode: "ARCHIVED", product: structuredClone(target) };
+      },
+
+      restoreProduct: async (productId) => {
+        const staff = resolveCurrentStaff();
+        if (!staff) {
+          throw new PetalsApiError({
+            status: 401,
+            code: "STAFF_AUTH_REQUIRED",
+            message: "Staff session required.",
+            correlationId: crypto.randomUUID(),
+          });
+        }
+        const target = products.find((p) => p.id === productId);
+        if (!target) {
+          throw new PetalsApiError({
+            status: 404,
+            code: "NOT_FOUND",
+            message: "Product not found.",
+            correlationId: crypto.randomUUID(),
+          });
+        }
+
+        if (!canPublishDirectly(staff, "catalog:publish")) {
+          const proposal: MerchandisingProposalDTO = {
+            id: crypto.randomUUID(),
+            proposed_by_staff_id: staff.id,
+            proposed_by_name: staff.full_name,
+            permission_required: "catalog:publish",
+            entity_type: "PRODUCT",
+            entity_id: target.id,
+            title: `Restore Product: ${target.style_code} — ${target.title}`,
+            proposal_payload_json: {
+              action: "RESTORE",
+              product: { ...target, status: "ACTIVE" },
+            },
+            status: "PENDING_REVIEW",
+            reviewed_by_owner_id: null,
+            review_notes: null,
+            reviewed_at: null,
+            created_at: new Date().toISOString(),
+          };
+          merchandisingProposals.unshift(proposal);
+          persistState();
+          return { mode: "PROPOSAL_SUBMITTED", proposal: structuredClone(proposal) };
+        }
+
+        target.status = "ACTIVE";
+        target.published_at = new Date().toISOString();
+        for (const row of inventoryRows) {
+          if (row.product_id === productId) row.status = "ACTIVE";
+        }
+        rebuildHomepageSections();
+        appendAuditLog({
+          staff,
+          action: "PRODUCT_RESTORED",
+          entityType: "PRODUCT",
+          entityId: productId,
+          beforeJson: { status: "ARCHIVED" },
+          afterJson: { status: "ACTIVE" },
+        });
+        persistState();
+        return { mode: "RESTORED", product: structuredClone(target) };
+      },
+
+      deleteProductPermanently: async (productId) => {
+        const staff = resolveCurrentStaff();
+        if (!staff || !canPublishDirectly(staff, "catalog:publish")) {
+          throw new PetalsApiError({
+            status: 403,
+            code: "FORBIDDEN",
+            message:
+              "Only Owner or staff with catalog:publish may permanently delete products.",
+            correlationId: crypto.randomUUID(),
+          });
+        }
+        const target = products.find((p) => p.id === productId);
+        const variantIds = new Set(target?.variants.map((v) => v.id) ?? []);
+        const stylePrefix = target?.style_code ?? "";
+        const hasOrders = orders.some((o) =>
+          o.items.some(
+            (item) =>
+              variantIds.has(item.variant_id) ||
+              (stylePrefix.length > 0 &&
+                item.sku_snapshot.startsWith(stylePrefix))
+          )
+        );
+        if (hasOrders) {
+          throw new PetalsApiError({
+            status: 409,
+            code: "PRODUCT_REFERENCED",
+            message:
+              "Cannot permanently delete a product linked to historical orders or returns. Use Archive instead.",
+            correlationId: crypto.randomUUID(),
+          });
+        }
+
+        const idx = products.findIndex((p) => p.id === productId);
+        if (idx < 0) {
+          return { deleted: false };
+        }
+        const [removed] = products.splice(idx, 1);
+        for (let i = inventoryRows.length - 1; i >= 0; i--) {
+          if (inventoryRows[i]!.product_id === productId) {
+            inventoryRows.splice(i, 1);
+          }
+        }
+        cartItems = cartItems.filter((item) => item.product_id !== productId);
+        rebuildHomepageSections();
+        appendAuditLog({
+          staff,
+          action: "PRODUCT_DELETED_PERMANENTLY",
+          entityType: "PRODUCT",
+          entityId: productId,
+          beforeJson: { slug: removed?.slug, title: removed?.title },
+          afterJson: null,
+        });
+        persistState();
+        return { deleted: true };
+      },
+
+      listOrdersAdmin: async () => {
+        if (typeof window !== "undefined") {
+          try {
+            const raw = window.localStorage.getItem(MOCK_STOREFRONT_STORAGE_KEY);
+            if (raw) {
+              const parsed = JSON.parse(
+                raw
+              ) as Partial<PersistedMockStorefrontState>;
+              if (Array.isArray(parsed.orders)) {
+                const persistedIds = new Set(parsed.orders.map((o) => o.id));
+                const missingSeeds = structuredClone(SEED_ORDERS).filter(
+                  (seed) => !persistedIds.has(seed.id)
+                );
+                orders = [...parsed.orders, ...missingSeeds];
+              }
+            }
+          } catch {
+            // Keep in-memory orders
+          }
+        }
+        const defaultAddr = addresses[0] ?? SEED_ADDRESSES[0]!;
+        return orders.map((order) =>
+          structuredClone(enrichOrderSlipDefaults(order, defaultAddr))
+        );
+      },
+
+      updateOrderFulfillmentStatus: async (orderId, input) => {
+        const staff = resolveCurrentStaff();
+        if (!staff) {
+          throw new PetalsApiError({
+            status: 401,
+            code: "STAFF_AUTH_REQUIRED",
+            message: "Approved staff sign-in is required to update orders.",
+            correlationId: crypto.randomUUID(),
+          });
+        }
+        const target = orders.find((o) => o.id === orderId);
+        if (!target) {
+          throw new PetalsApiError({
+            status: 404,
+            code: "ORDER_NOT_FOUND",
+            message: "Order not found.",
+            correlationId: crypto.randomUUID(),
+          });
+        }
+        const nowIso = new Date().toISOString();
+        const beforeSnap = {
+          order_status: target.order_status,
+          payment_verification_status: target.payment_verification_status,
+        };
+        if (input.payment_verification_status) {
+          target.payment_verification_status =
+            input.payment_verification_status;
+          if (input.payment_verification_status === "VERIFIED") {
+            target.payment_verified_at = nowIso;
+            target.payment_verified_by_staff_name = staff.full_name;
+            if (target.order_status === "PENDING_PAYMENT_VERIFICATION") {
+              target.order_status = "CONFIRMED";
+            }
+          }
+        }
+        if (input.order_status) {
+          target.order_status = input.order_status;
+          if (input.order_status === "PACKED") target.packed_at = nowIso;
+          if (input.order_status === "IN_TRANSIT") {
+            target.dispatched_at = nowIso;
+          }
+        }
+        if (target.shipments[0]) {
+          if (input.awb_number) {
+            target.shipments[0].awb_number = input.awb_number;
+          }
+          if (input.carrier_code) {
+            target.shipments[0].carrier_code = input.carrier_code;
+          }
+          target.shipments[0].shipment_status = target.order_status;
+          target.shipments[0].updated_at = nowIso;
+        }
+        appendAuditLog({
+          staff,
+          action: "ORDER_FULFILLMENT_UPDATED",
+          entityType: "ORDER",
+          entityId: orderId,
+          beforeJson: beforeSnap,
+          afterJson: {
+            order_status: target.order_status,
+            payment_verification_status: target.payment_verification_status,
+          },
+        });
+        persistState();
+        const defaultAddr = addresses[0] ?? SEED_ADDRESSES[0]!;
+        return structuredClone(enrichOrderSlipDefaults(target, defaultAddr));
       },
     },
   };

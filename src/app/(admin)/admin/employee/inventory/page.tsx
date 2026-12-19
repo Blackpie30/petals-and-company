@@ -3,13 +3,16 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { AdminRouteGuard } from "@/components/admin/AdminRouteGuard";
+import { ConfirmRemoveProductModal } from "@/components/admin/ConfirmRemoveProductModal";
 import { BulkExcelImporterModal } from "@/components/admin/employee/BulkExcelImporterModal";
 import type {
   AdminInventoryRowDTO,
   ExcelImportJobDTO,
   OutboundMessageLogDTO,
+  ProductDetailDTO,
   StaffUserDTO,
 } from "@/contracts";
+import { canPublishDirectly } from "@/lib/admin-rbac";
 import { formatMinorCurrency } from "@/lib/currency";
 import { getApiClient } from "@/services/api";
 import { SEED_CUSTOMER } from "@/services/mocks/fixtures/customer-orders-returns.fixtures";
@@ -48,15 +51,31 @@ function EmployeeInventoryWorkspace({ staff }: { staff: StaffUserDTO }) {
   const [conflictAlert, setConflictAlert] = useState<string | null>(null);
   const [importerOpen, setImporterOpen] = useState(false);
   const [sseConnected, setSseConnected] = useState(false);
+  const [catalogProducts, setCatalogProducts] = useState<ProductDetailDTO[]>([]);
+  const [productStatusTab, setProductStatusTab] = useState<"ACTIVE" | "ARCHIVED">(
+    "ACTIVE"
+  );
+  const [selectedProductIds, setSelectedProductIds] = useState<string[]>([]);
+  const [removeTarget, setRemoveTarget] = useState<{
+    products: ProductDetailDTO[];
+    referenced: boolean;
+    orderCount: number;
+    returnCount: number;
+  } | null>(null);
+  const [removeBusy, setRemoveBusy] = useState(false);
+
+  const canPublishDirect = canPublishDirectly(staff, "catalog:publish");
 
   const loadData = useCallback(async () => {
     const api = getApiClient();
-    const [inv, logs] = await Promise.all([
+    const [inv, logs, allProds] = await Promise.all([
       api.admin.listInventory("en"),
       api.admin.listOutboundMessageLogs(),
+      api.admin.listProductsAdmin({ includeArchived: true }),
     ]);
     setRows(inv);
     setOutboundLogs(logs);
+    setCatalogProducts(allProds);
     setLoading(false);
   }, []);
 
@@ -66,16 +85,99 @@ function EmployeeInventoryWorkspace({ staff }: { staff: StaffUserDTO }) {
     Promise.all([
       api.admin.listInventory("en"),
       api.admin.listOutboundMessageLogs(),
-    ]).then(([inv, logs]) => {
+      api.admin.listProductsAdmin({ includeArchived: true }),
+    ]).then(([inv, logs, allProds]) => {
       if (!active) return;
       setRows(inv);
       setOutboundLogs(logs);
+      setCatalogProducts(allProds);
       setLoading(false);
     });
     return () => {
       active = false;
     };
   }, []);
+
+  async function openRemoveModal(targetProducts: ProductDetailDTO[]) {
+    if (targetProducts.length === 0) return;
+    if (targetProducts.length === 1) {
+      const ref = await getApiClient().admin.isProductReferenced(
+        targetProducts[0]!.id
+      );
+      setRemoveTarget({
+        products: targetProducts,
+        referenced: ref.referenced,
+        orderCount: ref.orderCount,
+        returnCount: ref.returnCount,
+      });
+      return;
+    }
+    setRemoveTarget({
+      products: targetProducts,
+      referenced: false,
+      orderCount: 0,
+      returnCount: 0,
+    });
+  }
+
+  async function handleArchiveConfirm() {
+    if (!removeTarget) return;
+    setRemoveBusy(true);
+    try {
+      const api = getApiClient();
+      let archivedCount = 0;
+      let proposalCount = 0;
+      for (const p of removeTarget.products) {
+        const res = await api.admin.archiveProduct(p.id);
+        if (res.mode === "ARCHIVED") archivedCount += 1;
+        else proposalCount += 1;
+      }
+      setToast(
+        proposalCount > 0
+          ? `Submitted ${proposalCount} archive request(s) to Owner approvals.`
+          : `Archived ${archivedCount} product(s) — hidden from storefront.`
+      );
+      setSelectedProductIds([]);
+      setRemoveTarget(null);
+      await loadData();
+    } finally {
+      setRemoveBusy(false);
+    }
+  }
+
+  async function handlePermanentDeleteConfirm() {
+    if (!removeTarget || removeTarget.products.length !== 1) return;
+    setRemoveBusy(true);
+    try {
+      const res = await getApiClient().admin.deleteProductPermanently(
+        removeTarget.products[0]!.id
+      );
+      if (res.deleted) {
+        setToast(
+          `Permanently deleted ${removeTarget.products[0]!.style_code} from catalog.`
+        );
+      }
+      setRemoveTarget(null);
+      await loadData();
+    } catch (err) {
+      setConflictAlert(
+        err instanceof Error ? err.message : "Unable to delete product."
+      );
+      setRemoveTarget(null);
+    } finally {
+      setRemoveBusy(false);
+    }
+  }
+
+  async function handleRestoreProduct(product: ProductDetailDTO) {
+    const res = await getApiClient().admin.restoreProduct(product.id);
+    setToast(
+      res.mode === "RESTORED"
+        ? `Restored ${product.style_code} live to storefront.`
+        : `Submitted restore request for ${product.style_code} to Owner approvals.`
+    );
+    await loadData();
+  }
 
   // Subscribe to mock SSE inventory stream for unique products
   const firstProductId = rows[0]?.product_id ?? null;
@@ -234,15 +336,21 @@ function EmployeeInventoryWorkspace({ staff }: { staff: StaffUserDTO }) {
         <div className="flex flex-wrap items-center gap-3">
           <Link
             href="/admin/studio?mode=new"
-            className="inline-flex min-h-11 items-center rounded-sm border border-brand-teal bg-brand-teal-tint px-4 text-sm font-semibold text-brand-teal-link hover:opacity-95"
+            className="inline-flex min-h-11 items-center rounded-full border border-brand-teal bg-brand-teal-tint px-4 text-sm font-semibold text-brand-teal-link hover:opacity-95"
           >
             + Guided New Style in Studio
+          </Link>
+          <Link
+            href="/admin/studio"
+            className="inline-flex min-h-11 items-center rounded-full border border-border-hairline bg-surface-elevated px-4 text-sm font-semibold text-brand-anchor hover:bg-surface-card"
+          >
+            Upload Photos &amp; Site Manager
           </Link>
           <button
             type="button"
             onClick={() => setImporterOpen(true)}
             data-testid="open-excel-importer-btn"
-            className="min-h-11 rounded-sm bg-cta-primary px-4 text-sm font-semibold text-ink-inverse hover:bg-cta-hover"
+            className="min-h-11 rounded-full bg-cta-primary px-4 text-sm font-semibold text-ink-inverse hover:bg-cta-hover"
           >
             Bulk Excel (.xlsx) Importer
           </button>
@@ -461,12 +569,154 @@ function EmployeeInventoryWorkspace({ staff }: { staff: StaffUserDTO }) {
         </section>
       )}
 
+      {/* Active / Archived Products Manager (Bulk Archive, Restore, Delete) */}
+      <section className="space-y-3 rounded-2xl border border-border-hairline bg-surface-elevated p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              data-testid="inventory-tab-active"
+              onClick={() => {
+                setProductStatusTab("ACTIVE");
+                setSelectedProductIds([]);
+              }}
+              className={`min-h-10 rounded-full px-4 text-xs font-semibold transition-all ${
+                productStatusTab === "ACTIVE"
+                  ? "bg-brand-anchor text-ink-inverse"
+                  : "border border-border-hairline bg-surface-card text-ink-heading"
+              }`}
+            >
+              Active Styles (
+              {catalogProducts.filter((p) => p.status !== "ARCHIVED").length})
+            </button>
+            <button
+              type="button"
+              data-testid="inventory-tab-archived"
+              onClick={() => {
+                setProductStatusTab("ARCHIVED");
+                setSelectedProductIds([]);
+              }}
+              className={`min-h-10 rounded-full px-4 text-xs font-semibold transition-all ${
+                productStatusTab === "ARCHIVED"
+                  ? "bg-brand-anchor text-ink-inverse"
+                  : "border border-border-hairline bg-surface-card text-ink-heading"
+              }`}
+            >
+              Archived (
+              {catalogProducts.filter((p) => p.status === "ARCHIVED").length})
+            </button>
+          </div>
+
+          {productStatusTab === "ACTIVE" && selectedProductIds.length > 0 && (
+            <button
+              type="button"
+              data-testid="bulk-archive-selected-btn"
+              onClick={() =>
+                void openRemoveModal(
+                  catalogProducts.filter((p) =>
+                    selectedProductIds.includes(p.id)
+                  )
+                )
+              }
+              className="min-h-10 rounded-full bg-semantic-error px-4 text-xs font-semibold text-ink-inverse"
+            >
+              Archive Selected ({selectedProductIds.length})
+            </button>
+          )}
+        </div>
+
+        <div className="grid max-h-72 grid-cols-1 gap-2 overflow-y-auto pr-1 md:grid-cols-2 lg:grid-cols-3">
+          {catalogProducts
+            .filter((p) =>
+              productStatusTab === "ARCHIVED"
+                ? p.status === "ARCHIVED"
+                : p.status !== "ARCHIVED"
+            )
+            .map((prod) => {
+              const checked = selectedProductIds.includes(prod.id);
+              return (
+                <div
+                  key={prod.id}
+                  className="flex items-center justify-between gap-2 rounded-xl border border-border-hairline bg-surface-card p-2.5 text-xs"
+                >
+                  <div className="flex min-w-0 items-center gap-2">
+                    {productStatusTab === "ACTIVE" && (
+                      <input
+                        type="checkbox"
+                        checked={checked}
+                        aria-label={`Select ${prod.title}`}
+                        onChange={(e) =>
+                          setSelectedProductIds((prev) =>
+                            e.target.checked
+                              ? [...prev, prod.id]
+                              : prev.filter((id) => id !== prod.id)
+                          )
+                        }
+                        className="h-4 w-4 shrink-0 accent-brand-anchor"
+                      />
+                    )}
+                    <div className="min-w-0">
+                      <p className="truncate font-semibold text-ink-heading">
+                        {prod.style_code} — {prod.title}
+                      </p>
+                      <p className="truncate text-ink-muted">
+                        {prod.category_slug} • {prod.variants.length} variant(s)
+                      </p>
+                    </div>
+                  </div>
+                  {productStatusTab === "ARCHIVED" ? (
+                    <div className="flex shrink-0 gap-1">
+                      <button
+                        type="button"
+                        data-testid={`restore-product-${prod.slug}`}
+                        onClick={() => void handleRestoreProduct(prod)}
+                        className="rounded-full bg-brand-anchor px-3 py-1 text-xs font-semibold text-ink-inverse"
+                      >
+                        Restore
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => void openRemoveModal([prod])}
+                        className="rounded-full border border-semantic-error/40 bg-semantic-error-bg px-2.5 py-1 text-xs font-semibold text-semantic-error"
+                      >
+                        Delete
+                      </button>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      data-testid={`remove-product-${prod.slug}`}
+                      onClick={() => void openRemoveModal([prod])}
+                      className="shrink-0 rounded-full border border-semantic-error/40 bg-semantic-error-bg px-3 py-1 text-xs font-semibold text-semantic-error hover:opacity-90"
+                    >
+                      Remove
+                    </button>
+                  )}
+                </div>
+              );
+            })}
+        </div>
+      </section>
+
       <BulkExcelImporterModal
         open={importerOpen}
         staff={staff}
         inventoryRows={rows}
         onClose={() => setImporterOpen(false)}
         onImportCommitted={handleImportCommitted}
+      />
+
+      <ConfirmRemoveProductModal
+        open={Boolean(removeTarget)}
+        products={removeTarget?.products ?? []}
+        isReferenced={Boolean(removeTarget?.referenced)}
+        orderCount={removeTarget?.orderCount ?? 0}
+        returnCount={removeTarget?.returnCount ?? 0}
+        canPublishDirect={canPublishDirect}
+        submitting={removeBusy}
+        onClose={() => setRemoveTarget(null)}
+        onArchive={() => void handleArchiveConfirm()}
+        onDeletePermanent={() => void handlePermanentDeleteConfirm()}
       />
     </div>
   );

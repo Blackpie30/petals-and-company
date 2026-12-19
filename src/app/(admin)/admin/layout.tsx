@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { inter, jakarta, playfair } from "@/lib/fonts";
+import { cormorant, inter, jakarta } from "@/lib/fonts";
 import { AdminShellNav } from "@/components/admin/AdminShellNav";
 import "../../tokens.css";
 
@@ -16,7 +16,7 @@ export default function AdminRootLayout({
   children: React.ReactNode;
 }>) {
   const fontVariables = [
-    playfair.variable,
+    cormorant.variable,
     jakarta.variable,
     inter.variable,
   ].join(" ");

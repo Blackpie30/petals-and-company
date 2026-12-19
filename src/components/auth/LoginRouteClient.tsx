@@ -1,17 +1,28 @@
 "use client";
 
-import { useRouter } from "@/i18n/navigation";
+import { useRouter as useNextRouter } from "next/navigation";
+import { useRouter as useIntlRouter } from "@/i18n/navigation";
 import { sanitizeNextPath } from "@/lib/auth-redirect";
 import { DualAuthPanel } from "./DualAuthPanel";
 
 export function LoginRouteClient({ nextPath }: { nextPath?: string }) {
-  const router = useRouter();
-  const safeNext = sanitizeNextPath(nextPath, "/account");
+  const intlRouter = useIntlRouter();
+  const nextRouter = useNextRouter();
+  const rawSafeNext = sanitizeNextPath(nextPath, "/account");
+  const safeNext = rawSafeNext.replace(/^\/(en|hi)(?=\/|$)/, "") || "/account";
 
   return (
     <DualAuthPanel
+      enableStaffLogin
       onSuccess={() => {
-        router.push(safeNext);
+        intlRouter.push(safeNext);
+      }}
+      onStaffSuccess={(staff) => {
+        nextRouter.push(
+          staff.role === "OWNER"
+            ? "/admin/owner/finance"
+            : "/admin/employee/inventory"
+        );
       }}
     />
   );

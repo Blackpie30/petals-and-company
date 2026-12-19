@@ -25,6 +25,7 @@
     "craftOrigin": "Jaipur Atelier • Artisanal Indian Couture"
   },
   "header": {
+    "searchLabel": "Search",
     "searchPlaceholder": "Search chikankari, chanderi, anarkali, mulmul, unstitched...",
     "searchSubmit": "Search",
     "searchPopularTitle": "Trending Crafts & Silhouettes",
@@ -35,115 +36,359 @@
     "cartDrawerPreview": "Bag Drawer & GST 2.0 Checkout arrive in Step 6. Currently staged items are shown below.",
     "close": "Close",
     "pillars": {
-      "suitSets": {
-        "label": "Suit Sets",
-        "href": "/c/suit-sets",
-        "description": "Tailored 2-piece & 3-piece ensembles with breathable cotton mulmul linings.",
+      "threePcsKurtiSet": {
+        "label": "3 pcs kurti set",
+        "href": "/c/3-pcs-kurti-set",
+        "description": "Complete 3-piece ensembles with breathable cotton mulmul linings and matched woven dupattas.",
         "links": [
           {
-            "label": "3-Piece Chanderi Sets",
-            "href": "/c/suit-sets?craft=Chanderi"
+            "label": "Chanderi Zari 3-Piece Sets",
+            "href": "/c/3-pcs-kurti-set?craft=Chanderi"
           },
           {
-            "label": "2-Piece Kurta & Palazzo",
-            "href": "/c/suit-sets?set=TWO_PIECE_SET"
+            "label": "Jaipur Bandhani 3-Piece Sets",
+            "href": "/c/3-pcs-kurti-set?craft=Bandhani"
           },
           {
-            "label": "Everyday Cotton Sets",
-            "href": "/c/suit-sets?occasion=Office"
+            "label": "Unstitched 2.5m 3-Piece Packs",
+            "href": "/c/3-pcs-kurti-set?construction=UNSTITCHED"
           }
-        ]
-      },
-      "kurtas": {
-        "label": "Kurtas",
-        "href": "/c/kurtas",
-        "description": "Straight, A-line, and Kalidar kurtas engineered with +2.5 in bust ease.",
-        "links": [
+        ],
+        "craftLinks": [
           {
-            "label": "Lucknowi Chikankari",
-            "href": "/c/kurtas?craft=Chikankari"
-          },
-          {
-            "label": "100% Cotton Mulmul",
-            "href": "/c/kurtas?fabric=Cotton+Mulmul"
-          },
-          {
-            "label": "Office & Daywear",
-            "href": "/c/kurtas?occasion=Office"
-          }
-        ]
-      },
-      "unstitched": {
-        "label": "Unstitched Couture",
-        "href": "/c/unstitched-couture",
-        "description": "Generous 2.5m Top, 2.5m Bottom & 2.25m Dupatta dress materials (Flat 5% GST).",
-        "links": [
-          {
-            "label": "Sanganeri Handblock Packs",
-            "href": "/c/unstitched-couture?craft=Sanganeri+Block+Print"
-          },
-          {
-            "label": "Kota Doria Sets",
-            "href": "/c/unstitched-couture?craft=Kota+Doria"
-          },
-          {
-            "label": "All Unstitched Couture",
-            "href": "/c/unstitched-couture"
-          }
-        ]
-      },
-      "festive": {
-        "label": "Festive & Wedding",
-        "href": "/c/festive-wedding",
-        "description": "Haldi marigolds, Sangeet gota patti, and zari silk couture.",
-        "links": [
-          {
-            "label": "Haldi & Mehendi Edits",
-            "href": "/c/festive-wedding?occasion=Haldi"
-          },
-          {
-            "label": "Gota Patti Anarkalis",
-            "href": "/c/festive-wedding?craft=Gota+Patti"
+            "label": "100% Cotton Mulmul Lined",
+            "href": "/c/3-pcs-kurti-set?lining=true"
           },
           {
             "label": "Wedding Guest Silks",
-            "href": "/c/festive-wedding?occasion=Wedding+Guest"
+            "href": "/c/3-pcs-kurti-set?occasion=Wedding+Guest"
           }
-        ]
+        ],
+        "lookbook": {
+          "tag": "Signature 3-Piece Edit",
+          "title": "Pomegranate Rani Chanderi",
+          "imageUrl": "/images/catalog/SKD26AW0142-hero.svg",
+          "ctaLabel": "Explore 3 Pcs Sets"
+        }
       },
-      "craftWeaves": {
-        "label": "Craft & Weaves",
-        "href": "/c/craft-weaves",
-        "description": "Traceable Indian handloom provenance from Chanderi, Jaipur, and Kutch.",
+      "twoPcsKurtiSet": {
+        "label": "2 pcs kurti set",
+        "href": "/c/2-pcs-kurti-set",
+        "description": "Crisp 2-piece kurta and tailored pant sets balanced for all-day drape and understated elegance.",
         "links": [
           {
-            "label": "Ajrakh Modal Silk",
-            "href": "/c/craft-weaves?craft=Ajrakh"
+            "label": "Ajrakh Modal Silk 2-Piece",
+            "href": "/c/2-pcs-kurti-set?craft=Ajrakh"
           },
           {
-            "label": "Bandhani & Leheriya",
-            "href": "/c/festive-wedding?craft=Bandhani"
+            "label": "Office & Daywear Pairs",
+            "href": "/c/2-pcs-kurti-set?occasion=Office"
           },
           {
-            "label": "Jaipur Atelier Story",
-            "href": "/about-us"
+            "label": "All 2 Pcs Kurti Sets",
+            "href": "/c/2-pcs-kurti-set"
           }
-        ]
+        ],
+        "craftLinks": [
+          {
+            "label": "Modal Silk Weaves",
+            "href": "/c/2-pcs-kurti-set?fabric=Modal+Silk"
+          },
+          {
+            "label": "Ready-to-Wear Dual Sizing",
+            "href": "/c/2-pcs-kurti-set?construction=STITCHED"
+          }
+        ],
+        "lookbook": {
+          "tag": "Tailored 2-Piece",
+          "title": "Kutch Ajrakh Modal Pair",
+          "imageUrl": "/images/catalog/TWP26AW0064-hero.svg",
+          "ctaLabel": "Shop 2 Pcs Sets"
+        }
       },
-      "separates": {
-        "label": "Separates & Dupattas",
-        "href": "/c/separates-dupattas",
-        "description": "Handwoven zari organza dupattas and shantoon palazzos.",
+      "indoWestern": {
+        "label": "Indo western",
+        "href": "/c/indo-western",
+        "description": "Architectural cape jackets, cowl drapes, and zardozi craft sculpted for cocktail & sangeet evenings.",
         "links": [
+          {
+            "label": "Draped Cape & Dhoti Sets",
+            "href": "/c/indo-western?craft=Zardozi"
+          },
+          {
+            "label": "Cocktail & Reception Edits",
+            "href": "/c/indo-western?occasion=Cocktail"
+          },
+          {
+            "label": "All Indo Western",
+            "href": "/c/indo-western"
+          }
+        ],
+        "craftLinks": [
+          {
+            "label": "Chanderi Tissue Silk",
+            "href": "/c/indo-western?fabric=Chanderi+Tissue+Silk"
+          },
+          {
+            "label": "Hand Zardozi Detail",
+            "href": "/c/indo-western"
+          }
+        ],
+        "lookbook": {
+          "tag": "Evening Fusion",
+          "title": "Rosewood Cape Indo-Western",
+          "imageUrl": "/images/catalog/SKD26AW0188-hero.svg",
+          "ctaLabel": "View Indo Western"
+        }
+      },
+      "coordSet": {
+        "label": "Co-ord set",
+        "href": "/c/co-ord-set",
+        "description": "Blush Chanderi and Sanganeri handblock matched 2-piece co-ords built for effortless resort poise.",
+        "links": [
+          {
+            "label": "Blush Botanical Co-ords",
+            "href": "/c/co-ord-set?craft=Sanganeri+Block+Print"
+          },
+          {
+            "label": "Resort & Brunch Edits",
+            "href": "/c/co-ord-set?occasion=Brunch"
+          },
+          {
+            "label": "All Co-ord Sets",
+            "href": "/c/co-ord-set"
+          }
+        ],
+        "craftLinks": [
+          {
+            "label": "Chanderi Cotton Silk",
+            "href": "/c/co-ord-set?fabric=Chanderi+Cotton+Silk"
+          },
+          {
+            "label": "Travel-Friendly Silhouettes",
+            "href": "/c/co-ord-set"
+          }
+        ],
+        "lookbook": {
+          "tag": "Sunlit Matching Sets",
+          "title": "Blush Botanical Co-ord",
+          "imageUrl": "/images/catalog/ANK26AW0105-hero.svg",
+          "ctaLabel": "Shop Co-ord Sets"
+        }
+      },
+      "kaftan": {
+        "label": "Kaftan",
+        "href": "/c/kaftan",
+        "description": "Fluid silk-mulmul kaftans accented with braided drawstring waists, tassel ties, and resham borders.",
+        "links": [
+          {
+            "label": "Silk Mulmul Lounge Kaftans",
+            "href": "/c/kaftan?craft=Resham+Piping"
+          },
+          {
+            "label": "Resort & Pooja Drapes",
+            "href": "/c/kaftan?occasion=Resort"
+          },
+          {
+            "label": "All Kaftans",
+            "href": "/c/kaftan"
+          }
+        ],
+        "craftLinks": [
+          {
+            "label": "Free-Size Adjusted Fit",
+            "href": "/c/kaftan"
+          },
+          {
+            "label": "Mulmul Lined Comfort",
+            "href": "/c/kaftan?lining=true"
+          }
+        ],
+        "lookbook": {
+          "tag": "Fluid Resort Drape",
+          "title": "Dusty Mauve Silk Kaftan",
+          "imageUrl": "/images/catalog/DUP26AW0019-hero.svg",
+          "ctaLabel": "Explore Kaftans"
+        }
+      },
+      "festivePartyWear": {
+        "label": "Festive wear party wear",
+        "href": "/c/festive-party-wear",
+        "description": "16-kali gota-patti Anarkalis, handwoven zari organza dupattas, and celebration silks.",
+        "links": [
+          {
+            "label": "Gota Patti Anarkalis",
+            "href": "/c/festive-party-wear?craft=Gota+Patti"
+          },
+          {
+            "label": "Haldi & Sangeet Silks",
+            "href": "/c/festive-party-wear?occasion=Haldi"
+          },
           {
             "label": "Zari Organza Dupattas",
-            "href": "/c/separates-dupattas"
+            "href": "/c/festive-party-wear?set=DUPATTA_SHAWL"
           }
-        ]
+        ],
+        "craftLinks": [
+          {
+            "label": "Artisanal Zari Borders",
+            "href": "/c/festive-party-wear?craft=Zari"
+          },
+          {
+            "label": "Wedding Guest Edit",
+            "href": "/c/festive-party-wear?occasion=Wedding+Guest"
+          }
+        ],
+        "lookbook": {
+          "tag": "Wedding & Sangeet",
+          "title": "Marigold Gota Patti Edit",
+          "imageUrl": "/images/catalog/SKD26AW0142-drape.svg",
+          "ctaLabel": "Shop Party & Festive"
+        }
+      },
+      "dailyWear": {
+        "label": "Daily wear",
+        "href": "/c/daily-wear",
+        "description": "Breathable Lucknowi Chikankari and 100s-count cotton mulmul kurtas tailored with +2.5 in bust ease.",
+        "links": [
+          {
+            "label": "Lucknowi Chikankari Kurtas",
+            "href": "/c/daily-wear?craft=Chikankari"
+          },
+          {
+            "label": "100% Cotton Mulmul",
+            "href": "/c/daily-wear?fabric=Cotton+Mulmul"
+          },
+          {
+            "label": "Office & Summer Daywear",
+            "href": "/c/daily-wear?occasion=Office"
+          }
+        ],
+        "craftLinks": [
+          {
+            "label": "Soft Cotton Linings Included",
+            "href": "/c/daily-wear?lining=true"
+          },
+          {
+            "label": "Shop All Daily Wear",
+            "href": "/c/daily-wear"
+          }
+        ],
+        "lookbook": {
+          "tag": "Everyday Breathability",
+          "title": "Chikankari Cotton Mulmul",
+          "imageUrl": "/images/catalog/KRT26AW0088-hero.svg",
+          "ctaLabel": "Shop Daily Wear"
+        }
+      },
+      "unstitchedSuitMaterials": {
+        "label": "Unstitched suit materials",
+        "href": "/c/unstitched-suit-materials",
+        "description": "Flat 5% GST unstitched 3-piece sets (2.5m Top • 2.5m Bottom • 2.25m Dupatta) ready for custom tailoring.",
+        "links": [
+          {
+            "label": "Chanderi Unstitched Packs",
+            "href": "/c/unstitched-suit-materials?fabric=Chanderi+Silk+Cotton"
+          },
+          {
+            "label": "Sanganeri Block Print Packs",
+            "href": "/c/unstitched-suit-materials?craft=Block+Print"
+          },
+          {
+            "label": "Bandhani Modal Silk Packs",
+            "href": "/c/unstitched-suit-materials?craft=Bandhani"
+          }
+        ],
+        "craftLinks": [
+          {
+            "label": "Flat 5% GST Fabric Rate",
+            "href": "/c/unstitched-suit-materials"
+          },
+          {
+            "label": "2.5m + 2.5m + 2.25m Cuts",
+            "href": "/c/unstitched-suit-materials?construction=UNSTITCHED"
+          }
+        ],
+        "lookbook": {
+          "tag": "Flat 5% GST",
+          "title": "Unstitched Suit Materials",
+          "imageUrl": "/images/catalog/UNS26AW0031-flatlay.svg",
+          "ctaLabel": "Shop Unstitched"
+        }
+      },
+      "casualWear": {
+        "label": "Casual wear",
+        "href": "/c/casual-wear",
+        "description": "Relaxed handloom cotton tunics, easy weekend kurta sets, and breathable casual weaves.",
+        "links": [
+          {
+            "label": "Everyday Cotton Tunics",
+            "href": "/c/casual-wear?fabric=Cotton+Mulmul"
+          },
+          {
+            "label": "Brunch & Outing Sets",
+            "href": "/c/casual-wear?occasion=Brunch"
+          },
+          {
+            "label": "Travel-Friendly Fits",
+            "href": "/c/casual-wear?occasion=Travel"
+          }
+        ],
+        "craftLinks": [
+          {
+            "label": "Handloom Cotton Weaves",
+            "href": "/c/casual-wear?craft=Handloom"
+          },
+          {
+            "label": "Shop All Casual Wear",
+            "href": "/c/casual-wear"
+          }
+        ],
+        "lookbook": {
+          "tag": "Weekend Ease",
+          "title": "Relaxed Handloom Casuals",
+          "imageUrl": "/images/catalog/TWP26AW0064-hero.svg",
+          "ctaLabel": "Shop Casual Wear"
+        }
+      },
+      "gownsAndDresses": {
+        "label": "Gowns and Dresses",
+        "href": "/c/gowns-and-dresses",
+        "description": "Floor-grazing organza evening gowns, floral Chanderi maxis, and handcrafted midi dresses.",
+        "links": [
+          {
+            "label": "Evening Organza Gowns",
+            "href": "/c/gowns-and-dresses?occasion=Evening"
+          },
+          {
+            "label": "Chanderi Maxi Dresses",
+            "href": "/c/gowns-and-dresses?fabric=Chanderi+Silk+Cotton"
+          },
+          {
+            "label": "Chikankari Midi Dresses",
+            "href": "/c/gowns-and-dresses?craft=Chikankari"
+          }
+        ],
+        "craftLinks": [
+          {
+            "label": "Cocktail & Party Edits",
+            "href": "/c/gowns-and-dresses?occasion=Cocktail"
+          },
+          {
+            "label": "Shop All Gowns & Dresses",
+            "href": "/c/gowns-and-dresses"
+          }
+        ],
+        "lookbook": {
+          "tag": "Statement Drapes",
+          "title": "Evening Gowns & Dresses",
+          "imageUrl": "/images/catalog/SKD26AW0142-drape.svg",
+          "ctaLabel": "Shop Gowns & Dresses"
+        }
       }
     }
   },
-  "footer": {
+  "footer": {   
     "categoriesHeading": "Shop By Category",
     "paymentsComplianceHeading": "Payments & Statutory Trust",
     "paymentsLabel": "Accepted Payment Rails",
@@ -239,10 +484,17 @@
   "home": {
     "heroOverline": "AUTUMN WINTER '26 • JAIPUR ATELIER",
     "heroTitle": "Handwoven Chanderi & Mulmul Couture, Built on Textile Fidelity.",
-    "heroBody": "Full-price artisanal ethnic wear crafted on Warm Silk Ivory looms with 100% cotton mulmul linings, transparent component GSM disclosures, and calibrated Indian sizing (30/XS–46/4XL).",
-    "heroPrimaryCta": "Shop Festive Edit",
-    "heroSecondaryCta": "Explore Unstitched 2.5m",
+    "heroBody": "Full-price artisanal ethnic wear on blush parchment silk tones—complete with 100% cotton mulmul linings, transparent component GSM disclosures, and calibrated Indian sizing (30/XS–46/4XL).",
+    "heroPrimaryCta": "Shop Festive & Party Wear",
+    "heroSecondaryCta": "Explore 3 Pcs Kurti Sets",
     "heroCraftCaption": "100% Traceable Handloom • +2.5 in Bust Ease",
+    "heroSwipeHint": "Swipe to explore all 8 looks",
+    "categoryCarouselOverline": "CURATED SILHOUETTES",
+    "categoryCarouselTitle": "Shop by Silhouette",
+    "categoryCarouselSubtitle": "Ten curated Indian ethnic edits crafted for every occasion.",
+    "categoryPrev": "Previous categories",
+    "categoryNext": "Next categories",
+    "categoryExplore": "Explore",
     "toggleSectionTitle": "Curated Inventory Explorer",
     "toggleSectionSubtitle": "Filter across ready-to-wear and unstitched atelier editions in real time.",
     "toggleMatchingCount": "{count} styles available",
@@ -250,30 +502,30 @@
     "newArrivalsSubtitle": "Pit-loom Chanderi silks, hand-tied bandhej, and 16-kali gota patti silhouettes.",
     "craftGridOverline": "PROVENANCE & WEAVES",
     "craftGridTitle": "Four Regional Ateliers, Zero Synthetic Shortcuts",
-    "crafts": [
+      "crafts": [
       {
         "title": "Chanderi Zari Silk",
         "origin": "Madhya Pradesh",
         "note": "Sheer silk-cotton warp paired with 100% cotton mulmul lining.",
-        "href": "/c/suit-sets?craft=Chanderi"
+        "href": "/c/3-pcs-kurti-set?craft=Chanderi"
       },
       {
         "title": "Lucknowi Chikankari",
         "origin": "Uttar Pradesh",
         "note": "Hand-stitched bakhiya shadow work on fine 100s-count mulmul.",
-        "href": "/c/kurtas?craft=Chikankari"
+        "href": "/c/daily-wear?craft=Chikankari"
       },
       {
         "title": "Sanganeri Handblock",
         "origin": "Jaipur, Rajasthan",
         "note": "Carved teakwood block prints on 2.5m + 2.5m + 2.25m unstitched packs.",
-        "href": "/c/unstitched-couture?craft=Sanganeri+Block+Print"
+        "href": "/c/3-pcs-kurti-set?construction=UNSTITCHED"
       },
       {
         "title": "Kutch Ajrakh Resist",
         "origin": "Gujarat",
         "note": "16-stage natural indigo & mineral resist dyeing on modal silk.",
-        "href": "/c/craft-weaves?craft=Ajrakh"
+        "href": "/c/2-pcs-kurti-set?craft=Ajrakh"
       }
     ],
     "mostLovedTitle": "Most Loved by Collectors",
@@ -475,19 +727,26 @@
     "backHome": "Return Home"
   },
   "auth": {
-    "modalTitle": "Sign In or Create Account",
-    "modalSubtitle": "One canonical account (PNC-ACC-XXXXXX) for bags, wish-list, addresses, and DPDP privacy rights.",
-    "tabEmail": "Email + Password",
-    "tabOtp": "+91 Mobile OTP",
+    "modalTitle": "Sign In to Petals & Company",
+    "modalSubtitle": "Single unified sign-in — customers, employees, and atelier owners route automatically after verification.",
+    "tabEmail": "Email / Username",
+    "tabOtp": "+91 Mobile OTP (Customers)",
     "signInMode": "Sign In",
-    "signUpMode": "Create Account",
+    "signUpMode": "Create Customer Account",
     "fullNameLabel": "Full Name",
-    "emailLabel": "Email Address",
+    "emailLabel": "Email or Username",
     "passwordLabel": "Password (min 8 chars)",
     "verifyCodeLabel": "6-Digit Verification Code",
     "sendVerificationNote": "Mock demo code: 123456 (simulates verified email onboarding).",
-    "emailLoginBtn": "Sign In with Email",
+    "emailLoginBtn": "Continue to Account",
     "emailRegisterBtn": "Create Verified Account",
+    "staffMfaTitle": "2-Step Authenticator Verification",
+    "staffMfaSubtitle": "Enter the 6-digit authenticator code for {identifier} to open your authorized workspace.",
+    "staffMfaLabel": "6-Digit Authenticator Code",
+    "staffMfaVerifyBtn": "Verify & Enter Workspace",
+    "backToLoginBtn": "← Use Another Account",
+    "invalidCredentials": "Please enter a valid email/username and an 8+ character password.",
+    "invalidMfa": "Enter a valid 6-digit authenticator code.",
     "phoneLabel": "+91 Mobile Number (10 digits)",
     "channelSms": "SMS OTP",
     "channelWhatsApp": "WhatsApp OTP",

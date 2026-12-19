@@ -50,7 +50,7 @@ const TEMPLATE_SCHEMA_TABS = [
     columns: [
       "style_code",
       "sku_code",
-      "size_code (30/XS..46/4XL | UNSTITCHED)",
+      "size_code (S - 36..5XL - 50 | FREE_SIZE)",
       "color_code",
       "node_code (JPR-HQ | DEL-01)",
       "on_hand_qty",

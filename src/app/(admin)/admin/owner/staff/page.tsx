@@ -166,10 +166,10 @@ export default function OwnerStaffManagerPage() {
           permissions.
         </p>
         <Link
-          href="/admin/login"
-          className="inline-flex min-h-11 items-center rounded-sm bg-cta-primary px-6 text-sm font-semibold text-ink-inverse hover:bg-cta-hover"
+          href="/en/login"
+          className="inline-flex min-h-11 items-center rounded-full bg-cta-primary px-6 text-sm font-semibold text-ink-inverse hover:bg-cta-hover"
         >
-          Go to Admin Login
+          Go to Sign In
         </Link>
       </main>
     );

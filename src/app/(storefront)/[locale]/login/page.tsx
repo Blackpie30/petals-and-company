@@ -27,7 +27,7 @@ async function LoginContent({
 
   return (
     <main id="main-content" className="mx-auto w-full max-w-lg px-4 py-10 sm:px-6">
-      <div className="rounded-md border border-border-hairline bg-surface-elevated p-6 shadow-card-hover sm:p-8">
+      <div className="rounded-2xl border border-border-hairline bg-surface-elevated p-6 shadow-card-hover sm:p-8">
         <h1 className="font-display text-2xl font-semibold text-ink-heading">
           {tAuth("modalTitle")}
         </h1>

@@ -25,6 +25,7 @@
     "craftOrigin": "जयपुर एटेलियर • हस्तनिर्मित भारतीय परिधान"
   },
   "header": {
+    "searchLabel": "खोजें",
     "searchPlaceholder": "चिकनकारी, चंदेरी, अनारकली, मलमल, अनस्टिच्ड खोजें...",
     "searchSubmit": "खोजें",
     "searchPopularTitle": "लोकप्रिय शिल्प और श्रेणियां",
@@ -35,111 +36,355 @@
     "cartDrawerPreview": "पूर्ण बैग ड्रॉअर और GST 2.0 चेकआउट चरण 6 में जुड़ेंगे। वर्तमान बैग आइटम नीचे हैं।",
     "close": "बंद करें",
     "pillars": {
-      "suitSets": {
-        "label": "सूट सेट",
-        "href": "/c/suit-sets",
-        "description": "शुद्ध कॉटन मलमल अस्तर के साथ 2-पीस और 3-पीस एथनिक सूट सेट।",
+      "threePcsKurtiSet": {
+        "label": "3 पीस कुर्ती सेट",
+        "href": "/c/3-pcs-kurti-set",
+        "description": "शुद्ध कॉटन मलमल अस्तर और मैचिंग दुपट्टे के साथ पूर्ण 3-पीस परिधान।",
         "links": [
           {
-            "label": "3-पीस चंदेरी सेट",
-            "href": "/c/suit-sets?craft=Chanderi"
+            "label": "चंदेरी ज़री 3-पीस सेट",
+            "href": "/c/3-pcs-kurti-set?craft=Chanderi"
           },
           {
-            "label": "2-पीस कुर्ता और पलाज़ो",
-            "href": "/c/suit-sets?set=TWO_PIECE_SET"
+            "label": "जयपुर बांधनी 3-पीस सेट",
+            "href": "/c/3-pcs-kurti-set?craft=Bandhani"
           },
           {
-            "label": "दैनिक कॉटन सूट सेट",
-            "href": "/c/suit-sets?occasion=Office"
+            "label": "अनस्टिच्ड 2.5मी पैक",
+            "href": "/c/3-pcs-kurti-set?construction=UNSTITCHED"
           }
-        ]
-      },
-      "kurtas": {
-        "label": "कुर्ता",
-        "href": "/c/kurtas",
-        "description": "+2.5 इंच बस्ट ईज़ के साथ स्ट्रेट, ए-लाइन और कलीदार कुर्ते।",
-        "links": [
+        ],
+        "craftLinks": [
           {
-            "label": "लखनवी चिकनकारी",
-            "href": "/c/kurtas?craft=Chikankari"
-          },
-          {
-            "label": "100% कॉटन मलमल",
-            "href": "/c/kurtas?fabric=Cotton+Mulmul"
-          },
-          {
-            "label": "ऑफिस और डे-वेयर",
-            "href": "/c/kurtas?occasion=Office"
-          }
-        ]
-      },
-      "unstitched": {
-        "label": "अनस्टिच्ड कॉउचर",
-        "href": "/c/unstitched-couture",
-        "description": "2.5मी टॉप, 2.5मी बॉटम और 2.25मी दुपट्टा ड्रेस मटेरियल (5% GST)।",
-        "links": [
-          {
-            "label": "सांगानेरी हैंडब्लॉक",
-            "href": "/c/unstitched-couture?craft=Sanganeri+Block+Print"
-          },
-          {
-            "label": "कोटा डोरिया सेट",
-            "href": "/c/unstitched-couture?craft=Kota+Doria"
-          },
-          {
-            "label": "सभी अनस्टिच्ड संग्रह",
-            "href": "/c/unstitched-couture"
-          }
-        ]
-      },
-      "festive": {
-        "label": "त्योहार और विवाह",
-        "href": "/c/festive-wedding",
-        "description": "हल्दी, मेहंदी और संगीत के लिए गोटा पट्टी व ज़री परिधान।",
-        "links": [
-          {
-            "label": "हल्दी और मेहंदी संग्रह",
-            "href": "/c/festive-wedding?occasion=Haldi"
-          },
-          {
-            "label": "गोटा पट्टी अनारकली",
-            "href": "/c/festive-wedding?craft=Gota+Patti"
+            "label": "100% कॉटन मलमल अस्तर",
+            "href": "/c/3-pcs-kurti-set?lining=true"
           },
           {
             "label": "वेडिंग गेस्ट सिल्क",
-            "href": "/c/festive-wedding?occasion=Wedding+Guest"
+            "href": "/c/3-pcs-kurti-set?occasion=Wedding+Guest"
           }
-        ]
+        ],
+        "lookbook": {
+          "tag": "विशेष 3-पीस चयन",
+          "title": "अनार रानी चंदेरी सेट",
+          "imageUrl": "/images/catalog/SKD26AW0142-hero.svg",
+          "ctaLabel": "3 पीस सेट देखें"
+        }
       },
-      "craftWeaves": {
-        "label": "शिल्प और बुनाई",
-        "href": "/c/craft-weaves",
-        "description": "चंदेरी, जयपुर और कच्छ के प्रमाणित भारतीय कारीगर वस्त्र।",
+      "twoPcsKurtiSet": {
+        "label": "2 पीस कुर्ती सेट",
+        "href": "/c/2-pcs-kurti-set",
+        "description": "समारोह और कार्यदिवस के लिए सजीले 2-पीस कुर्ती और ट्राउज़र सेट।",
         "links": [
           {
-            "label": "अजरख मोडल सिल्क",
-            "href": "/c/craft-weaves?craft=Ajrakh"
+            "label": "अजरख मोडल सिल्क 2-पीस",
+            "href": "/c/2-pcs-kurti-set?craft=Ajrakh"
           },
           {
-            "label": "बांधनी और लहरिया",
-            "href": "/c/festive-wedding?craft=Bandhani"
+            "label": "ऑफिस और डे-वेयर सेट",
+            "href": "/c/2-pcs-kurti-set?occasion=Office"
           },
           {
-            "label": "जयपुर एटेलियर कहानी",
-            "href": "/about-us"
+            "label": "सभी 2 पीस कुर्ती सेट",
+            "href": "/c/2-pcs-kurti-set"
           }
-        ]
+        ],
+        "craftLinks": [
+          {
+            "label": "मोडल सिल्क बुनाई",
+            "href": "/c/2-pcs-kurti-set?fabric=Modal+Silk"
+          },
+          {
+            "label": "रेडी-टू-वेयर भारतीय साइज़",
+            "href": "/c/2-pcs-kurti-set?construction=STITCHED"
+          }
+        ],
+        "lookbook": {
+          "tag": "सटीक 2-पीस कट",
+          "title": "कच्छ अजरख मोडल सेट",
+          "imageUrl": "/images/catalog/TWP26AW0064-hero.svg",
+          "ctaLabel": "2 पीस सेट देखें"
+        }
       },
-      "separates": {
-        "label": "दुपट्टे और सेपरेट्स",
-        "href": "/c/separates-dupattas",
-        "description": "हैंडवोवन ज़री ऑर्गेंज़ा दुपट्टे और शैंटून पलाज़ो।",
+      "indoWestern": {
+        "label": "इंडो वेस्टर्न",
+        "href": "/c/indo-western",
+        "description": "आधुनिक कट्स, केप जैकेट और ज़र्दोज़ी कारीगरी का अनूठा संगम।",
         "links": [
+          {
+            "label": "ड्रेप्ड केप और धोती सेट",
+            "href": "/c/indo-western?craft=Zardozi"
+          },
+          {
+            "label": "कॉकटेल और रिसेप्शन",
+            "href": "/c/indo-western?occasion=Cocktail"
+          },
+          {
+            "label": "सभी इंडो वेस्टर्न",
+            "href": "/c/indo-western"
+          }
+        ],
+        "craftLinks": [
+          {
+            "label": "चंदेरी टिश्यू सिल्क",
+            "href": "/c/indo-western?fabric=Chanderi+Tissue+Silk"
+          },
+          {
+            "label": "हस्तनिर्मित ज़र्दोज़ी",
+            "href": "/c/indo-western"
+          }
+        ],
+        "lookbook": {
+          "tag": "शाम का फ्यूज़न",
+          "title": "रोज़वुड केप इंडो-वेस्टर्न",
+          "imageUrl": "/images/catalog/SKD26AW0188-hero.svg",
+          "ctaLabel": "इंडो वेस्टर्न देखें"
+        }
+      },
+      "coordSet": {
+        "label": "को-ऑर्ड सेट",
+        "href": "/c/co-ord-set",
+        "description": "चंदेरी और सांगानेरी प्रिंट में कोमल 2-पीस मैच्ड को-ऑर्ड सेट।",
+        "links": [
+          {
+            "label": "ब्लश बॉटैनिकल को-ऑर्ड",
+            "href": "/c/co-ord-set?craft=Sanganeri+Block+Print"
+          },
+          {
+            "label": "ब्रंच और रिसॉर्ट",
+            "href": "/c/co-ord-set?occasion=Brunch"
+          },
+          {
+            "label": "सभी को-ऑर्ड सेट",
+            "href": "/c/co-ord-set"
+          }
+        ],
+        "craftLinks": [
+          {
+            "label": "चंदेरी कॉटन सिल्क",
+            "href": "/c/co-ord-set?fabric=Chanderi+Cotton+Silk"
+          },
+          {
+            "label": "हल्का आरामदायक फिट",
+            "href": "/c/co-ord-set"
+          }
+        ],
+        "lookbook": {
+          "tag": "कोमल मैच्ड सेट",
+          "title": "ब्लश चंदेरी को-ऑर्ड",
+          "imageUrl": "/images/catalog/ANK26AW0105-hero.svg",
+          "ctaLabel": "को-ऑर्ड सेट देखें"
+        }
+      },
+      "kaftan": {
+        "label": "कफ्तान",
+        "href": "/c/kaftan",
+        "description": "रेशम बॉर्डर और कोमल सिल्क-मलमल ड्रेप वाले कफ्तान।",
+        "links": [
+          {
+            "label": "सिल्क मलमल कफ्तान",
+            "href": "/c/kaftan?craft=Resham+Piping"
+          },
+          {
+            "label": "रिसॉर्ट और पूजा ड्रेप्स",
+            "href": "/c/kaftan?occasion=Resort"
+          },
+          {
+            "label": "सभी कफ्तान",
+            "href": "/c/kaftan"
+          }
+        ],
+        "craftLinks": [
+          {
+            "label": "फ्री-साइज़ आरामदायक फिट",
+            "href": "/c/kaftan"
+          },
+          {
+            "label": "मलमल अस्तर सहित",
+            "href": "/c/kaftan?lining=true"
+          }
+        ],
+        "lookbook": {
+          "tag": "रिसॉर्ट ड्रेप",
+          "title": "डस्टी मौव सिल्क कफ्तान",
+          "imageUrl": "/images/catalog/DUP26AW0019-hero.svg",
+          "ctaLabel": "कफ्तान देखें"
+        }
+      },
+      "festivePartyWear": {
+        "label": "फेस्टिव और पार्टी वियर",
+        "href": "/c/festive-party-wear",
+        "description": "16-कली गोटा पट्टी अनारकली, ज़री ऑर्गेंज़ा दुपट्टे और उत्सव परिधान।",
+        "links": [
+          {
+            "label": "गोटा पट्टी अनारकली",
+            "href": "/c/festive-party-wear?craft=Gota+Patti"
+          },
+          {
+            "label": "हल्दी और संगीत सिल्क",
+            "href": "/c/festive-party-wear?occasion=Haldi"
+          },
           {
             "label": "ज़री ऑर्गेंज़ा दुपट्टे",
-            "href": "/c/separates-dupattas"
+            "href": "/c/festive-party-wear?set=DUPATTA_SHAWL"
           }
-        ]
+        ],
+        "craftLinks": [
+          {
+            "label": "हैंडवोवन ज़री किनारी",
+            "href": "/c/festive-party-wear?craft=Zari"
+          },
+          {
+            "label": "वेडिंग गेस्ट संग्रह",
+            "href": "/c/festive-party-wear?occasion=Wedding+Guest"
+          }
+        ],
+        "lookbook": {
+          "tag": "उत्सव और विवाह",
+          "title": "मैरीगोल्ड गोटा पट्टी",
+          "imageUrl": "/images/catalog/SKD26AW0142-drape.svg",
+          "ctaLabel": "पार्टी वियर देखें"
+        }
+      },
+      "dailyWear": {
+        "label": "डेली वियर",
+        "href": "/c/daily-wear",
+        "description": "+2.5 इंच बस्ट ईज़ के साथ लखनवी चिकनकारी और 100% कॉटन मलमल।",
+        "links": [
+          {
+            "label": "लखनवी चिकनकारी कुर्ते",
+            "href": "/c/daily-wear?craft=Chikankari"
+          },
+          {
+            "label": "100% कॉटन मलमल",
+            "href": "/c/daily-wear?fabric=Cotton+Mulmul"
+          },
+          {
+            "label": "ऑफिस और समर डेली वियर",
+            "href": "/c/daily-wear?occasion=Office"
+          }
+        ],
+        "craftLinks": [
+          {
+            "label": "मलमल स्लिप अस्तर सहित",
+            "href": "/c/daily-wear?lining=true"
+          },
+          {
+            "label": "सभी डेली वियर देखें",
+            "href": "/c/daily-wear"
+          }
+        ],
+        "lookbook": {
+          "tag": "दैनिक आराम",
+          "title": "चिकनकारी कॉटन मलमल",
+          "imageUrl": "/images/catalog/KRT26AW0088-hero.svg",
+          "ctaLabel": "डेली वियर देखें"
+        }
+      },
+      "unstitchedSuitMaterials": {
+        "label": "अनस्टिच्ड सूट मटीरियल",
+        "href": "/c/unstitched-suit-materials",
+        "description": "सपाट 5% GST अनस्टिच्ड 3-पीस सेट (2.5मी टॉप • 2.5मी बॉटम • 2.25मी दुपट्टा)।",
+        "links": [
+          {
+            "label": "चंदेरी अनस्टिच्ड पैक",
+            "href": "/c/unstitched-suit-materials?fabric=Chanderi+Silk+Cotton"
+          },
+          {
+            "label": "सांगानेरी ब्लॉक प्रिंट पैक",
+            "href": "/c/unstitched-suit-materials?craft=Block+Print"
+          },
+          {
+            "label": "बांधनी मोडल सिल्क पैक",
+            "href": "/c/unstitched-suit-materials?craft=Bandhani"
+          }
+        ],
+        "craftLinks": [
+          {
+            "label": "सपाट 5% GST दर",
+            "href": "/c/unstitched-suit-materials"
+          },
+          {
+            "label": "2.5मी + 2.5मी + 2.25मी कट",
+            "href": "/c/unstitched-suit-materials?construction=UNSTITCHED"
+          }
+        ],
+        "lookbook": {
+          "tag": "सपाट 5% GST",
+          "title": "अनस्टिच्ड सूट मटीरियल",
+          "imageUrl": "/images/catalog/UNS26AW0031-flatlay.svg",
+          "ctaLabel": "अनस्टिच्ड देखें"
+        }
+      },
+      "casualWear": {
+        "label": "कैज़ुअल वियर",
+        "href": "/c/casual-wear",
+        "description": "आरामदायक हैंडलूम कॉटन ट्यूनिक और वीकेंड कैज़ुअल परिधान।",
+        "links": [
+          {
+            "label": "दैनिक कॉटन ट्यूनिक",
+            "href": "/c/casual-wear?fabric=Cotton+Mulmul"
+          },
+          {
+            "label": "ब्रंच और आउटिंग सेट",
+            "href": "/c/casual-wear?occasion=Brunch"
+          },
+          {
+            "label": "ट्रैवल-फ्रेंडली फिट",
+            "href": "/c/casual-wear?occasion=Travel"
+          }
+        ],
+        "craftLinks": [
+          {
+            "label": "हैंडलूम कॉटन बुनाई",
+            "href": "/c/casual-wear?craft=Handloom"
+          },
+          {
+            "label": "सभी कैज़ुअल वियर देखें",
+            "href": "/c/casual-wear"
+          }
+        ],
+        "lookbook": {
+          "tag": "वीकेंड आराम",
+          "title": "हैंडलूम कैज़ुअल परिधान",
+          "imageUrl": "/images/catalog/TWP26AW0064-hero.svg",
+          "ctaLabel": "कैज़ुअल वियर देखें"
+        }
+      },
+      "gownsAndDresses": {
+        "label": "गाउन और ड्रेसेज़",
+        "href": "/c/gowns-and-dresses",
+        "description": "संध्या समारोह के लिए ऑर्गेंज़ा गाउन, चंदेरी मैक्सी और चिकनकारी मिडी ड्रेसेज़।",
+        "links": [
+          {
+            "label": "ईवनिंग ऑर्गेंज़ा गाउन",
+            "href": "/c/gowns-and-dresses?occasion=Evening"
+          },
+          {
+            "label": "चंदेरी मैक्सी ड्रेसेज़",
+            "href": "/c/gowns-and-dresses?fabric=Chanderi+Silk+Cotton"
+          },
+          {
+            "label": "चिकनकारी मिडी ड्रेसेज़",
+            "href": "/c/gowns-and-dresses?craft=Chikankari"
+          }
+        ],
+        "craftLinks": [
+          {
+            "label": "कॉकटेल व पार्टी एडिट",
+            "href": "/c/gowns-and-dresses?occasion=Cocktail"
+          },
+          {
+            "label": "सभी गाउन व ड्रेसेज़ देखें",
+            "href": "/c/gowns-and-dresses"
+          }
+        ],
+        "lookbook": {
+          "tag": "विशेष ड्रेप",
+          "title": "ईवनिंग गाउन और ड्रेसेज़",
+          "imageUrl": "/images/catalog/SKD26AW0142-drape.svg",
+          "ctaLabel": "गाउन व ड्रेसेज़ देखें"
+        }
       }
     }
   },
@@ -239,10 +484,17 @@
   "home": {
     "heroOverline": "ऑटम विंटर '26 • जयपुर एटेलियर",
     "heroTitle": "हस्तनिर्मित चंदेरी और मलमल परिधान, वस्त्र की शुद्धता के साथ।",
-    "heroBody": "वॉर्म सिल्क आइवरी कैनवास पर रचा गया भारतीय एथनिक कॉउचर—100% कॉटन मलमल अस्तर, पारदर्शी घटक GSM विवरण और दोहरी भारतीय साइज़िंग (30/XS–46/4XL) के साथ।",
-    "heroPrimaryCta": "उत्सव संग्रह देखें",
-    "heroSecondaryCta": "अनस्टिच्ड 2.5m देखें",
+    "heroBody": "कोमल ब्लश सिल्क कैनवास पर रचा गया भारतीय एथनिक कॉउचर—100% कॉटन मलमल अस्तर, पारदर्शी घटक GSM विवरण और दोहरी भारतीय साइज़िंग (30/XS–46/4XL) के साथ।",
+    "heroPrimaryCta": "फेस्टिव व पार्टी वियर देखें",
+    "heroSecondaryCta": "3 पीस कुर्ती सेट देखें",
     "heroCraftCaption": "100% प्रमाणित हैंडलूम • +2.5 इंच बस्ट ईज़",
+    "heroSwipeHint": "सभी 8 परिधान देखने के लिए स्वाइप करें",
+    "categoryCarouselOverline": "हस्ताक्षर श्रेणियां",
+    "categoryCarouselTitle": "श्रेणी के अनुसार चुनें",
+    "categoryCarouselSubtitle": "हर अवसर के लिए हस्तनिर्मित 10 भारतीय एथनिक श्रेणियाँ।",
+    "categoryPrev": "पिछली श्रेणियां",
+    "categoryNext": "अगली श्रेणियां",
+    "categoryExplore": "देखें",
     "toggleSectionTitle": "इन्वेंटरी टॉगल एक्सप्लोरर",
     "toggleSectionSubtitle": "रेडी-टू-वेयर और अनस्टिच्ड एटेलियर परिधानों को तुरंत फ़िल्टर करें।",
     "toggleMatchingCount": "{count} परिधान उपलब्ध",
@@ -255,25 +507,25 @@
         "title": "चंदेरी ज़री सिल्क",
         "origin": "मध्य प्रदेश",
         "note": "100% कॉटन मलमल अस्तर के साथ पारदर्शी सिल्क-कॉटन बुनाई।",
-        "href": "/c/suit-sets?craft=Chanderi"
+        "href": "/c/3-pcs-kurti-set?craft=Chanderi"
       },
       {
         "title": "लखनवी चिकनकारी",
         "origin": "उत्तर प्रदेश",
         "note": "बारीक 100s-काउंट मलमल पर हाथ से बखिया कढ़ाई।",
-        "href": "/c/kurtas?craft=Chikankari"
+        "href": "/c/daily-wear?craft=Chikankari"
       },
       {
         "title": "सांगानेरी हैंडब्लॉक",
         "origin": "जयपुर, राजस्थान",
         "note": "2.5मी + 2.5मी + 2.25मी अनस्टिच्ड सेट पर सागौन ब्लॉक प्रिंट।",
-        "href": "/c/unstitched-couture?craft=Sanganeri+Block+Print"
+        "href": "/c/3-pcs-kurti-set?construction=UNSTITCHED"
       },
       {
         "title": "कच्छ अजरख रेजिस्ट",
         "origin": "गुजरात",
         "note": "मोडल सिल्क पर 16-चरणीय प्राकृतिक इंडिगो डाई।",
-        "href": "/c/craft-weaves?craft=Ajrakh"
+        "href": "/c/2-pcs-kurti-set?craft=Ajrakh"
       }
     ],
     "mostLovedTitle": "ग्राहकों की पहली पसंद",
@@ -475,19 +727,26 @@
     "backHome": "मुख्य पृष्ठ पर लौटें"
   },
   "auth": {
-    "modalTitle": "साइन इन करें या नया खाता बनाएं",
-    "modalSubtitle": "बैग, विश-लिस्ट, पतों और DPDP गोपनीयता अधिकारों के लिए एक मुख्य खाता (PNC-ACC-XXXXXX)।",
-    "tabEmail": "ईमेल + पासवर्ड",
-    "tabOtp": "+91 मोबाइल OTP",
+    "modalTitle": "पेटल्स एंड कंपनी में साइन इन करें",
+    "modalSubtitle": "एक ही लॉगिन स्क्रीन — सत्यापन के बाद ग्राहक, कर्मचारी या ओनर स्वचालित रूप से अपने पोर्टल पर जाएंगे।",
+    "tabEmail": "ईमेल / यूज़रनेम",
+    "tabOtp": "+91 मोबाइल OTP (ग्राहक)",
     "signInMode": "साइन इन",
-    "signUpMode": "नया खाता",
+    "signUpMode": "नया ग्राहक खाता",
     "fullNameLabel": "पूरा नाम",
-    "emailLabel": "ईमेल पता",
+    "emailLabel": "ईमेल या यूज़रनेम",
     "passwordLabel": "पासवर्ड (न्यूनतम 8 अक्षर)",
     "verifyCodeLabel": "6-अंकीय सत्यापन कोड",
     "sendVerificationNote": "मॉक डेमो कोड: 123456 (सत्यापित ईमेल ऑनबोर्डिंग सिमुलेशन)।",
-    "emailLoginBtn": "ईमेल से साइन इन करें",
+    "emailLoginBtn": "जारी रखें",
     "emailRegisterBtn": "सत्यापित खाता बनाएं",
+    "staffMfaTitle": "2-चरणीय प्रमाणक सत्यापन",
+    "staffMfaSubtitle": "{identifier} के लिए अपने अधिकृत कार्यक्षेत्र को खोलने हेतु 6-अंकीय ऑथेंटिकेटर कोड दर्ज करें।",
+    "staffMfaLabel": "6-अंकीय ऑथेंटिकेटर कोड",
+    "staffMfaVerifyBtn": "सत्यापित करें और आगे बढ़ें",
+    "backToLoginBtn": "← दूसरा खाता चुनें",
+    "invalidCredentials": "कृपया मान्य ईमेल/यूज़रनेम और कम से कम 8 अक्षरों का पासवर्ड दर्ज करें।",
+    "invalidMfa": "कृपया मान्य 6-अंकीय ऑथेंटिकेटर कोड दर्ज करें।",
     "phoneLabel": "+91 मोबाइल नंबर (10 अंक)",
     "channelSms": "SMS OTP",
     "channelWhatsApp": "WhatsApp OTP",

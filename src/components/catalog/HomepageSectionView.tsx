@@ -106,7 +106,7 @@ export function HomepageSectionView({
       ) : (
         <div
           ref={trackRef}
-          className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 md:gap-6"
+          className="scrollbar-none flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 md:gap-6"
         >
           {section.items.map((entry) => {
             const cardItem = {

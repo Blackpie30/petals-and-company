@@ -23,21 +23,34 @@ interface MegaMenuLink {
   href: string;
 }
 
+interface MegaMenuLookbook {
+  tag: string;
+  title: string;
+  imageUrl: string;
+  ctaLabel: string;
+}
+
 interface MegaMenuPillar {
   key: string;
   label: string;
   href: string;
   description: string;
   links: MegaMenuLink[];
+  craftLinks: MegaMenuLink[];
+  lookbook: MegaMenuLookbook;
 }
 
 const PILLAR_KEYS = [
-  "suitSets",
-  "kurtas",
-  "unstitched",
-  "festive",
-  "craftWeaves",
-  "separates",
+  "threePcsKurtiSet",
+  "twoPcsKurtiSet",
+  "indoWestern",
+  "coordSet",
+  "kaftan",
+  "festivePartyWear",
+  "dailyWear",
+  "unstitchedSuitMaterials",
+  "casualWear",
+  "gownsAndDresses",
 ] as const;
 
 export function HeaderChrome() {
@@ -47,8 +60,11 @@ export function HeaderChrome() {
   const tHeader = useTranslations("header");
 
   const {
+    customer,
     cartCount,
     wishlistCount,
+    wishlistPulse,
+    siteConfig,
     isSearchOpen,
     isCartDrawerOpen,
     isMobileMenuOpen,
@@ -60,11 +76,45 @@ export function HeaderChrome() {
     closeMobileMenu,
   } = useStorefrontChrome();
 
-  const [activePillarKey, setActivePillarKey] = useState<string | null>(null);
+  const [shopMenuOpen, setShopMenuOpen] = useState(false);
+  const [activePillarKey, setActivePillarKey] = useState<string>(PILLAR_KEYS[0]);
   const megaTriggerModeRef = useRef<"hover" | "click">("hover");
+  const openTimerRef = useRef<number | null>(null);
+  const closeTimerRef = useRef<number | null>(null);
+
+  const scheduleOpenShop = () => {
+    if (closeTimerRef.current) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    if (shopMenuOpen) return;
+    openTimerRef.current = window.setTimeout(() => {
+      megaTriggerModeRef.current = "hover";
+      setShopMenuOpen(true);
+    }, 120);
+  };
+
+  const scheduleCloseShop = () => {
+    if (openTimerRef.current) {
+      window.clearTimeout(openTimerRef.current);
+      openTimerRef.current = null;
+    }
+    closeTimerRef.current = window.setTimeout(() => {
+      megaTriggerModeRef.current = "hover";
+      setShopMenuOpen(false);
+    }, 180);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (openTimerRef.current) window.clearTimeout(openTimerRef.current);
+      if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
+    };
+  }, []);
   const [searchQuery, setSearchQuery] = useState("");
   const [searchResults, setSearchResults] = useState<ProductCardDTO[]>([]);
   const [isSearching, setIsSearching] = useState(false);
+  const [hasOpenedCart, setHasOpenedCart] = useState(false);
 
   const searchInputRef = useRef<HTMLInputElement>(null);
 
@@ -74,15 +124,72 @@ export function HeaderChrome() {
     href: tHeader(`pillars.${key}.href`),
     description: tHeader(`pillars.${key}.description`),
     links: tHeader.raw(`pillars.${key}.links`) as MegaMenuLink[],
+    craftLinks: tHeader.raw(`pillars.${key}.craftLinks`) as MegaMenuLink[],
+    lookbook: tHeader.raw(`pillars.${key}.lookbook`) as MegaMenuLookbook,
   }));
 
   const activePillar =
-    pillars.find((pillar) => pillar.key === activePillarKey) ?? null;
+    pillars.find((pillar) => pillar.key === activePillarKey) ?? pillars[0]!;
+
+  const navItems = (
+    siteConfig?.nav_items ?? [
+      {
+        id: "nav-home",
+        label_en: "Home",
+        label_hi: "होम",
+        href: "/",
+        has_mega_menu: false,
+        is_visible: true,
+        sort_order: 1,
+      },
+      {
+        id: "nav-shop",
+        label_en: "Shop",
+        label_hi: "संग्रह",
+        href: "/c/all",
+        has_mega_menu: true,
+        is_visible: true,
+        sort_order: 2,
+      },
+      {
+        id: "nav-new-arrivals",
+        label_en: "New Arrivals",
+        label_hi: "नवीनतम संग्रह",
+        href: "/c/festive-party-wear",
+        has_mega_menu: false,
+        is_visible: true,
+        sort_order: 3,
+      },
+      {
+        id: "nav-about",
+        label_en: "About",
+        label_hi: "हमारे बारे में",
+        href: "/about-us",
+        has_mega_menu: false,
+        is_visible: true,
+        sort_order: 4,
+      },
+    ]
+  )
+    .filter((item) => item.is_visible)
+    .sort((a, b) => a.sort_order - b.sort_order);
+
+  const visibleCategories = siteConfig?.categories
+    ? siteConfig.categories
+        .filter((c) => c.is_visible)
+        .sort((a, b) => a.sort_order - b.sort_order)
+    : null;
+
+  useEffect(() => {
+    if (isCartDrawerOpen && !hasOpenedCart) {
+      Promise.resolve().then(() => setHasOpenedCart(true));
+    }
+  }, [hasOpenedCart, isCartDrawerOpen]);
 
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
-        setActivePillarKey(null);
+        setShopMenuOpen(false);
         closeSearch();
         closeMobileMenu();
         closeCartDrawer();
@@ -142,19 +249,23 @@ export function HeaderChrome() {
     <>
       <header
         className="sticky top-0 z-30 border-b border-border-hairline bg-canvas/95 backdrop-blur-xs"
-        onMouseLeave={() => {
-          megaTriggerModeRef.current = "hover";
-          setActivePillarKey(null);
+        onMouseLeave={scheduleCloseShop}
+        onMouseEnter={() => {
+          if (closeTimerRef.current) {
+            window.clearTimeout(closeTimerRef.current);
+            closeTimerRef.current = null;
+          }
         }}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-2 py-2 sm:px-6 xl:px-8">
-          <div className="flex shrink-0 items-center gap-0.5 sm:gap-1">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-1 px-2.5 py-2 sm:gap-3 sm:px-4 lg:grid lg:grid-cols-3 lg:px-8 xl:px-10">
+          {/* Left: Mobile Menu Trigger + Minimal Desktop Nav */}
+          <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={openMobileMenu}
               aria-label={tA11y("openMenu")}
               aria-expanded={isMobileMenuOpen}
-              className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-sm text-brand-anchor transition-colors duration-150 hover:bg-surface-card lg:hidden"
+              className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full text-brand-anchor transition-colors duration-150 hover:bg-surface-card lg:hidden"
             >
               <svg
                 width="20"
@@ -172,62 +283,170 @@ export function HeaderChrome() {
               </svg>
             </button>
 
+            <nav
+              aria-label={tA11y("primaryNavLabel")}
+              className="hidden items-center gap-1 lg:flex lg:flex-nowrap"
+            >
+              {navItems.map((item) => {
+                const label = locale === "hi" ? item.label_hi : item.label_en;
+                if (item.has_mega_menu) {
+                  return (
+                    <div
+                      key={item.id}
+                      onMouseEnter={scheduleOpenShop}
+                    >
+                      <button
+                        type="button"
+                        aria-expanded={shopMenuOpen}
+                        aria-controls="mega-panel-shop"
+                        onClick={() => {
+                          if (openTimerRef.current) {
+                            window.clearTimeout(openTimerRef.current);
+                            openTimerRef.current = null;
+                          }
+                          if (
+                            shopMenuOpen &&
+                            megaTriggerModeRef.current === "click"
+                          ) {
+                            setShopMenuOpen(false);
+                          } else {
+                            megaTriggerModeRef.current = "click";
+                            setShopMenuOpen(true);
+                          }
+                        }}
+                        className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium whitespace-nowrap transition-all duration-150 active:scale-95 ${
+                          shopMenuOpen
+                            ? "bg-surface-card text-brand-anchor"
+                            : "text-ink-body hover:bg-surface-card hover:text-brand-anchor"
+                        }`}
+                      >
+                        <span>{label}</span>
+                        <span
+                          aria-hidden="true"
+                          className={`inline-block text-xs opacity-75 transition-transform duration-200 ${
+                            shopMenuOpen ? "rotate-180" : ""
+                          }`}
+                        >
+                          ▾
+                        </span>
+                      </button>
+                    </div>
+                  );
+                }
+
+                return (
+                  <Link
+                    key={item.id}
+                    href={item.href}
+                    onMouseEnter={() => setShopMenuOpen(false)}
+                    className="inline-flex min-h-11 items-center rounded-full px-3.5 py-1.5 text-sm font-medium whitespace-nowrap text-ink-body transition-colors duration-150 hover:bg-surface-card hover:text-brand-anchor"
+                  >
+                    {label}
+                  </Link>
+                );
+              })}
+            </nav>
+          </div>
+
+          {/* Center: Serif Brand Wordmark or Uploaded Logo */}
+          <div className="flex justify-center">
             <Link
               href="/"
-              className="inline-flex min-h-11 shrink-0 items-center rounded-sm py-1 pr-1 sm:pr-2"
+              className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full px-2 py-1"
             >
-              <PetalsLogo brandName={tBrand("name")} />
+              {siteConfig?.brand_logo_url ? (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img
+                  src={siteConfig.brand_logo_url}
+                  alt={siteConfig.brand_wordmark || tBrand("name")}
+                  className="h-8 w-auto max-w-44 object-contain"
+                />
+              ) : (
+                <PetalsLogo
+                  brandName={siteConfig?.brand_wordmark || tBrand("name")}
+                />
+              )}
             </Link>
           </div>
 
-          <nav
-            aria-label={tA11y("primaryNavLabel")}
-            className="hidden shrink-0 items-center gap-0.5 lg:flex xl:gap-1"
-          >
-            {pillars.map((pillar) => {
-              const isExpanded = activePillarKey === pillar.key;
-              return (
-                <div
-                  key={pillar.key}
-                  onMouseEnter={() => {
-                    megaTriggerModeRef.current = "hover";
-                    setActivePillarKey(pillar.key);
-                  }}
+          {/* Right: Search Pill, Locale, Wishlist (Pop), Bag & Login/Account */}
+          <div className="flex shrink-0 items-center justify-end gap-0 sm:gap-1.5">
+            {siteConfig?.search_enabled !== false && (
+              <button
+                type="button"
+                onClick={openSearch}
+                aria-label={tA11y("openSearch")}
+                className="inline-flex min-h-11 min-w-10 items-center justify-center gap-2 rounded-full border border-transparent bg-surface-elevated px-2 text-xs font-medium text-ink-muted transition-colors duration-150 hover:border-brand-mauve hover:text-brand-anchor sm:min-w-11 sm:border-border-hairline sm:px-3 xl:min-w-36 xl:justify-start"
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  aria-hidden="true"
                 >
-                  <button
-                    type="button"
-                    aria-expanded={isExpanded}
-                    aria-controls={`mega-panel-${pillar.key}`}
-                    onClick={() => {
-                      if (
-                        activePillarKey === pillar.key &&
-                        megaTriggerModeRef.current === "click"
-                      ) {
-                        setActivePillarKey(null);
-                      } else {
-                        megaTriggerModeRef.current = "click";
-                        setActivePillarKey(pillar.key);
-                      }
-                    }}
-                    className={`inline-flex min-h-11 items-center gap-1 rounded-sm border-b-2 px-1.5 py-2 text-xs font-semibold whitespace-nowrap transition-colors duration-150 2xl:px-2.5 2xl:text-sm ${
-                      isExpanded
-                        ? "border-brand-teal text-brand-anchor"
-                        : "border-transparent text-ink-body hover:text-brand-anchor"
-                    }`}
-                  >
-                    <span>{pillar.label}</span>
-                  </button>
-                </div>
-              );
-            })}
-          </nav>
+                  <circle
+                    cx="9"
+                    cy="9"
+                    r="6"
+                    stroke="currentColor"
+                    strokeWidth="1.75"
+                  />
+                  <path
+                    d="M13.5 13.5L17 17"
+                    stroke="currentColor"
+                    strokeWidth="1.75"
+                    strokeLinecap="round"
+                  />
+                </svg>
+                <span className="hidden xl:inline">{tHeader("searchLabel")}</span>
+              </button>
+            )}
 
-          <div className="flex shrink-0 items-center gap-0.5 sm:gap-1.5">
+            <div className="hidden sm:block">
+              <Suspense
+                fallback={
+                  <div className="h-11 w-20 rounded-full bg-surface-shimmer" />
+                }
+              >
+                <LocaleSwitcher />
+              </Suspense>
+            </div>
+
+            <Link
+              href="/account?tab=wishlist"
+              aria-label={`${tA11y("wishlistLabel")} (${wishlistCount})`}
+              className={`relative inline-flex min-h-11 min-w-11 items-center justify-center rounded-full text-brand-anchor transition-colors duration-150 hover:bg-surface-card ${
+                wishlistPulse ? "animate-heart-pop bg-brand-blush/35" : ""
+              }`}
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill={wishlistPulse ? "currentColor" : "none"}
+                aria-hidden="true"
+              >
+                <path
+                  d="M10 16.75L8.75 15.6C4.4 11.65 2 9.45 2 6.65C2 4.4 3.75 2.75 5.95 2.75C7.25 2.75 8.5 3.35 9.3 4.35L10 5.2L10.7 4.35C11.5 3.35 12.75 2.75 14.05 2.75C16.25 2.75 18 4.4 18 6.65C18 9.45 15.6 11.65 11.25 15.6L10 16.75Z"
+                  stroke="currentColor"
+                  strokeWidth="1.65"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              {wishlistCount > 0 && (
+                <span className="price-tabular absolute top-1 right-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-blush px-1 text-xs font-semibold text-brand-anchor">
+                  {wishlistCount}
+                </span>
+              )}
+            </Link>
+
             <button
               type="button"
-              onClick={openSearch}
-              aria-label={tA11y("openSearch")}
-              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-pill text-brand-teal transition-colors duration-150 hover:bg-surface-card"
+              onClick={openCartDrawer}
+              aria-label={`${tA11y("cartLabel")} (${cartCount})`}
+              data-testid="header-cart-trigger"
+              className="relative inline-flex min-h-11 min-w-11 items-center justify-center rounded-full text-brand-anchor transition-colors duration-150 hover:bg-surface-card"
             >
               <svg
                 width="20"
@@ -236,36 +455,30 @@ export function HeaderChrome() {
                 fill="none"
                 aria-hidden="true"
               >
-                <circle
-                  cx="9"
-                  cy="9"
-                  r="6"
+                <path
+                  d="M4.5 6.5H15.5L16.5 17H3.5L4.5 6.5Z"
                   stroke="currentColor"
                   strokeWidth="1.75"
+                  strokeLinejoin="round"
                 />
                 <path
-                  d="M13.5 13.5L17 17"
+                  d="M7 6.5V5.25C7 3.6 8.35 2.25 10 2.25C11.65 2.25 13 3.6 13 5.25V6.5"
                   stroke="currentColor"
                   strokeWidth="1.75"
                   strokeLinecap="round"
                 />
               </svg>
+              {cartCount > 0 && (
+                <span className="price-tabular absolute top-1 right-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-cta-primary px-1 text-xs font-semibold text-ink-inverse">
+                  {cartCount}
+                </span>
+              )}
             </button>
 
-            <div className="hidden sm:block">
-              <Suspense
-                fallback={
-                  <div className="h-11 w-24 rounded-pill bg-surface-shimmer" />
-                }
-              >
-                <LocaleSwitcher />
-              </Suspense>
-            </div>
-
             <Link
-              href="/account"
+              href={customer ? "/account" : "/login"}
               aria-label={tA11y("accountLabel")}
-              className="hidden min-h-11 min-w-11 items-center justify-center rounded-pill text-brand-anchor transition-colors duration-150 hover:bg-surface-card sm:inline-flex"
+              className="hidden min-h-11 min-w-11 items-center justify-center rounded-full text-brand-anchor transition-colors duration-150 hover:bg-surface-card sm:inline-flex"
             >
               <svg
                 width="20"
@@ -289,110 +502,157 @@ export function HeaderChrome() {
                 />
               </svg>
             </Link>
-
-            <Link
-              href="/account?tab=wishlist"
-              aria-label={`${tA11y("wishlistLabel")} (${wishlistCount})`}
-              className="relative inline-flex min-h-11 min-w-11 items-center justify-center rounded-pill text-brand-anchor transition-colors duration-150 hover:bg-surface-card"
-            >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 20 20"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M10 16.75L8.75 15.6C4.4 11.65 2 9.45 2 6.65C2 4.4 3.75 2.75 5.95 2.75C7.25 2.75 8.5 3.35 9.3 4.35L10 5.2L10.7 4.35C11.5 3.35 12.75 2.75 14.05 2.75C16.25 2.75 18 4.4 18 6.65C18 9.45 15.6 11.65 11.25 15.6L10 16.75Z"
-                  stroke="currentColor"
-                  strokeWidth="1.65"
-                  strokeLinejoin="round"
-                />
-              </svg>
-              {wishlistCount > 0 && (
-                <span className="price-tabular absolute top-1 right-1 inline-flex h-4 min-w-4 items-center justify-center rounded-pill bg-brand-anchor px-1 text-xs font-semibold text-ink-inverse">
-                  {wishlistCount}
-                </span>
-              )}
-            </Link>
-
-            <button
-              type="button"
-              onClick={openCartDrawer}
-              aria-label={`${tA11y("cartLabel")} (${cartCount})`}
-              className="relative inline-flex min-h-11 min-w-11 items-center justify-center rounded-pill text-brand-anchor transition-colors duration-150 hover:bg-surface-card"
-            >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 20 20"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M4.5 6.5H15.5L16.5 17H3.5L4.5 6.5Z"
-                  stroke="currentColor"
-                  strokeWidth="1.75"
-                  strokeLinejoin="round"
-                />
-                <path
-                  d="M7 6.5V5.25C7 3.6 8.35 2.25 10 2.25C11.65 2.25 13 3.6 13 5.25V6.5"
-                  stroke="currentColor"
-                  strokeWidth="1.75"
-                  strokeLinecap="round"
-                />
-              </svg>
-              {cartCount > 0 && (
-                <span className="price-tabular absolute top-1 right-1 inline-flex h-4 min-w-4 items-center justify-center rounded-pill bg-cta-primary px-1 text-xs font-semibold text-ink-inverse">
-                  {cartCount}
-                </span>
-              )}
-            </button>
           </div>
         </div>
 
-        {/* Desktop 6-Pillar Mega-Menu Dropdown */}
-        {activePillar && (
-          <div
-            id={`mega-panel-${activePillar.key}`}
-            className="hidden border-t border-border-hairline bg-surface-elevated shadow-card-hover lg:block"
-          >
-            <div className="mx-auto grid max-w-7xl grid-cols-12 gap-8 px-12 py-8">
-              <div className="col-span-5 flex flex-col justify-between gap-4 border-r border-border-hairline pr-8">
+        {/* Aza Fashions-Inspired 3-Column Shop Mega-Dropdown (10 Balanced Categories + Craft + Lookbook) */}
+        <div
+          id="mega-panel-shop"
+          data-testid="mega-panel-shop"
+          aria-hidden={!shopMenuOpen}
+          className={`absolute inset-x-0 top-full hidden origin-top border-t border-border-hairline bg-surface-elevated shadow-card-hover transition-all duration-200 ease-out lg:block ${
+            shopMenuOpen
+              ? "pointer-events-auto translate-y-0 opacity-100"
+              : "pointer-events-none -translate-y-2 opacity-0"
+          }`}
+        >
+            <div className="mx-auto grid max-w-7xl grid-cols-12 gap-8 px-10 py-7">
+              {/* Column 1: 10 Signature Categories (Balanced 2-subcolumn grid) */}
+              <div className="col-span-5 flex flex-col justify-between gap-4 border-r border-border-hairline pr-6">
                 <div>
-                  <p className="font-display text-2xl font-semibold text-ink-heading">
-                    {activePillar.label}
+                  <p className="mb-3 text-xs font-semibold tracking-widest uppercase text-brand-teal-link">
+                    Shop By Category (10)
                   </p>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-body">
-                    {activePillar.description}
-                  </p>
+                  <ul className="grid grid-cols-2 gap-1.5">
+                    {visibleCategories
+                      ? visibleCategories.map((cat) => {
+                          const catLabel =
+                            locale === "hi" ? cat.name_hi : cat.name_en;
+                          const matchedPillar = pillars.find((p) =>
+                            p.href.endsWith(`/${cat.slug}`)
+                          );
+                          const isCurrent =
+                            matchedPillar?.key === activePillar.key;
+                          return (
+                            <li key={cat.id}>
+                              <Link
+                                href={`/c/${cat.slug}`}
+                                onMouseEnter={() => {
+                                  if (matchedPillar) {
+                                    setActivePillarKey(matchedPillar.key);
+                                  }
+                                }}
+                                onClick={() => setShopMenuOpen(false)}
+                                className={`inline-flex min-h-10 w-full items-center justify-between rounded-xl px-3 py-1.5 text-sm font-medium transition-colors duration-150 ${
+                                  isCurrent
+                                    ? "bg-surface-card text-brand-anchor"
+                                    : "text-ink-body hover:bg-surface-card hover:text-brand-anchor"
+                                }`}
+                              >
+                                <span>{catLabel}</span>
+                                <span
+                                  aria-hidden="true"
+                                  className="text-brand-teal-link"
+                                >
+                                  →
+                                </span>
+                              </Link>
+                            </li>
+                          );
+                        })
+                      : pillars.map((pillar) => {
+                          const isCurrent = pillar.key === activePillar.key;
+                          return (
+                            <li key={pillar.key}>
+                              <Link
+                                href={pillar.href}
+                                onMouseEnter={() =>
+                                  setActivePillarKey(pillar.key)
+                                }
+                                onClick={() => setShopMenuOpen(false)}
+                                className={`inline-flex min-h-10 w-full items-center justify-between rounded-xl px-3 py-1.5 text-sm font-medium transition-colors duration-150 ${
+                                  isCurrent
+                                    ? "bg-surface-card text-brand-anchor"
+                                    : "text-ink-body hover:bg-surface-card hover:text-brand-anchor"
+                                }`}
+                              >
+                                <span>{pillar.label}</span>
+                                <span
+                                  aria-hidden="true"
+                                  className="text-brand-teal-link"
+                                >
+                                  →
+                                </span>
+                              </Link>
+                            </li>
+                          );
+                        })}
+                  </ul>
                 </div>
                 <Link
-                  href={activePillar.href}
-                  onClick={() => setActivePillarKey(null)}
-                  className="inline-flex min-h-11 w-fit items-center rounded-sm bg-cta-primary px-5 py-2.5 text-sm font-semibold text-ink-inverse transition-colors duration-150 hover:bg-cta-hover"
+                  href="/c/all"
+                  onClick={() => setShopMenuOpen(false)}
+                  className="inline-flex min-h-11 w-fit items-center rounded-full bg-cta-primary px-5 py-2 text-xs font-semibold text-ink-inverse transition-colors duration-150 hover:bg-cta-hover"
                 >
-                  {activePillar.label}
+                  {locale === "hi" ? "सभी संग्रह देखें" : "Explore All Categories"}
                 </Link>
               </div>
-              <div className="col-span-7 flex flex-col gap-2">
-                {activePillar.links.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setActivePillarKey(null)}
-                    className="inline-flex min-h-11 items-center justify-between rounded-sm px-4 py-2 text-sm font-medium text-ink-body transition-colors duration-150 hover:bg-surface-card hover:text-brand-anchor"
-                  >
-                    <span>{item.label}</span>
-                    <span aria-hidden="true" className="text-brand-teal-link">
-                      →
+
+              {/* Column 2: Craft, Fabric & Occasion Pairings */}
+              <div className="col-span-4 flex flex-col gap-3 border-r border-border-hairline pr-6">
+                <p className="text-xs font-semibold tracking-widest uppercase text-brand-teal-link">
+                  {activePillar.label} — By Fabric &amp; Occasion
+                </p>
+                <p className="text-xs leading-relaxed text-ink-muted">
+                  {activePillar.description}
+                </p>
+                <div className="flex flex-col gap-1.5">
+                  {activePillar.craftLinks.map((craft) => (
+                    <Link
+                      key={craft.href}
+                      href={craft.href}
+                      onClick={() => setShopMenuOpen(false)}
+                      className="inline-flex min-h-11 items-center justify-between rounded-xl border border-border-hairline bg-canvas px-4 py-2 text-sm font-medium text-ink-heading transition-colors duration-150 hover:bg-surface-card"
+                    >
+                      <span>{craft.label}</span>
+                      <span aria-hidden="true" className="text-brand-teal-link">
+                        →
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              {/* Column 3: Featured Editorial Lookbook Card */}
+              <div className="col-span-3">
+                <Link
+                  href={activePillar.href}
+                  onClick={() => setShopMenuOpen(false)}
+                  className="group flex items-center gap-4 overflow-hidden rounded-2xl border border-border-hairline bg-surface-card p-3 transition-shadow duration-200 hover:shadow-card-hover"
+                >
+                  <div className="aspect-[4/5] w-28 shrink-0 overflow-hidden rounded-xl bg-surface-elevated">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={activePillar.lookbook.imageUrl}
+                      alt={activePillar.lookbook.title}
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="flex flex-col gap-1.5">
+                    <span className="inline-block w-fit rounded-full bg-brand-teal-tint px-2.5 py-0.5 text-xs font-semibold text-brand-teal-link">
+                      {activePillar.lookbook.tag}
                     </span>
-                  </Link>
-                ))}
+                    <p className="font-display text-lg leading-snug font-semibold text-ink-heading">
+                      {activePillar.lookbook.title}
+                    </p>
+                    <span className="text-xs font-semibold text-brand-teal-link group-hover:underline">
+                      {activePillar.lookbook.ctaLabel} →
+                    </span>
+                  </div>
+                </Link>
               </div>
             </div>
-          </div>
-        )}
+        </div>
       </header>
 
       {/* Predictive Hinglish Search Dialog */}
@@ -402,7 +662,7 @@ export function HeaderChrome() {
             role="dialog"
             aria-modal="true"
             aria-label={tA11y("openSearch")}
-            className="z-60 w-full max-w-3xl overflow-hidden rounded-md border border-border-hairline bg-surface-elevated shadow-modal"
+            className="z-60 w-full max-w-3xl overflow-hidden rounded-2xl border border-border-hairline bg-surface-elevated shadow-modal"
           >
             <div className="flex items-center gap-3 border-b border-border-hairline px-4 py-3">
               <input
@@ -412,13 +672,13 @@ export function HeaderChrome() {
                 onChange={(e) => handleSearchInputChange(e.target.value)}
                 placeholder={tHeader("searchPlaceholder")}
                 aria-label={tHeader("searchPlaceholder")}
-                className="min-h-11 flex-1 rounded-sm border border-border-input bg-surface-elevated px-4 text-sm text-ink-body placeholder:text-ink-placeholder"
+                className="min-h-11 flex-1 rounded-full border border-border-input bg-surface-elevated px-4 text-sm text-ink-body placeholder:text-ink-placeholder"
               />
               <button
                 type="button"
                 onClick={closeSearch}
                 aria-label={tA11y("closeSearch")}
-                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-sm border border-border-hairline px-4 text-sm font-semibold text-brand-anchor hover:bg-surface-card"
+                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-border-hairline px-4 text-sm font-semibold text-brand-anchor hover:bg-surface-card"
               >
                 {tHeader("close")}
               </button>
@@ -436,7 +696,7 @@ export function HeaderChrome() {
                         key={chip.query}
                         type="button"
                         onClick={() => handleSearchInputChange(chip.query)}
-                        className="inline-flex min-h-11 items-center rounded-pill border border-border-hairline bg-surface-card px-4 text-sm font-medium text-brand-anchor transition-colors duration-150 hover:bg-brand-teal-tint"
+                        className="inline-flex min-h-11 items-center rounded-full border border-border-hairline bg-surface-card px-4 text-sm font-medium text-brand-anchor transition-colors duration-150 hover:bg-brand-teal-tint"
                       >
                         {locale === "hi" ? chip.label_hi : chip.label_en}
                       </button>
@@ -448,7 +708,7 @@ export function HeaderChrome() {
                   {[1, 2].map((skeleton) => (
                     <div
                       key={skeleton}
-                      className="h-24 animate-pulse rounded-sm bg-surface-shimmer"
+                      className="petals-shimmer h-24 rounded-xl"
                     />
                   ))}
                 </div>
@@ -463,7 +723,7 @@ export function HeaderChrome() {
                       {tHeader("searchResultsTitle")} ({searchResults.length})
                     </p>
                     <Link
-                      href={`/c/suit-sets?q=${encodeURIComponent(searchQuery.trim())}`}
+                      href={`/c/3-pcs-kurti-set?q=${encodeURIComponent(searchQuery.trim())}`}
                       onClick={closeSearch}
                       className="inline-flex min-h-11 items-center text-xs font-semibold text-brand-teal-link hover:underline"
                     >
@@ -476,9 +736,9 @@ export function HeaderChrome() {
                         <Link
                           href={`/p/${item.slug}`}
                           onClick={closeSearch}
-                          className="flex min-h-11 items-center gap-3 rounded-sm border border-border-hairline bg-canvas p-2.5 transition-colors duration-150 hover:bg-surface-card"
+                          className="flex min-h-11 items-center gap-3 rounded-xl border border-border-hairline bg-canvas p-2.5 transition-colors duration-150 hover:bg-surface-card"
                         >
-                          <div className="aspect-4/5 w-14 shrink-0 overflow-hidden rounded-sm bg-surface-card">
+                          <div className="aspect-4/5 w-14 shrink-0 overflow-hidden rounded-xl bg-surface-card">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
                               src={item.hero_image.url}
@@ -518,7 +778,7 @@ export function HeaderChrome() {
             role="dialog"
             aria-modal="true"
             aria-label={tA11y("primaryNavLabel")}
-            className="z-60 flex h-full w-80 max-w-full flex-col overflow-y-auto bg-canvas p-5 shadow-drawer"
+            className="z-60 flex h-full w-80 max-w-full flex-col overflow-y-auto rounded-r-2xl bg-canvas p-5 shadow-drawer"
           >
             <div className="flex items-center justify-between border-b border-border-hairline pb-4">
               <PetalsLogo brandName={tBrand("name")} />
@@ -526,7 +786,7 @@ export function HeaderChrome() {
                 type="button"
                 onClick={closeMobileMenu}
                 aria-label={tA11y("closeMenu")}
-                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-sm border border-border-hairline text-brand-anchor"
+                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-border-hairline text-brand-anchor"
               >
                 ✕
               </button>
@@ -535,15 +795,15 @@ export function HeaderChrome() {
             <div className="my-4 flex items-center justify-between gap-3">
               <Suspense
                 fallback={
-                  <div className="h-11 w-24 rounded-pill bg-surface-shimmer" />
+                  <div className="h-11 w-24 rounded-full bg-surface-shimmer" />
                 }
               >
                 <LocaleSwitcher />
               </Suspense>
               <Link
-                href="/account"
+                href={customer ? "/account" : "/login"}
                 onClick={closeMobileMenu}
-                className="inline-flex min-h-11 items-center rounded-sm border border-border-hairline bg-surface-card px-3 text-xs font-semibold text-brand-anchor"
+                className="inline-flex min-h-11 items-center rounded-full border border-border-hairline bg-surface-card px-4 text-xs font-semibold text-brand-anchor"
               >
                 {tA11y("accountLabel")}
               </Link>
@@ -553,12 +813,22 @@ export function HeaderChrome() {
               {pillars.map((pillar) => (
                 <details
                   key={pillar.key}
-                  className="rounded-sm border border-border-hairline bg-surface-card"
+                  className="rounded-xl border border-border-hairline bg-surface-card"
                 >
                   <summary className="flex min-h-11 cursor-pointer items-center justify-between px-4 text-sm font-semibold text-ink-heading">
                     <span>{pillar.label}</span>
+                    <span aria-hidden="true" className="text-xs text-ink-muted">
+                      +
+                    </span>
                   </summary>
                   <div className="flex flex-col border-t border-border-hairline px-4 py-2">
+                    <Link
+                      href={pillar.href}
+                      onClick={closeMobileMenu}
+                      className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-teal-link"
+                    >
+                      {pillar.lookbook.ctaLabel} →
+                    </Link>
                     {pillar.links.map((link) => (
                       <Link
                         key={link.href}
@@ -578,8 +848,8 @@ export function HeaderChrome() {
         </div>
       )}
 
-      {/* Slide-Over Cart Drawer (dynamically loaded on demand) */}
-      {isCartDrawerOpen && <LazySlideOverCartDrawer />}
+      {/* Smooth Slide-Over Cart Drawer (lazy-loaded on first open) */}
+      {hasOpenedCart && <LazySlideOverCartDrawer isOpen={isCartDrawerOpen} />}
     </>
   );
 }

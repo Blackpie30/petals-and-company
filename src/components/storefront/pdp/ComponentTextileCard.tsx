@@ -62,7 +62,7 @@ export function ComponentTextileCard({
 
       <div className="grid gap-3 md:grid-cols-2">
         {components.map((comp) => {
-          const fiberParts = Object.entries(comp.fiber_composition)
+          const fiberParts = Object.entries(comp.fiber_composition ?? {})
             .map(([fiber, pct]) => `${pct}% ${fiber}`)
             .join(" • ");
 

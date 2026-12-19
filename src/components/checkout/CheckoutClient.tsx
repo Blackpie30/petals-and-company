@@ -19,6 +19,10 @@ import {
   FINAL_SALE_PROMO_CODE,
 } from "@/lib/gst";
 import { useStorefrontChrome } from "@/components/chrome/StorefrontProvider";
+import {
+  CheckoutPaymentStep,
+  type CheckoutPaymentConfirmPayload,
+} from "./CheckoutPaymentStep";
 
 const STATE_OPTIONS = [
   { code: "08", name: "Rajasthan" },
@@ -34,7 +38,8 @@ const PREVIEW_CURRENCIES: CurrencyCode[] = ["INR", "USD", "GBP", "AED"];
 export function CheckoutClient() {
   const t = useTranslations("checkout");
   const router = useRouter();
-  const { customer, openAuthModal, refreshCartCount } = useStorefrontChrome();
+  const { customer, siteConfig, openAuthModal, refreshCartCount } =
+    useStorefrontChrome();
 
   const [cart, setCart] = useState<CartDTO | null>(null);
   const [addresses, setAddresses] = useState<CustomerAddressDTO[]>([]);
@@ -75,6 +80,9 @@ export function CheckoutClient() {
   const [buyerGstin, setBuyerGstin] = useState("");
 
   const [session, setSession] = useState<CheckoutSessionDTO | null>(null);
+  const [checkoutStep, setCheckoutStep] = useState<"REVIEW" | "PAYMENT">(
+    "REVIEW"
+  );
   const [submitting, setSubmitting] = useState(false);
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
 
@@ -224,9 +232,13 @@ export function CheckoutClient() {
     await syncCartAndSession();
   };
 
-  const handlePlaceOrder = async (e: React.FormEvent) => {
+  const handleContinueToPayment = (e: React.FormEvent) => {
     e.preventDefault();
     setCheckoutError(null);
+    if (!customer) {
+      setCheckoutError("Please sign in to continue checkout.");
+      return;
+    }
     if (!session) return;
 
     if (useGuestAddress || !selectedAddressId) {
@@ -242,6 +254,17 @@ export function CheckoutClient() {
       }
     }
 
+    setCheckoutStep("PAYMENT");
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  const handleConfirmPaymentAndOrder = async (
+    payload: CheckoutPaymentConfirmPayload
+  ) => {
+    setCheckoutError(null);
+    if (!session) return;
     setSubmitting(true);
     try {
       const order = await getApiClient().cartCheckout.confirmOrder({
@@ -266,6 +289,9 @@ export function CheckoutClient() {
           paymentPref === "CARD_TOKEN" ? cardTokenInfo.network : undefined,
         netbanking_bank_code:
           paymentPref === "NETBANKING" ? netbankingBank : undefined,
+        emi_tenure_months: payload.emi_tenure_months,
+        payment_reference: payload.payment_reference,
+        payment_verification_status: payload.payment_verification_status,
       });
       await refreshCartCount();
       router.push(`/checkout/success?orderId=${encodeURIComponent(order.id)}`);
@@ -282,17 +308,63 @@ export function CheckoutClient() {
     return (
       <div
         data-testid="checkout-empty-state"
-        className="mx-auto my-10 max-w-lg rounded-md border border-border-hairline bg-surface-elevated p-8 text-center"
+        className="mx-auto my-10 max-w-lg rounded-2xl border border-border-hairline bg-surface-elevated p-8 text-center"
       >
         <h1 className="font-display text-2xl font-semibold text-ink-heading">
           {t("emptyTitle")}
         </h1>
         <Link
           href="/c/all"
-          className="mt-5 inline-flex min-h-11 items-center rounded-sm bg-cta-primary px-6 text-sm font-semibold text-ink-inverse"
+          className="mt-5 inline-flex min-h-11 items-center rounded-full bg-cta-primary px-6 text-sm font-semibold text-ink-inverse"
         >
           {t("emptyCta")}
         </Link>
+      </div>
+    );
+  }
+
+  // Mandatory Login Gate: block Address, Payment & Place Order for guests
+  if (!customer) {
+    const itemCount =
+      cart?.items.reduce((sum, item) => sum + item.qty, 0) ?? 0;
+    const bagTotalPaise = cart?.gst_breakdown.payable_paise ?? 0;
+    return (
+      <div
+        data-testid="checkout-login-gate"
+        className="mx-auto my-8 max-w-xl space-y-5 rounded-2xl border border-border-hairline bg-surface-elevated p-8 text-center shadow-card-hover"
+      >
+        <p className="text-xs font-semibold tracking-widest uppercase text-brand-teal-link">
+          Sign In Required
+        </p>
+        <h1 className="font-display text-3xl font-semibold text-ink-heading">
+          Sign In to Continue Checkout
+        </h1>
+        <p className="text-sm leading-relaxed text-ink-body">
+          For order security, GST invoices, and live delivery tracking, please
+          sign in or create your account. Your bag ({itemCount}{" "}
+          {itemCount === 1 ? "item" : "items"}
+          {bagTotalPaise > 0
+            ? ` • ${formatMinorCurrency(bagTotalPaise, "INR")}`
+            : ""}
+          ) is saved and will merge automatically.
+        </p>
+        <div className="flex flex-col justify-center gap-3 pt-2 sm:flex-row">
+          <Link
+            href="/login?next=/checkout"
+            data-testid="checkout-login-page-link"
+            className="inline-flex min-h-11 items-center justify-center rounded-full bg-cta-primary px-7 text-sm font-semibold text-ink-inverse transition-colors hover:bg-cta-hover"
+          >
+            Sign In / Create Account
+          </Link>
+          <button
+            type="button"
+            onClick={openAuthModal}
+            data-testid="checkout-signin-btn"
+            className="inline-flex min-h-11 items-center justify-center rounded-full border border-brand-anchor bg-canvas px-6 text-sm font-semibold text-brand-anchor hover:bg-surface-card"
+          >
+            Quick Sign In Popup
+          </button>
+        </div>
       </div>
     );
   }
@@ -308,35 +380,57 @@ export function CheckoutClient() {
     couponInput.trim().toUpperCase() === FINAL_SALE_PROMO_CODE ||
     cart?.applied_coupon_code === FINAL_SALE_PROMO_CODE;
 
+  if (checkoutStep === "PAYMENT" && session) {
+    const recipientName =
+      !useGuestAddress && activeAddress
+        ? activeAddress.recipient_name
+        : guestAddr.recipient_name || customer.full_name || "Customer";
+    const phoneE164 =
+      !useGuestAddress && activeAddress
+        ? activeAddress.phone_e164
+        : guestAddr.phone_e164;
+    const addressSummaryText =
+      !useGuestAddress && activeAddress
+        ? `${activeAddress.address_line_1}${activeAddress.address_line_2 ? `, ${activeAddress.address_line_2}` : ""}, ${activeAddress.city}, ${activeAddress.state_name} ${activeAddress.postal_code}`
+        : `${guestAddr.address_line_1}, ${guestAddr.city}, ${guestAddr.state_name} ${guestAddr.postal_code}`;
+
+    return (
+      <CheckoutPaymentStep
+        paymentPref={paymentPref}
+        currencyCode={currencyCode}
+        session={session}
+        siteConfig={siteConfig}
+        grandTotalMinor={ddpPreview.grandTotalMinor}
+        addressSummaryText={addressSummaryText}
+        recipientName={recipientName}
+        phoneE164={phoneE164}
+        upiApp={upiApp}
+        cardLast4={cardTokenInfo.last4}
+        cardNetwork={cardTokenInfo.network}
+        netbankingBank={netbankingBank}
+        submitting={submitting}
+        errorMsg={checkoutError}
+        onBack={() => setCheckoutStep("REVIEW")}
+        onConfirm={(payload) => void handleConfirmPaymentAndOrder(payload)}
+      />
+    );
+  }
+
   return (
     <form
-      onSubmit={handlePlaceOrder}
+      onSubmit={handleContinueToPayment}
       data-testid="checkout-workspace"
       className="space-y-6"
     >
       <div className="border-b border-border-hairline pb-4">
-        <h1 className="font-display text-2xl font-semibold text-ink-heading sm:text-3xl">
+        <p className="text-xs font-semibold tracking-widest uppercase text-brand-teal-link">
+          Step 1 of 2 • Address &amp; Payment Method
+        </p>
+        <h1 className="mt-1 font-display text-2xl font-semibold text-ink-heading sm:text-3xl">
           {t("title")}
         </h1>
         <p className="mt-1 text-xs text-ink-muted">{t("subtitle")}</p>
       </div>
-
-      {!customer && (
-        <div
-          data-testid="checkout-guest-banner"
-          className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-brand-teal/40 bg-brand-teal-tint p-4 text-xs text-ink-heading"
-        >
-          <span>{t("guestAuthBanner")}</span>
-          <button
-            type="button"
-            onClick={openAuthModal}
-            data-testid="checkout-signin-btn"
-            className="min-h-11 shrink-0 rounded-sm bg-brand-anchor px-4 font-semibold text-ink-inverse hover:bg-brand-anchor-hover"
-          >
-            {t("signInBtn")}
-          </button>
-        </div>
-      )}
 
       <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
         <div className="space-y-6 lg:col-span-7">
@@ -1018,9 +1112,11 @@ export function CheckoutClient() {
             type="submit"
             disabled={submitting || !session}
             data-testid="checkout-place-order-btn"
-            className="min-h-11 w-full rounded-sm bg-cta-primary px-6 py-3 text-sm font-semibold text-ink-inverse transition-colors hover:bg-cta-hover active:bg-cta-active disabled:opacity-50"
+            className="min-h-12 w-full rounded-full bg-cta-primary px-6 py-3 text-sm font-semibold text-ink-inverse transition-colors hover:bg-cta-hover active:bg-cta-active disabled:opacity-50"
           >
-            {submitting ? t("placingOrder") : t("placeOrderBtn")}
+            {paymentPref === "COD"
+              ? "Review & Confirm COD Order →"
+              : "Continue to Payment →"}
           </button>
         </aside>
       </div>

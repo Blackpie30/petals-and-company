@@ -10,7 +10,11 @@ import { getApiClient } from "@/services/api";
 import { useStorefrontChrome } from "./StorefrontProvider";
 import { CloseIcon } from "@/components/storefront/pdp/PdpIcons";
 
-export function SlideOverCartDrawer() {
+export function SlideOverCartDrawer({
+  isOpen = true,
+}: {
+  isOpen?: boolean;
+}) {
   const t = useTranslations("cartDrawer");
   const {
     customer,
@@ -22,11 +26,17 @@ export function SlideOverCartDrawer() {
 
   const [cart, setCart] = useState<CartDTO | null>(null);
   const [busyItemId, setBusyItemId] = useState<string | null>(null);
+  const [mountedOpen, setMountedOpen] = useState(false);
 
   useEffect(() => {
+    if (!isOpen) {
+      Promise.resolve().then(() => setMountedOpen(false));
+      return;
+    }
+    const raf = window.requestAnimationFrame(() => setMountedOpen(true));
     let active = true;
-    Promise.resolve()
-      .then(() => getApiClient().cartCheckout.getCart())
+    getApiClient()
+      .cartCheckout.getCart()
       .then((next) => {
         if (active) setCart(next);
       })
@@ -35,8 +45,9 @@ export function SlideOverCartDrawer() {
       });
     return () => {
       active = false;
+      window.cancelAnimationFrame(raf);
     };
-  }, []);
+  }, [isOpen]);
 
   const handleQtyChange = async (itemId: string, nextQty: number) => {
     setBusyItemId(itemId);
@@ -76,14 +87,23 @@ export function SlideOverCartDrawer() {
   return (
     <div
       data-testid="slide-over-cart-drawer"
-      className="fixed inset-0 z-50 flex justify-end bg-brand-anchor/45"
+      aria-hidden={!isOpen}
+      className={`fixed inset-0 z-50 flex justify-end transition-opacity duration-300 ${
+        mountedOpen && isOpen
+          ? "pointer-events-auto bg-brand-anchor/45 opacity-100"
+          : "pointer-events-none bg-brand-anchor/0 opacity-0"
+      }`}
     >
       <div className="flex-1" onClick={closeCartDrawer} />
       <aside
-        role="dialog"
-        aria-modal="true"
+        role={isOpen ? "dialog" : undefined}
+        aria-modal={isOpen ? true : undefined}
         aria-label={t("title")}
-        className="z-60 flex h-full w-96 max-w-full flex-col justify-between bg-surface-elevated p-5 shadow-drawer sm:p-6"
+        className={`z-60 flex h-full w-96 max-w-full flex-col justify-between rounded-l-2xl bg-surface-elevated p-5 shadow-drawer transition-transform duration-300 ease-out sm:p-6 ${
+          mountedOpen && isOpen
+            ? "translate-x-0"
+            : "invisible translate-x-full"
+        }`}
       >
         <div className="flex items-center justify-between border-b border-border-hairline pb-4">
           <h2 className="font-display text-xl font-semibold text-ink-heading">
@@ -235,14 +255,33 @@ export function SlideOverCartDrawer() {
             </button>
           )}
 
-          <Link
-            href="/checkout"
-            onClick={closeCartDrawer}
-            data-testid="cart-drawer-checkout-cta"
-            className="inline-flex min-h-11 w-full items-center justify-center rounded-sm bg-cta-primary px-6 text-sm font-semibold text-ink-inverse transition-colors duration-150 hover:bg-cta-hover"
-          >
-            {t("checkoutCta")}
-          </Link>
+          {!cart || cart.items.length === 0 ? (
+            <span
+              aria-disabled="true"
+              data-testid="cart-drawer-checkout-cta"
+              className="inline-flex min-h-11 w-full cursor-not-allowed items-center justify-center rounded-full bg-disabled-bg px-6 text-sm font-semibold text-disabled-ink"
+            >
+              {t("checkoutCta")}
+            </span>
+          ) : !customer ? (
+            <Link
+              href="/login?next=/checkout"
+              onClick={closeCartDrawer}
+              data-testid="cart-drawer-checkout-cta"
+              className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-cta-primary px-6 text-sm font-semibold text-ink-inverse transition-colors duration-150 hover:bg-cta-hover"
+            >
+              Sign In to Checkout
+            </Link>
+          ) : (
+            <Link
+              href="/checkout"
+              onClick={closeCartDrawer}
+              data-testid="cart-drawer-checkout-cta"
+              className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-cta-primary px-6 text-sm font-semibold text-ink-inverse transition-colors duration-150 hover:bg-cta-hover"
+            >
+              {t("checkoutCta")}
+            </Link>
+          )}
         </div>
       </aside>
     </div>

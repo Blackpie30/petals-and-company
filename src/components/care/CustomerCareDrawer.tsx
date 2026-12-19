@@ -180,7 +180,7 @@ export function CustomerCareDrawer({ locale }: { locale: Locale }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="care-drawer-title"
-        className="z-60 flex h-full w-96 max-w-full flex-col justify-between bg-surface-elevated p-5 shadow-drawer"
+        className="z-60 flex h-full w-96 max-w-full flex-col justify-between rounded-l-2xl bg-surface-elevated p-5 shadow-drawer transition-transform duration-300 ease-out"
       >
         <div className="flex items-start justify-between gap-3 border-b border-border-hairline pb-3">
           <div>
@@ -204,7 +204,7 @@ export function CustomerCareDrawer({ locale }: { locale: Locale }) {
             onClick={closeCareDrawer}
             aria-label={t("close")}
             data-testid="care-drawer-close"
-            className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-sm border border-border-hairline text-brand-anchor hover:bg-brand-teal-tint"
+            className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full border border-border-hairline text-brand-anchor hover:bg-brand-teal-tint"
           >
             <CloseIcon className="h-4 w-4" />
           </button>

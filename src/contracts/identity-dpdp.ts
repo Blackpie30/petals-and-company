@@ -165,3 +165,33 @@ export const DataPrincipalRequestSchema = z.object({
   created_at: z.iso.datetime(),
 });
 export type DataPrincipalRequestDTO = z.infer<typeof DataPrincipalRequestSchema>;
+
+export const UnifiedLoginRequestSchema = z.object({
+  identifier: z.string().trim().min(2).max(160),
+  password: z.string().min(8).max(128),
+  guest_cart_id: z.uuid().optional(),
+});
+export type UnifiedLoginRequest = z.infer<typeof UnifiedLoginRequestSchema>;
+
+export const UnifiedStaffMfaRequestSchema = z.object({
+  challenge_token: z.string().min(4),
+  totp_code: z.string().regex(/^\d{6}$/),
+});
+export type UnifiedStaffMfaRequest = z.infer<
+  typeof UnifiedStaffMfaRequestSchema
+>;
+
+export const UnifiedLoginResponseSchema = z.discriminatedUnion("kind", [
+  z.object({
+    kind: z.literal("CUSTOMER"),
+    session: AuthSessionSchema,
+  }),
+  z.object({
+    kind: z.literal("STAFF_MFA_REQUIRED"),
+    challenge_token: z.string().min(4),
+    masked_identifier: z.string().min(1),
+  }),
+]);
+export type UnifiedLoginResponseDTO = z.infer<
+  typeof UnifiedLoginResponseSchema
+>;

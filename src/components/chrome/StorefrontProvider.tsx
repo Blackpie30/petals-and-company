@@ -14,6 +14,7 @@ import type {
   CustomerProfileDTO,
   DPDPPurposeCode,
   Locale,
+  SiteConfigDTO,
 } from "@/contracts";
 import { getApiClient } from "@/services/api";
 
@@ -51,6 +52,9 @@ interface StorefrontContextValue {
   cartCount: number;
   wishlistCount: number;
   wishlistIds: ReadonlyArray<string>;
+  wishlistPulse: boolean;
+  siteConfig: SiteConfigDTO | null;
+  refreshSiteConfig: () => Promise<void>;
   isSearchOpen: boolean;
   isCartDrawerOpen: boolean;
   isMobileMenuOpen: boolean;
@@ -108,6 +112,8 @@ export function StorefrontProvider({
     "44444444-4444-4444-8444-444444444001",
     "44444444-4444-4444-8444-444444444002",
   ]);
+  const [wishlistPulse, setWishlistPulse] = useState(false);
+  const [siteConfig, setSiteConfig] = useState<SiteConfigDTO | null>(null);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isCartDrawerOpen, setIsCartDrawerOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -138,9 +144,27 @@ export function StorefrontProvider({
     }
   }, []);
 
+  const refreshSiteConfig = useCallback(async () => {
+    try {
+      const cfg = await getApiClient().catalog.getSiteConfig();
+      setSiteConfig(cfg);
+    } catch {
+      // Keep current config
+    }
+  }, []);
+
   useEffect(() => {
     let active = true;
     const api = getApiClient();
+
+    api.catalog
+      .getSiteConfig()
+      .then((cfg) => {
+        if (active) setSiteConfig(cfg);
+      })
+      .catch(() => {
+        // Keep SSR default
+      });
 
     api.cartCheckout
       .getCart()
@@ -198,11 +222,16 @@ export function StorefrontProvider({
 
   const toggleWishlist = useCallback((productId: string) => {
     setWishlistIds((prev) => {
-      const next = prev.includes(productId)
-        ? prev.filter((id) => id !== productId)
-        : [...prev, productId];
+      const adding = !prev.includes(productId);
+      const next = adding
+        ? [...prev, productId]
+        : prev.filter((id) => id !== productId);
       if (typeof window !== "undefined") {
         window.localStorage.setItem(WISHLIST_STORAGE_KEY, JSON.stringify(next));
+      }
+      if (adding) {
+        setWishlistPulse(true);
+        window.setTimeout(() => setWishlistPulse(false), 450);
       }
       return next;
     });
@@ -325,6 +354,9 @@ export function StorefrontProvider({
       cartCount,
       wishlistCount: wishlistIds.length,
       wishlistIds,
+      wishlistPulse,
+      siteConfig,
+      refreshSiteConfig,
       isSearchOpen,
       isCartDrawerOpen,
       isMobileMenuOpen,
@@ -359,6 +391,9 @@ export function StorefrontProvider({
       customer,
       cartCount,
       wishlistIds,
+      wishlistPulse,
+      siteConfig,
+      refreshSiteConfig,
       isSearchOpen,
       isCartDrawerOpen,
       isMobileMenuOpen,

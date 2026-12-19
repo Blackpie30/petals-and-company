@@ -45,7 +45,7 @@ export function IndianSizeSelector({
 }: IndianSizeSelectorProps) {
   const isUnstitched =
     constructionType === "UNSTITCHED" ||
-    sizeChart.size_system === "FREE_SIZE_UNSTITCHED";
+    sizeChart?.size_system === "FREE_SIZE_UNSTITCHED";
 
   const selectedVariant =
     variants.find((v) => v.id === selectedVariantId) ?? variants[0];
@@ -87,7 +87,7 @@ export function IndianSizeSelector({
         <div
           role="radiogroup"
           aria-label={labels.selectSizeTitle}
-          className="flex flex-wrap gap-2"
+          className="flex min-w-0 max-w-full flex-wrap gap-2"
         >
           {variants
             .slice()
@@ -126,7 +126,7 @@ export function IndianSizeSelector({
                   onClick={() => onSelectVariant(variant.id)}
                   data-testid={`size-pill-${variant.size_code}`}
                   data-stock-status={live.status}
-                  className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors ${pillClass}`}
+                  className={`inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full border px-3 py-2 text-xs font-semibold whitespace-nowrap transition-colors ${pillClass}`}
                 >
                   {variant.size_code}
                 </button>

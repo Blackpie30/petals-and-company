@@ -26,6 +26,7 @@ export const SEED_STAFF_OWNER: StaffUserDTO = {
     "pricing:publish",
     "banners:publish",
     "homepage:publish",
+    "site:manage",
     "catalog:draft",
     "catalog:excel_import",
     "inventory:adjust_qty",

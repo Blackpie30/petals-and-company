@@ -56,7 +56,7 @@ export function AdminRouteGuard({
         <div
           role="alert"
           data-testid="admin-auth-required"
-          className="rounded-md border border-semantic-error/30 bg-semantic-error-bg p-6 text-center"
+          className="rounded-2xl border border-semantic-error/30 bg-semantic-error-bg p-6 text-center"
         >
           <p className="text-xs font-semibold tracking-wider text-semantic-error uppercase">
             401 Staff Authentication Required
@@ -66,13 +66,13 @@ export function AdminRouteGuard({
           </h1>
           <p className="mt-2 text-sm text-ink-body">
             {access?.message ??
-              "Sign in with an Owner-approved active staff account in /admin/login."}
+              "Sign in with your verified staff account via the unified Sign In page."}
           </p>
           <Link
-            href="/admin/login"
-            className="mt-5 inline-flex min-h-11 items-center rounded-sm bg-brand-anchor px-5 text-xs font-semibold text-ink-inverse"
+            href="/en/login"
+            className="mt-5 inline-flex min-h-11 items-center rounded-full bg-brand-anchor px-5 text-xs font-semibold text-ink-inverse"
           >
-            Go to Admin Sign-In
+            Go to Sign In
           </Link>
         </div>
       </main>

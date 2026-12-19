@@ -51,7 +51,7 @@ export function FooterNewsletterForm() {
 
   return (
     <form onSubmit={handleSubmit} className="mt-4 flex flex-col gap-3" noValidate>
-      <p className="text-sm font-semibold text-ink-inverse">
+      <p className="text-sm font-semibold text-ink-heading">
         {tFooter("newsletterTitle")}
       </p>
 
@@ -68,18 +68,18 @@ export function FooterNewsletterForm() {
             if (status.type !== "idle") setStatus({ type: "idle" });
           }}
           placeholder={tFooter("newsletterEmailPlaceholder")}
-          className="min-h-11 flex-1 rounded-sm border border-border-input bg-surface-elevated px-3 text-sm text-ink-body placeholder:text-ink-placeholder"
+          className="min-h-11 w-full min-w-0 flex-1 rounded-xl border border-border-input bg-surface-elevated px-3 text-sm text-ink-body placeholder:text-ink-placeholder"
         />
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex min-h-11 items-center justify-center rounded-sm bg-cta-primary px-5 text-sm font-semibold text-ink-inverse transition-colors duration-150 hover:bg-cta-hover active:bg-cta-active disabled:opacity-60"
+          className="inline-flex min-h-11 items-center justify-center rounded-full bg-cta-primary px-5 text-sm font-semibold text-ink-inverse transition-colors duration-150 hover:bg-cta-hover disabled:opacity-60"
         >
           {tFooter("newsletterSubmit")}
         </button>
       </div>
 
-      <label className="flex min-h-11 cursor-pointer items-start gap-3 text-xs leading-relaxed text-ink-inverse/90">
+      <label className="flex min-h-11 cursor-pointer items-start gap-3 text-xs leading-relaxed text-ink-body">
         <input
           type="checkbox"
           checked={consented}

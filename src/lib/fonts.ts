@@ -1,16 +1,16 @@
 import {
+  Cormorant_Garamond,
   Inter,
   Noto_Sans_Devanagari,
-  Playfair_Display,
   Plus_Jakarta_Sans,
   Tiro_Devanagari_Hindi,
 } from "next/font/google";
 
-export const playfair = Playfair_Display({
+export const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
   weight: ["500", "600", "700"],
   display: "swap",
-  variable: "--font-playfair",
+  variable: "--font-cormorant",
 });
 
 export const tiroDevanagari = Tiro_Devanagari_Hindi({

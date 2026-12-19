@@ -8,7 +8,7 @@ This single end-to-end build playbook connects all five project specifications�
 
 ```text
 STAGE A: FRONTEND-FIRST (Next.js 16 + Tailwind v4 + Mock API Adapters)
-  Step 1: Project Setup, Wada #271 Tokens & Bilingual Routing (/en, /hi)
+  Step 1: Project Setup, Blush/Umber Tokens & Bilingual Routing (/en, /hi)
   Step 2: Shared TypeScript/Zod Contracts & Mock Service Layer
   Step 3: Global Shell (Header, Search, Category Toggle Bar, 3-Pillar Footer)
   Step 4: Homepage Carousels & PLP (Faceted Filters, Country of Origin, Sort)
@@ -38,16 +38,16 @@ STAGE C: EXTERNAL RAILS, STATUTORY GATES & PRODUCTION QA
 
 > **Frontend Rule:** Every page and component consumes `@theme` tokens from [tokens.css](file:///d:/Petals/docs/tokens.css) (zero raw hex codes) and fetches data strictly through `src/services/api/` TypeScript interfaces matching [03-BACKEND-SCHEMA.md](file:///d:/Petals/docs/03-BACKEND-SCHEMA.md).
 
-### Step 1 — Scaffold Next.js 16, Combination #271 Tokens & Bilingual Shell
+### Step 1 — Scaffold Next.js 16, Blush/Mauve/Mocha/Umber Tokens & Bilingual Shell
 - **Connects:** [04-UI-UX-DESIGN.md §1–§2](file:///d:/Petals/docs/04-UI-UX-DESIGN.md), [tokens.css](file:///d:/Petals/docs/tokens.css), [02-TRD.md §1.1 & §9](file:///d:/Petals/docs/02-TRD.md), [05-EXECUTION-ROADMAP.md Task A1.1–A1.3](file:///d:/Petals/docs/05-EXECUTION-ROADMAP.md)
 - **What to Build:**
   1. Initialize Next.js 16.3+ (App Router, React 19.3, Turbopack, Tailwind CSS v4, TypeScript).
   2. Configure `next.config.ts` with `cacheComponents: true` (Node.js runtime — do not use deprecated `runtime = 'edge'`).
-  3. Create `src/proxy.ts` (Next.js 16 replacement for `middleware.ts`) handling `/en` and `/hi` locale resolution via `next-intl`, plus `/q/[short_code]` redirects.
+  3. Create `src/proxy.ts` (Next.js 16 replacement for `middleware.ts`) handling `/en` and `/hi` locale resolution via `next-intl`, `/q/[short_code]` redirects, and verified staff session gating for `/admin/*` (redirecting `/admin/login` and unauthenticated requests cleanly to `/[locale]/login`).
   4. Copy [tokens.css](file:///d:/Petals/docs/tokens.css) to `src/app/tokens.css` and import it in `src/app/layout.tsx`.
-  5. Load self-hosted Google Fonts via `next/font/google`: `Playfair Display` (500, 600, 700), `Tiro Devanagari Hindi`, `Plus Jakarta Sans` (400–700), `Noto Sans Devanagari` (for `/hi`), and `Inter` (`.price-tabular` for `₹` U+20B9).
+  5. Load self-hosted Google Fonts via `next/font/google`: `Cormorant Garamond` (500, 600, 700), `Tiro Devanagari Hindi`, `Plus Jakarta Sans` (400–700), `Noto Sans Devanagari` (for `/hi`), and `Inter` (`.price-tabular` for `₹` U+20B9).
   6. Create `messages/en.json` and `messages/hi.json` for static UI chrome.
-- **Done Gate:** `npm run build` succeeds; `/en` and `/hi` render Warm Silk Ivory `#FAF8F2` canvas, Deep Slate Green `#112F2C` typography, and compressed client JS `< 200 KB`.
+- **Done Gate:** `npm run build` succeeds; `/en` and `/hi` render `#FFFFF0` Ivory canvas, Deep Charcoal `#1A1718` typography, and soft rounded corners.
 
 ### Step 2 — Shared Zod Contracts, Minor-Unit Formatters & Mock API Layer
 - **Connects:** [03-BACKEND-SCHEMA.md §5](file:///d:/Petals/docs/03-BACKEND-SCHEMA.md), [04-UI-UX-DESIGN.md §4](file:///d:/Petals/docs/04-UI-UX-DESIGN.md), [05-EXECUTION-ROADMAP.md Task A1.2](file:///d:/Petals/docs/05-EXECUTION-ROADMAP.md)
@@ -63,16 +63,16 @@ STAGE C: EXTERNAL RAILS, STATUTORY GATES & PRODUCTION QA
 ### Step 3 — Global Chrome: Sticky Header, Predictive Search & 3-Pillar Footer
 - **Connects:** [01-PRD.md §3.1 & §3.6](file:///d:/Petals/docs/01-PRD.md), [04-UI-UX-DESIGN.md §2 (Pillars 6–9) & §3.1](file:///d:/Petals/docs/04-UI-UX-DESIGN.md), [05-EXECUTION-ROADMAP.md Task A2.1](file:///d:/Petals/docs/05-EXECUTION-ROADMAP.md)
 - **What to Build:**
-  1. **Announcement Ribbon:** Cobalt Green `#96D1AA` bar with `#112F2C` text (`0px` radius).
-  2. **Sticky Header (`z-30`):** Petals and Company `< 10 KB` SVG wordmark, 6-pillar Biba-inspired Mega-Menu (*Suit Sets, Kurtas, Unstitched Couture, Festive & Wedding, Craft & Weaves, Separates & Dupattas*), predictive Search Bar overlay (mocking Hinglish synonyms like `chikankari`, `anarkali`, `mulmul`), Language Switcher (`EN`/`HI`), Account icon, Wish-List badge, and Cart Drawer trigger.
-  3. **3-Pillar Dark Luxury Footer (`#112F2C`):** Column 1 (Categories), Column 2 (Payment badges: UPI/RuPay/Visa/Mastercard/Netbanking/COD + Legal/Compliance links: Terms, Return Policy, Standalone DPDP Privacy Notice, CCPA Compliance Certificate, Grievance Officer, NCH), Column 3 (Instagram, WhatsApp Concierge, Pinterest, Facebook, YouTube + unbundled DPDP newsletter opt-in). Collapsible accordions on mobile.
+  1. **Announcement Ribbon:** Blush `#F8BED7` bar with Deep Charcoal `#1A1718` text (`rounded-b-xl`).
+  2. **Sticky Header (`z-30`):** Petals and Company `< 10 KB` SVG wordmark, 7-category Aza Fashions-inspired Multi-Column Mega-Menu (*3 pcs kurti set, 2 pcs kurti set, Indo western, Co-ord set, Kaftan, Festive wear party wear, Daily wear*) with featured Lookbook Card, predictive Search Bar overlay, Language Switcher (`EN`/`HI`), Account icon, Wish-List badge, and Cart Drawer trigger.
+  3. **Deep Charcoal Footer (`#1A1718`):** Column 1 (Payment badges: UPI/RuPay/Visa/Mastercard/Netbanking/COD + Legal/Compliance links), Column 2 (Instagram, WhatsApp Concierge, Facebook, phone `+91 9983692256`, `petalsncompany@gmail.com`, Jaipur address + unbundled DPDP newsletter opt-in). Collapsible `rounded-xl` accordions on mobile.
 - **Done Gate:** All touch targets `≥ 44×44px`; keyboard tab + `:focus-visible` (`#099197` 2px outline) works across mega-menu and footer.
 
 ### Step 4 — Homepage, Category Inventory Toggle Bar & Faceted PLP
 - **Connects:** [01-PRD.md §3.1–§3.2](file:///d:/Petals/docs/01-PRD.md), [04-UI-UX-DESIGN.md §2 (Pillar 9) & §3.1](file:///d:/Petals/docs/04-UI-UX-DESIGN.md), [05-EXECUTION-ROADMAP.md Task A2.2–A2.3](file:///d:/Petals/docs/05-EXECUTION-ROADMAP.md)
 - **What to Build:**
-  1. **Editorial Hero (`/[locale]`):** `16:9` desktop / `3:4` mobile campaign hero with Pomegranite Purple `#B71F57` primary CTA.
-  2. **Category Inventory Toggle Bar (`z-20`):** Horizontal pill strip (`[All]`, `[Suit Sets]`, `[Kurtas]`, `[Unstitched Couture]`, `[Festive & Wedding]`, `[Craft & Weaves]`) + `Ready-to-Wear / Unstitched` & `In-Stock Only` toggles updating products instantaneously with `#EDE8DC` shimmer and URL query sync.
+  1. **Editorial Hero (`/[locale]`):** Rounded `16:9` desktop / `3:4` mobile campaign hero (`rounded-2xl`) + swipeable 7-category `CategoryCarousel` with Blush/Deep-Charcoal pill CTAs (`rounded-full`).
+  2. **Category Inventory Toggle Bar (`z-20`):** Horizontal pill strip across the 7 signature categories (`[All]`, `[3 pcs kurti set]`, `[2 pcs kurti set]`, `[Indo western]`, `[Co-ord set]`, `[Kaftan]`, `[Festive wear party wear]`, `[Daily wear]`) + `Ready-to-Wear / Unstitched` & `In-Stock Only` toggles with `.petals-shimmer` Bonkers-style diagonal skeletons and URL query sync.
   3. **Product Carousels & `4:5` Cards:** Touch-swipeable carousels (*New Festive Arrivals*, *Most Loved*, *Unstitched Craft Editions*) using `aspect-[4/5]` cards, Wishlist heart toggle, real low-stock pill (`#FBE6A0`), and 30-day lowest prior price when discounted.
   4. **PLP (`/[locale]/c/[...slug]`):** Desktop Facet Sidebar / Mobile Bottom Sheet (`z-60`) with Set Composition, Indian Size (`30/XS–46/4XL`), Color Family, Kurta vs. Dupatta Fabric, Craft, Fit, Neckline, Sleeve, Lining, Occasion, Price, and **Country of Origin** filter + Sort By (`Featured`, `Newest`, `Price Low–High`, `Price High–Low`, `Discount %`). Explicit *Featured* badge on promoted cards.
 - **Done Gate:** Filtering and sorting sync to URL params cleanly; mobile 2-column / desktop 4-column grid maintains `CLS 0.00`.
@@ -115,7 +115,7 @@ STAGE C: EXTERNAL RAILS, STATUTORY GATES & PRODUCTION QA
 ### Step 8 — Owner & Employee Admin Portal (`/admin`)
 - **Connects:** [01-PRD.md §5](file:///d:/Petals/docs/01-PRD.md), [02-TRD.md §4–§6](file:///d:/Petals/docs/02-TRD.md), [04-UI-UX-DESIGN.md §3.2](file:///d:/Petals/docs/04-UI-UX-DESIGN.md), [05-EXECUTION-ROADMAP.md Task A5.1–A5.4](file:///d:/Petals/docs/05-EXECUTION-ROADMAP.md)
 - **What to Build:**
-  1. **Admin Auth & Role-Scoped Navigation (`/admin/login`):** Staff Email + Password + 6-digit TOTP MFA screen enforcing `staff_users.approval_status === 'APPROVED'` (`PENDING_APPROVAL` | `APPROVED` | `SUSPENDED`) and `is_active === true`; routes `OWNER` to `/admin/owner/*` and `EMPLOYEE` to `/admin/employee/*` or `/admin/studio` (hiding Owner finance/staff/approval routes from Employees).
+  1. **Unified Auth & Role-Scoped Navigation (`/[locale]/login` + `/admin` Proxy Gate):** Single `/[locale]/login` screen (`Email / Username + Password` + inline TOTP MFA step for staff, plus `+91 OTP` for customers) that auto-routes `CUSTOMER`, `EMPLOYEE`, and `OWNER` after verification. `src/proxy.ts` gates `/admin/*` behind verified staff sessions (redirecting `/admin/login` and unauthenticated requests to `/[locale]/login`) while enforcing `approval_status === 'APPROVED'` and `is_active === true` and blocking Employee access to `/admin/owner/*` (`403`).
   2. **Owner Staff & Permissions Manager (`/admin/owner/staff`):** Owner approves/suspends specific Employee accounts and toggles per-employee direct-publish permissions stored in `staff_users.permissions_json`: `inventory:stock_update`, `returns:validate`, `catalog:publish`, `pricing:publish`, `banners:publish`, and `homepage:publish` (`finance:read` remains strictly `OWNER`-only).
   3. **Visual Merchandising Studio (`/admin/studio`) & Owner Visual Diff Approvals (`/admin/owner/approvals`):**
      - Split-pane live studio (`Visual Product Studio`, `Visual Banner Manager`, `Front-Page Merchandiser`) reusing pure `HeroBannerView`, `ProductCardView`, and `HomepageSectionView` components (`previewMode={true}`).

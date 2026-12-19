@@ -129,10 +129,11 @@ export function ProductDetailView({
   labels,
 }: ProductDetailViewProps) {
   const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
+  const [heartAnimating, setHeartAnimating] = useState(false);
 
+  const variants = product.variants ?? [];
   const selectedVariant =
-    product.variants.find((v) => v.id === selectedVariantId) ??
-    product.variants[0];
+    variants.find((v) => v.id === selectedVariantId) ?? variants[0];
 
   const liveStock = selectedVariant
     ? liveStockByVariant[selectedVariant.id] ?? {
@@ -178,13 +179,13 @@ export function ProductDetailView({
         )}
         <span aria-hidden="true">/</span>
         {previewMode ? (
-          <span>{product.category_slug}</span>
+          <span>{product.category_slug || "collection"}</span>
         ) : (
           <Link
-            href={`/c/${product.category_slug}`}
+            href={`/c/${product.category_slug || "all"}`}
             className="capitalize hover:text-brand-teal-link"
           >
-            {product.category_slug.replace(/-/g, " ")}
+            {(product.category_slug || "collection").replace(/-/g, " ")}
           </Link>
         )}
         <span aria-hidden="true">/</span>
@@ -194,7 +195,7 @@ export function ProductDetailView({
       </nav>
 
       <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
-        <div className="lg:col-span-6">
+        <div className="min-w-0 lg:col-span-6">
           <MediaGalleryView
             productTitle={product.title}
             productSlug={product.slug}
@@ -207,11 +208,11 @@ export function ProductDetailView({
           />
         </div>
 
-        <div className="space-y-5 lg:col-span-6">
+        <div className="min-w-0 space-y-5 lg:col-span-6">
           <div className="space-y-2 border-b border-border-hairline pb-4">
             <div className="flex items-start justify-between gap-3">
               <div className="flex flex-wrap items-center gap-2">
-                {product.craft_tags.slice(0, 2).map((tag) => (
+                {(product.craft_tags ?? []).slice(0, 2).map((tag) => (
                   <span
                     key={tag}
                     className="inline-flex items-center gap-1 rounded-full bg-brand-teal-tint px-2.5 py-1 text-xs font-semibold text-brand-teal-link"
@@ -227,18 +228,25 @@ export function ProductDetailView({
 
               <button
                 type="button"
-                onClick={() => !previewMode && onToggleWishlist?.()}
+                onClick={() => {
+                  if (previewMode) return;
+                  if (!wishlisted) {
+                    setHeartAnimating(true);
+                    window.setTimeout(() => setHeartAnimating(false), 450);
+                  }
+                  onToggleWishlist?.();
+                }}
                 aria-label={
                   wishlisted ? labels.removeWishlist : labels.addWishlist
                 }
                 aria-pressed={wishlisted}
                 data-testid="pdp-wishlist-button"
-                className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full border border-border-hairline bg-surface-elevated text-ink-heading transition-colors hover:border-cta-primary hover:bg-cta-tint"
+                className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full border border-border-hairline bg-surface-elevated text-ink-heading transition-colors hover:border-brand-mauve hover:bg-cta-tint"
               >
                 <HeartIcon
                   className={`h-5 w-5 ${
                     wishlisted ? "fill-cta-primary text-cta-primary" : ""
-                  }`}
+                  } ${heartAnimating ? "animate-heart-pop" : ""}`}
                 />
               </button>
             </div>
@@ -305,7 +313,7 @@ export function ProductDetailView({
                 type="button"
                 onClick={() => !previewMode && onNotifyRestock?.()}
                 data-testid="pdp-notify-button"
-                className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-sm bg-brand-anchor px-6 py-3 text-sm font-semibold text-ink-inverse transition-colors hover:bg-brand-anchor-hover"
+                className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full bg-brand-anchor px-6 py-3 text-sm font-semibold text-ink-inverse transition-colors hover:bg-brand-anchor-hover"
               >
                 <BellIcon className="h-4 w-4" />
                 <span>
@@ -322,7 +330,7 @@ export function ProductDetailView({
                 type="button"
                 onClick={() => !previewMode && onAddToBag?.()}
                 data-testid="pdp-atc-button"
-                className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-sm bg-cta-primary px-6 py-3 text-sm font-semibold text-ink-inverse transition-colors hover:bg-cta-hover active:bg-cta-active"
+                className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full bg-cta-primary px-6 py-3 text-sm font-semibold text-ink-inverse transition-colors hover:bg-cta-hover active:bg-cta-active"
               >
                 <ShoppingBagIcon className="h-4 w-4" />
                 <span>
@@ -337,7 +345,7 @@ export function ProductDetailView({
                 onClick={onSimulateSseDecrease}
                 data-testid="pdp-simulate-sse-btn"
                 title={labels.simulateSseLabel}
-                className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-sm border border-brand-teal bg-brand-teal-tint px-4 py-2 text-xs font-semibold text-brand-teal-link transition-colors hover:bg-surface-elevated"
+                className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-brand-teal bg-brand-teal-tint px-4 py-2 text-xs font-semibold text-brand-teal-link transition-colors hover:bg-surface-elevated"
               >
                 <ZapIcon className="h-4 w-4" />
                 <span>{labels.simulateSseBtn}</span>
@@ -356,30 +364,43 @@ export function ProductDetailView({
             previewMode={previewMode}
           />
 
-          <div className="space-y-3 rounded-md border border-border-hairline bg-surface-elevated p-4">
-            <p className="text-sm leading-relaxed text-ink-body">
-              {product.description_md}
-            </p>
-            <div className="border-t border-border-hairline pt-3 text-xs">
-              <span className="font-semibold text-ink-heading">
-                {labels.washCareTitle}:
-              </span>{" "}
-              <span className="text-ink-muted">{product.wash_care}</span>
+          {(product.description_md || product.wash_care) && (
+            <div className="space-y-3 rounded-2xl border border-border-hairline bg-surface-elevated p-4">
+              {product.description_md && (
+                <p className="text-sm leading-relaxed text-ink-body">
+                  {product.description_md}
+                </p>
+              )}
+              {product.wash_care && (
+                <div className="border-t border-border-hairline pt-3 text-xs">
+                  <span className="font-semibold text-ink-heading">
+                    {labels.washCareTitle}:
+                  </span>{" "}
+                  <span className="text-ink-muted">{product.wash_care}</span>
+                </div>
+              )}
             </div>
-          </div>
+          )}
         </div>
       </div>
 
-      <div className="mt-10 space-y-6">
-        <ComponentTextileCard
-          components={product.components}
-          labels={labels}
-        />
-        <LegalMetrologyBlock
-          metrology={product.legal_metrology_json}
-          labels={labels}
-        />
-      </div>
+      {((product.components && product.components.length > 0) ||
+        Boolean(product.legal_metrology_json)) && (
+        <div className="mt-10 space-y-6">
+          {product.components && product.components.length > 0 && (
+            <ComponentTextileCard
+              components={product.components}
+              labels={labels}
+            />
+          )}
+          {product.legal_metrology_json && (
+            <LegalMetrologyBlock
+              metrology={product.legal_metrology_json}
+              labels={labels}
+            />
+          )}
+        </div>
+      )}
 
       {completeTheLookItems.length > 0 && (
         <section className="mt-10 space-y-4">
@@ -417,13 +438,15 @@ export function ProductDetailView({
         </section>
       )}
 
-      <DualFitModal
-        open={sizeGuideOpen}
-        sizeChart={product.size_chart}
-        modelReference={product.model_reference}
-        labels={labels}
-        onClose={() => setSizeGuideOpen(false)}
-      />
+      {product.size_chart && (
+        <DualFitModal
+          open={sizeGuideOpen}
+          sizeChart={product.size_chart}
+          modelReference={product.model_reference}
+          labels={labels}
+          onClose={() => setSizeGuideOpen(false)}
+        />
+      )}
     </div>
   );
 }
