@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "frontend-audit": {
+      "commit": "b029fe74763282bcff8c5a2a29ef6e9bb92c564d",
+      "computedHash": "7aa41aeb4393681542e4591db37c4e3628e04e13d7d26b5269f3e0e83491599a",
+      "skillPath": "SKILL.md",
+      "source": "Azamov-Asadbek/frontend-audit",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
