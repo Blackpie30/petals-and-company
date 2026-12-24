@@ -202,26 +202,26 @@ export default function OwnerStaffManagerPage() {
   const employees = staffList.filter((s) => s.role === "EMPLOYEE");
 
   return (
-    <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-8 px-4 py-8 md:px-8">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border-hairline pb-5">
+    <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-4 py-8 md:px-8">
+      <div className="flex flex-col gap-4 border-b border-border-hairline pb-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-semibold tracking-widest uppercase text-brand-teal-link">
-            Owner Governance • /admin/owner/staff
+          <p className="flex items-center gap-2 text-xs text-ink-muted">
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 rounded-full bg-brand-teal-link"
+            />
+            <span>Owner governance</span>
           </p>
-          <h1 className="mt-1 font-display text-3xl font-semibold text-ink-heading">
-            Staff Approvals & Per-Employee Permissions
+          <h1 className="mt-1.5 font-display text-3xl leading-tight font-medium text-ink-heading">
+            Staff &amp; permissions
           </h1>
           <p className="mt-1 text-sm text-ink-muted">
-            Approve or suspend Employee logins and toggle direct-publish
-            permissions stored in{" "}
-            <code className="font-mono text-xs">staff_users.permissions_json</code>.
-            {" "}
-            <code className="font-mono text-xs">finance:read</code> remains
-            strictly OWNER-only.
+            Approve or suspend staff logins and control direct-publish access.
+            Finance ledger access stays strictly owner-only.
           </p>
         </div>
-        <span className="rounded-pill border border-border-hairline bg-surface-card px-4 py-2 text-xs font-semibold text-brand-anchor">
-          finance:read • OWNER LOCKED
+        <span className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full border border-border-hairline bg-surface-footer px-3.5 py-1.5 text-xs font-medium whitespace-nowrap text-ink-body sm:self-auto">
+          Finance access · Owner locked
         </span>
       </div>
 
@@ -243,8 +243,11 @@ export default function OwnerStaffManagerPage() {
         </div>
       )}
 
-      <section className="flex flex-col gap-6">
+      <section className="flex flex-col gap-5">
         {employees.map((employee) => {
+          const approver = employee.approved_by_owner_id
+            ? staffList.find((s) => s.id === employee.approved_by_owner_id)
+            : undefined;
           const statusStyle =
             employee.approval_status === "APPROVED" && employee.is_active
               ? "bg-semantic-success-bg text-semantic-success"
@@ -255,36 +258,40 @@ export default function OwnerStaffManagerPage() {
           return (
             <article
               key={employee.id}
-              className="rounded-md border border-border-hairline bg-surface-elevated p-6 shadow-card-hover"
+              className="rounded-xl border border-border-hairline bg-surface-elevated p-5 sm:p-6"
             >
               <div className="flex flex-wrap items-start justify-between gap-4 border-b border-border-hairline pb-4">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="font-display text-xl font-semibold text-ink-heading">
+                    <h2 className="text-lg font-medium text-ink-heading">
                       {employee.full_name}
                     </h2>
                     <span
-                      className={`rounded-pill px-3 py-1 text-xs font-semibold ${statusStyle}`}
+                      className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${statusStyle}`}
                     >
-                      {employee.approval_status} •{" "}
-                      {employee.is_active ? "ACTIVE" : "INACTIVE"}
+                      {employee.approval_status === "APPROVED"
+                        ? "Approved"
+                        : employee.approval_status === "PENDING_APPROVAL"
+                          ? "Pending approval"
+                          : "Suspended"}{" "}
+                      · {employee.is_active ? "Active" : "Inactive"}
                     </span>
                   </div>
-                  <p className="mt-1 font-mono text-xs text-ink-muted">
+                  <p className="mt-1 text-xs text-ink-muted">
                     {employee.email}
                   </p>
                   <p className="mt-1 text-xs text-ink-muted">
-                    Approved By:{" "}
-                    <span className="font-mono">
-                      {employee.approved_by_owner_id ?? "—"}
+                    Approved by:{" "}
+                    <span className="font-medium text-ink-body">
+                      {approver?.full_name ?? "—"}
                     </span>{" "}
-                    • Approved At:{" "}
+                    · Approved:{" "}
                     <span>
                       {employee.approved_at
                         ? new Date(employee.approved_at).toLocaleString("en-IN")
                         : "Pending"}
                     </span>{" "}
-                    • Permissions Updated:{" "}
+                    · Updated:{" "}
                     <span>
                       {employee.permissions_updated_at
                         ? new Date(
@@ -305,9 +312,9 @@ export default function OwnerStaffManagerPage() {
                     onClick={() =>
                       handleApprovalChange(employee.id, "APPROVED", true)
                     }
-                    className="inline-flex min-h-11 items-center rounded-sm bg-semantic-success px-4 text-xs font-semibold text-ink-inverse disabled:bg-disabled-bg disabled:text-disabled-ink"
+                    className="inline-flex min-h-10 items-center rounded-lg bg-semantic-success px-4 text-xs font-medium whitespace-nowrap text-ink-inverse disabled:bg-disabled-bg disabled:text-disabled-ink"
                   >
-                    Approve Account
+                    Approve account
                   </button>
                   <button
                     type="button"
@@ -315,17 +322,16 @@ export default function OwnerStaffManagerPage() {
                     onClick={() =>
                       handleApprovalChange(employee.id, "SUSPENDED", false)
                     }
-                    className="inline-flex min-h-11 items-center rounded-sm bg-semantic-error px-4 text-xs font-semibold text-ink-inverse disabled:bg-disabled-bg disabled:text-disabled-ink"
+                    className="inline-flex min-h-10 items-center rounded-lg bg-semantic-error px-4 text-xs font-medium whitespace-nowrap text-ink-inverse disabled:bg-disabled-bg disabled:text-disabled-ink"
                   >
-                    Suspend Account
+                    Suspend account
                   </button>
                 </div>
               </div>
 
               <div className="mt-4">
-                <p className="text-xs font-semibold tracking-wider uppercase text-ink-muted">
-                  Direct-Publish & Ops Permissions (
-                  <code className="font-mono">permissions_json</code>)
+                <p className="text-xs font-medium text-ink-muted">
+                  Direct-publish &amp; operations permissions
                 </p>
 
                 <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
@@ -334,17 +340,14 @@ export default function OwnerStaffManagerPage() {
                     return (
                       <div
                         key={perm.key}
-                        className={`flex items-start justify-between gap-3 rounded-sm border p-3.5 ${
+                        className={`flex items-start justify-between gap-3 rounded-lg border p-3.5 ${
                           enabled
-                            ? "border-brand-teal bg-brand-teal-tint/40"
-                            : "border-border-hairline bg-surface-card"
+                            ? "border-brand-teal/40 bg-brand-teal-tint/40"
+                            : "border-border-hairline bg-canvas"
                         }`}
                       >
                         <div className="min-w-0">
-                          <p className="font-mono text-xs font-semibold text-ink-heading">
-                            {perm.key}
-                          </p>
-                          <p className="mt-0.5 text-xs font-semibold text-brand-anchor">
+                          <p className="text-xs font-medium text-ink-heading">
                             {perm.label}
                           </p>
                           <p className="mt-1 text-xs leading-relaxed text-ink-muted">
@@ -360,13 +363,13 @@ export default function OwnerStaffManagerPage() {
                           onClick={() =>
                             handlePermissionToggle(employee, perm.key)
                           }
-                          className={`inline-flex min-h-11 min-w-16 shrink-0 items-center justify-center rounded-pill px-3 text-xs font-semibold transition-colors duration-150 ${
+                          className={`inline-flex min-h-9 min-w-14 shrink-0 items-center justify-center rounded-full px-3 text-xs font-medium transition-colors duration-150 ${
                             enabled
                               ? "bg-brand-anchor text-ink-inverse"
-                              : "border border-border-input bg-surface-elevated text-ink-muted"
+                              : "border border-border-hairline bg-surface-elevated text-ink-muted"
                           }`}
                         >
-                          {enabled ? "ON" : "OFF"}
+                          {enabled ? "On" : "Off"}
                         </button>
                       </div>
                     );
@@ -378,19 +381,19 @@ export default function OwnerStaffManagerPage() {
         })}
       </section>
 
-      <section className="rounded-md border border-border-hairline bg-surface-card p-6">
-        <h2 className="font-display text-xl font-semibold text-ink-heading">
-          Immutable Staff Audit Trail (<code className="font-mono text-sm">staff_audit_logs</code>)
+      <section className="rounded-xl border border-border-hairline bg-surface-elevated p-5 sm:p-6">
+        <h2 className="text-base font-medium text-ink-heading">
+          Staff audit trail
         </h2>
         <div className="mt-4 overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
               <tr className="border-b border-border-hairline text-ink-muted">
-                <th className="py-2 pr-4">Action</th>
-                <th className="py-2 pr-4">Actor</th>
-                <th className="py-2 pr-4">Entity</th>
-                <th className="py-2 pr-4">After Snapshot</th>
-                <th className="py-2">Timestamp</th>
+                <th className="py-2 pr-4 font-medium">Action</th>
+                <th className="py-2 pr-4 font-medium">Actor</th>
+                <th className="py-2 pr-4 font-medium">Entity</th>
+                <th className="py-2 pr-4 font-medium">After snapshot</th>
+                <th className="py-2 font-medium">Timestamp</th>
               </tr>
             </thead>
             <tbody>
@@ -418,22 +421,22 @@ export default function OwnerStaffManagerPage() {
 
       <section
         data-testid="staff-outbound-logs-section"
-        className="rounded-md border border-border-hairline bg-surface-card p-6"
+        className="rounded-xl border border-border-hairline bg-surface-elevated p-5 sm:p-6"
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-display text-xl font-semibold text-ink-heading">
-            Outbound Customer Notifications (<code className="font-mono text-sm">outbound_message_logs</code>)
+          <h2 className="text-base font-medium text-ink-heading">
+            Outbound customer notifications
           </h2>
           <select
             value={logChannelFilter}
             onChange={(e) => setLogChannelFilter(e.target.value)}
             aria-label="Filter outbound logs by channel"
-            className="min-h-11 rounded-sm border border-border-input bg-surface-elevated px-3 text-xs font-semibold"
+            className="min-h-10 rounded-lg border border-border-hairline bg-canvas px-3 text-xs font-medium"
           >
-            <option value="ALL">All Channels</option>
-            <option value="WHATSAPP">WHATSAPP</option>
-            <option value="SMS_DLT">SMS_DLT</option>
-            <option value="EMAIL">EMAIL</option>
+            <option value="ALL">All channels</option>
+            <option value="WHATSAPP">WhatsApp</option>
+            <option value="SMS_DLT">SMS DLT</option>
+            <option value="EMAIL">Email</option>
           </select>
         </div>
 
@@ -441,11 +444,11 @@ export default function OwnerStaffManagerPage() {
           <table className="w-full text-left text-xs">
             <thead>
               <tr className="border-b border-border-hairline text-ink-muted">
-                <th className="py-2 pr-4">Template</th>
-                <th className="py-2 pr-4">Channel / Category</th>
-                <th className="py-2 pr-4">Idempotency Key</th>
-                <th className="py-2 pr-4">Status</th>
-                <th className="py-2">Est. Cost</th>
+                <th className="py-2 pr-4 font-medium">Template</th>
+                <th className="py-2 pr-4 font-medium">Channel / category</th>
+                <th className="py-2 pr-4 font-medium">Idempotency key</th>
+                <th className="py-2 pr-4 font-medium">Status</th>
+                <th className="py-2 font-medium">Est. cost</th>
               </tr>
             </thead>
             <tbody>

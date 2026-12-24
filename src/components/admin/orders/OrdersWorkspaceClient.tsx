@@ -156,14 +156,20 @@ export function OrdersWorkspaceClient({
   );
 
   return (
-    <div className="space-y-5">
-      <div className="flex flex-wrap items-end justify-between gap-3 border-b border-border-hairline pb-4">
+    <div className="space-y-5 py-2">
+      <div className="flex flex-col gap-4 border-b border-border-hairline pb-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-semibold tracking-widest uppercase text-brand-teal-link">
-            {staff.role === "OWNER" ? "Owner Fulfillment" : "Employee Fulfillment"}{" "}
-            • IST (Asia/Kolkata)
+          <p className="flex items-center gap-2 text-xs text-ink-muted">
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 rounded-full bg-brand-teal-link"
+            />
+            <span>
+              {staff.role === "OWNER" ? "Owner fulfillment" : "Fulfillment"} ·
+              IST (Asia/Kolkata)
+            </span>
           </p>
-          <h1 className="mt-1 font-display text-2xl font-semibold text-ink-heading sm:text-3xl">
+          <h1 className="mt-1.5 font-display text-3xl leading-tight font-medium text-ink-heading">
             {heading}
           </h1>
         </div>
@@ -171,9 +177,9 @@ export function OrdersWorkspaceClient({
         <div className="flex flex-wrap items-center gap-2">
           <span
             data-testid="admin-orders-count"
-            className="price-tabular rounded-full border border-border-hairline bg-surface-card px-4 py-2 text-xs font-semibold text-ink-heading"
+            className="price-tabular rounded-full border border-border-hairline bg-surface-footer px-3.5 py-1.5 text-xs font-medium text-ink-body"
           >
-            Showing {filteredOrders.length}{" "}
+            {filteredOrders.length}{" "}
             {filteredOrders.length === 1 ? "order" : "orders"}
           </span>
 
@@ -182,9 +188,9 @@ export function OrdersWorkspaceClient({
             disabled={selectedFilteredOrders.length === 0}
             data-testid="orders-print-selected-btn"
             onClick={() => setPrintOrders(selectedFilteredOrders)}
-            className="inline-flex min-h-11 items-center rounded-full border border-brand-anchor bg-surface-elevated px-4 text-xs font-semibold text-brand-anchor transition-colors hover:bg-surface-card disabled:opacity-40"
+            className="inline-flex min-h-10 items-center rounded-lg border border-border-hairline bg-surface-elevated px-4 text-xs font-medium whitespace-nowrap text-ink-heading transition-colors duration-150 hover:bg-surface-card disabled:opacity-40"
           >
-            Print Selected ({selectedFilteredOrders.length})
+            Print selected ({selectedFilteredOrders.length})
           </button>
 
           <button
@@ -192,9 +198,9 @@ export function OrdersWorkspaceClient({
             disabled={filteredOrders.length === 0}
             data-testid="orders-print-all-filtered-btn"
             onClick={() => setPrintOrders(filteredOrders)}
-            className="inline-flex min-h-11 items-center rounded-full bg-cta-primary px-5 text-xs font-semibold text-ink-inverse transition-colors hover:bg-cta-hover disabled:opacity-40"
+            className="inline-flex min-h-10 items-center rounded-lg bg-brand-anchor px-4 text-xs font-medium whitespace-nowrap text-ink-inverse transition-colors duration-150 hover:bg-brand-anchor-hover disabled:opacity-40"
           >
-            Print All Filtered ({filteredOrders.length})
+            Print all filtered ({filteredOrders.length})
           </button>
         </div>
       </div>
@@ -202,14 +208,14 @@ export function OrdersWorkspaceClient({
       {toast && (
         <p
           role="status"
-          className="rounded-xl border border-brand-teal/40 bg-brand-teal-tint px-4 py-2.5 text-xs font-semibold text-brand-teal-link"
+          className="rounded-lg border border-brand-teal/30 bg-brand-teal-tint px-4 py-2.5 text-xs font-medium text-brand-teal-link"
         >
           {toast}
         </p>
       )}
 
       {/* Filter & Date Toolbar */}
-      <div className="space-y-3 rounded-2xl border border-border-hairline bg-surface-card p-4">
+      <div className="space-y-3 rounded-xl border border-border-hairline bg-surface-elevated p-4">
         <div className="flex flex-wrap gap-1.5">
           {DATE_PRESETS.map((preset) => (
             <button
@@ -217,10 +223,10 @@ export function OrdersWorkspaceClient({
               type="button"
               data-testid={`orders-date-${preset.value}`}
               onClick={() => setDatePreset(preset.value)}
-              className={`min-h-9 rounded-full px-3.5 text-xs font-semibold transition-colors ${
+              className={`min-h-8 rounded-lg px-3 text-xs font-medium whitespace-nowrap transition-colors duration-150 ${
                 datePreset === preset.value
                   ? "bg-brand-anchor text-ink-inverse"
-                  : "border border-border-hairline bg-surface-elevated text-ink-heading hover:bg-canvas"
+                  : "border border-border-hairline bg-canvas text-ink-body hover:bg-surface-card"
               }`}
             >
               {preset.label}
@@ -230,35 +236,35 @@ export function OrdersWorkspaceClient({
 
         {datePreset === "CUSTOM" && (
           <div className="flex flex-wrap items-center gap-3 text-xs">
-            <label className="flex items-center gap-2 font-semibold text-ink-heading">
+            <label className="flex items-center gap-2 font-medium text-ink-heading">
               From
               <input
                 type="date"
                 value={customFrom}
                 onChange={(e) => setCustomFrom(e.target.value)}
-                className="min-h-10 rounded-xl border border-border-input bg-surface-elevated px-3 text-xs font-normal"
+                className="min-h-9 rounded-lg border border-border-hairline bg-canvas px-3 text-xs font-normal"
               />
             </label>
-            <label className="flex items-center gap-2 font-semibold text-ink-heading">
+            <label className="flex items-center gap-2 font-medium text-ink-heading">
               To
               <input
                 type="date"
                 value={customTo}
                 onChange={(e) => setCustomTo(e.target.value)}
-                className="min-h-10 rounded-xl border border-border-input bg-surface-elevated px-3 text-xs font-normal"
+                className="min-h-9 rounded-lg border border-border-hairline bg-canvas px-3 text-xs font-normal"
               />
             </label>
           </div>
         )}
 
-        <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-6">
           <input
             type="search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search order #, name, phone, PIN"
             data-testid="orders-search-input"
-            className="min-h-10 rounded-full border border-border-input bg-surface-elevated px-4 text-xs text-ink-heading placeholder:text-ink-placeholder lg:col-span-2"
+            className="min-h-10 rounded-lg border border-border-hairline bg-canvas px-3.5 text-xs text-ink-heading placeholder:text-ink-muted sm:col-span-2"
           />
 
           <select
@@ -267,9 +273,9 @@ export function OrdersWorkspaceClient({
               setPaymentFilter(e.target.value as AdminOrderPaymentFilter)
             }
             data-testid="orders-payment-filter"
-            className="min-h-10 rounded-full border border-border-input bg-surface-elevated px-3 text-xs font-semibold text-ink-heading"
+            className="min-h-10 rounded-lg border border-border-hairline bg-canvas px-3 text-xs font-medium text-ink-heading"
           >
-            <option value="ALL">All Payments</option>
+            <option value="ALL">All payments</option>
             <option value="PREPAID">Prepaid</option>
             <option value="UPI">UPI</option>
             <option value="COD">COD</option>
@@ -281,51 +287,50 @@ export function OrdersWorkspaceClient({
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
             data-testid="orders-status-filter"
-            className="min-h-10 rounded-full border border-border-input bg-surface-elevated px-3 text-xs font-semibold text-ink-heading"
+            className="min-h-10 rounded-lg border border-border-hairline bg-canvas px-3 text-xs font-medium text-ink-heading"
           >
-            <option value="ALL">All Statuses</option>
+            <option value="ALL">All statuses</option>
             <option value="PENDING_PAYMENT_VERIFICATION">
-              Pending Payment Verification
+              Pending verification
             </option>
             <option value="CONFIRMED">Confirmed</option>
             <option value="PACKED">Packed</option>
-            <option value="IN_TRANSIT">In Transit</option>
+            <option value="IN_TRANSIT">In transit</option>
             <option value="DELIVERED">Delivered</option>
             <option value="CANCELLED">Cancelled</option>
           </select>
 
-          <div className="flex gap-2">
-            <select
-              value={channelFilter}
-              onChange={(e) =>
-                setChannelFilter(e.target.value as "ALL" | "WEB" | "POS")
-              }
-              className="min-h-10 flex-1 rounded-full border border-border-input bg-surface-elevated px-3 text-xs font-semibold text-ink-heading"
-            >
-              <option value="ALL">All Channels</option>
-              <option value="WEB">WEB</option>
-              <option value="POS">POS</option>
-            </select>
-            <select
-              value={sortBy}
-              onChange={(e) =>
-                setSortBy(e.target.value as AdminOrderSortOption)
-              }
-              data-testid="orders-sort-select"
-              className="min-h-10 flex-1 rounded-full border border-border-input bg-surface-elevated px-3 text-xs font-semibold text-ink-heading"
-            >
-              <option value="NEWEST">Newest First</option>
-              <option value="OLDEST">Oldest First</option>
-              <option value="TOTAL_DESC">Total High → Low</option>
-              <option value="TOTAL_ASC">Total Low → High</option>
-              <option value="PAYMENT_MODE">Payment Mode</option>
-            </select>
-          </div>
+          <select
+            value={channelFilter}
+            onChange={(e) =>
+              setChannelFilter(e.target.value as "ALL" | "WEB" | "POS")
+            }
+            className="min-h-10 rounded-lg border border-border-hairline bg-canvas px-3 text-xs font-medium text-ink-heading"
+          >
+            <option value="ALL">All channels</option>
+            <option value="WEB">Web</option>
+            <option value="POS">POS</option>
+          </select>
+
+          <select
+            value={sortBy}
+            onChange={(e) =>
+              setSortBy(e.target.value as AdminOrderSortOption)
+            }
+            data-testid="orders-sort-select"
+            className="min-h-10 rounded-lg border border-border-hairline bg-canvas px-3 text-xs font-medium whitespace-nowrap text-ink-heading"
+          >
+            <option value="NEWEST">Newest first</option>
+            <option value="OLDEST">Oldest first</option>
+            <option value="TOTAL_DESC">Total high → low</option>
+            <option value="TOTAL_ASC">Total low → high</option>
+            <option value="PAYMENT_MODE">Payment mode</option>
+          </select>
         </div>
       </div>
 
       {/* Orders Table */}
-      <div className="overflow-x-auto rounded-2xl border border-border-hairline bg-surface-elevated">
+      <div className="overflow-x-auto rounded-xl border border-border-hairline bg-surface-elevated">
         {loading ? (
           <div className="p-8 text-center text-sm text-ink-muted">
             Loading orders…
@@ -336,7 +341,7 @@ export function OrdersWorkspaceClient({
           </div>
         ) : (
           <table className="w-full border-collapse text-left text-xs">
-            <thead className="bg-surface-card text-ink-heading">
+            <thead className="bg-surface-footer text-ink-muted">
               <tr>
                 <th className="border-b border-border-hairline px-3 py-3">
                   <input
@@ -347,22 +352,22 @@ export function OrdersWorkspaceClient({
                     className="h-4 w-4 accent-brand-anchor"
                   />
                 </th>
-                <th className="border-b border-border-hairline px-3 py-3 font-semibold">
+                <th className="border-b border-border-hairline px-3 py-3 font-medium">
                   Order / Date (IST)
                 </th>
-                <th className="border-b border-border-hairline px-3 py-3 font-semibold">
-                  Customer &amp; City
+                <th className="border-b border-border-hairline px-3 py-3 font-medium">
+                  Customer &amp; city
                 </th>
-                <th className="border-b border-border-hairline px-3 py-3 font-semibold">
+                <th className="border-b border-border-hairline px-3 py-3 font-medium">
                   Payment
                 </th>
-                <th className="border-b border-border-hairline px-3 py-3 font-semibold">
+                <th className="border-b border-border-hairline px-3 py-3 font-medium">
                   Status
                 </th>
-                <th className="border-b border-border-hairline px-3 py-3 text-right font-semibold">
+                <th className="border-b border-border-hairline px-3 py-3 text-right font-medium">
                   Total
                 </th>
-                <th className="border-b border-border-hairline px-3 py-3 text-right font-semibold">
+                <th className="border-b border-border-hairline px-3 py-3 text-right font-medium">
                   Actions
                 </th>
               </tr>
@@ -390,19 +395,19 @@ export function OrdersWorkspaceClient({
                       />
                     </td>
                     <td className="px-3 py-3 align-top">
-                      <p className="price-tabular font-bold text-ink-heading">
+                      <p className="price-tabular font-medium text-ink-heading">
                         {order.order_number}
                       </p>
                       <p className="price-tabular text-ink-muted">
                         {formatIstDateTime(order.placed_at)}
                       </p>
                       <p className="text-ink-muted">
-                        {order.sales_channel} • {order.items.length}{" "}
+                        {order.sales_channel} · {order.items.length}{" "}
                         {order.items.length === 1 ? "item" : "items"}
                       </p>
                     </td>
                     <td className="px-3 py-3 align-top">
-                      <p className="font-semibold text-ink-heading">
+                      <p className="font-medium text-ink-heading">
                         {order.shipping_recipient_name ?? "Customer"}
                       </p>
                       <p className="price-tabular text-ink-muted">
@@ -411,12 +416,12 @@ export function OrdersWorkspaceClient({
                       <p className="text-ink-muted">
                         {[order.shipping_city, order.shipping_postal_code]
                           .filter(Boolean)
-                          .join(" • ")}
+                          .join(" · ")}
                       </p>
                     </td>
                     <td className="px-3 py-3 align-top">
                       <span
-                        className={`inline-flex rounded-full px-2.5 py-0.5 font-semibold ${
+                        className={`inline-flex rounded-full px-2.5 py-0.5 font-medium ${
                           order.payment_mode === "COD"
                             ? "bg-semantic-warning-bg text-semantic-warning-ink"
                             : order.payment_mode === "PARTIAL_COD"
@@ -434,16 +439,16 @@ export function OrdersWorkspaceClient({
                     </td>
                     <td className="px-3 py-3 align-top">
                       <span
-                        className={`inline-flex rounded-full px-2.5 py-0.5 font-semibold ${
+                        className={`inline-flex rounded-full px-2.5 py-0.5 font-medium ${
                           needsPaymentVerify
                             ? "bg-semantic-warning-bg text-semantic-warning-ink"
-                            : "bg-surface-card text-ink-heading"
+                            : "bg-surface-footer text-ink-heading"
                         }`}
                       >
                         {order.order_status.replaceAll("_", " ")}
                       </span>
                     </td>
-                    <td className="price-tabular px-3 py-3 text-right align-top font-bold text-ink-heading">
+                    <td className="price-tabular px-3 py-3 text-right align-top font-medium text-ink-heading">
                       {formatMinorCurrency(
                         order.grand_total_minor,
                         order.currency_code
@@ -465,9 +470,9 @@ export function OrdersWorkspaceClient({
                                 `Marked ${order.order_number} payment verified.`
                               )
                             }
-                            className="min-h-8 rounded-full bg-semantic-success px-3 font-semibold text-ink-inverse hover:opacity-90 disabled:opacity-50"
+                            className="min-h-8 rounded-lg bg-semantic-success px-3 font-medium whitespace-nowrap text-ink-inverse hover:opacity-90 disabled:opacity-50"
                           >
-                            Verify Payment
+                            Verify payment
                           </button>
                         )}
                         {order.order_status === "CONFIRMED" && (
@@ -481,9 +486,9 @@ export function OrdersWorkspaceClient({
                                 `Marked ${order.order_number} packed.`
                               )
                             }
-                            className="min-h-8 rounded-full border border-brand-anchor px-3 font-semibold text-brand-anchor hover:bg-surface-card disabled:opacity-50"
+                            className="min-h-8 rounded-lg border border-border-hairline bg-surface-elevated px-3 font-medium whitespace-nowrap text-ink-heading hover:bg-surface-card disabled:opacity-50"
                           >
-                            Mark Packed
+                            Mark packed
                           </button>
                         )}
                         {order.order_status === "PACKED" && (
@@ -497,18 +502,18 @@ export function OrdersWorkspaceClient({
                                 `Marked ${order.order_number} dispatched.`
                               )
                             }
-                            className="min-h-8 rounded-full border border-brand-teal px-3 font-semibold text-brand-teal-link hover:bg-brand-teal-tint disabled:opacity-50"
+                            className="min-h-8 rounded-lg border border-brand-teal/40 bg-brand-teal-tint px-3 font-medium whitespace-nowrap text-brand-teal-link hover:opacity-90 disabled:opacity-50"
                           >
-                            Mark Dispatched
+                            Mark dispatched
                           </button>
                         )}
                         <button
                           type="button"
                           onClick={() => setPrintOrders([order])}
                           data-testid={`print-slip-${order.order_number}`}
-                          className="min-h-8 rounded-full bg-brand-anchor px-3 font-semibold text-ink-inverse hover:bg-brand-anchor-hover"
+                          className="min-h-8 rounded-lg bg-brand-anchor px-3 font-medium whitespace-nowrap text-ink-inverse hover:bg-brand-anchor-hover"
                         >
-                          Print Slip
+                          Print slip
                         </button>
                       </div>
                     </td>

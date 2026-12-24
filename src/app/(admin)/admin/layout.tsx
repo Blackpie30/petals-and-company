@@ -23,13 +23,13 @@ export default function AdminRootLayout({
 
   return (
     <html lang="en" className={fontVariables}>
-      <body className="flex min-h-screen flex-col bg-canvas font-sans text-ink-body antialiased selection:bg-brand-cobalt selection:text-brand-anchor">
+      <body className="flex min-h-screen flex-col bg-canvas font-sans text-ink-body antialiased selection:bg-brand-cobalt selection:text-brand-anchor lg:flex-row">
         <Suspense
-          fallback={<div className="h-16 w-full bg-brand-anchor" />}
+          fallback={<div className="h-14 w-full border-b border-border-hairline bg-surface-footer lg:h-screen lg:w-60 lg:border-r lg:border-b-0" />}
         >
           <AdminShellNav />
         </Suspense>
-        <div className="flex flex-1 flex-col">{children}</div>
+        <div className="flex min-w-0 flex-1 flex-col">{children}</div>
       </body>
     </html>
   );

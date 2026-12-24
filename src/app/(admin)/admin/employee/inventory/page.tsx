@@ -324,35 +324,35 @@ function EmployeeInventoryWorkspace({ staff }: { staff: StaffUserDTO }) {
               {outboundLogs.length} Outbound Messages Logged
             </span>
           </div>
-          <h1 className="mt-2 font-display text-2xl font-semibold text-ink-heading">
-            Inventory, Bulk Excel Importer &amp; Dispatch Triggers
+          <h1 className="mt-2 font-display text-3xl leading-tight font-medium text-ink-heading">
+            Inventory &amp; catalog
           </h1>
           <p className="mt-1 text-sm text-ink-muted">
-            Adjust warehouse quantities with optimistic locking, run 3-tab
-            Excel bulk ingestion, or trigger customer WhatsApp notifications.
+            Adjust warehouse quantities with optimistic locking, import 3-tab
+            Excel sheets, or send customer notifications
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2">
           <Link
             href="/admin/studio?mode=new"
-            className="inline-flex min-h-11 items-center rounded-full border border-brand-teal bg-brand-teal-tint px-4 text-sm font-semibold text-brand-teal-link hover:opacity-95"
+            className="inline-flex min-h-10 items-center rounded-lg border border-brand-teal/40 bg-brand-teal-tint px-3.5 text-xs font-medium whitespace-nowrap text-brand-teal-link hover:opacity-95"
           >
-            + Guided New Style in Studio
+            + New style
           </Link>
           <Link
             href="/admin/studio"
-            className="inline-flex min-h-11 items-center rounded-full border border-border-hairline bg-surface-elevated px-4 text-sm font-semibold text-brand-anchor hover:bg-surface-card"
+            className="inline-flex min-h-10 items-center rounded-lg border border-border-hairline bg-surface-elevated px-3.5 text-xs font-medium whitespace-nowrap text-ink-heading hover:bg-surface-card"
           >
-            Upload Photos &amp; Site Manager
+            Photos &amp; site manager
           </Link>
           <button
             type="button"
             onClick={() => setImporterOpen(true)}
             data-testid="open-excel-importer-btn"
-            className="min-h-11 rounded-full bg-cta-primary px-4 text-sm font-semibold text-ink-inverse hover:bg-cta-hover"
+            className="min-h-10 rounded-lg bg-brand-anchor px-4 text-xs font-medium whitespace-nowrap text-ink-inverse hover:bg-brand-anchor-hover"
           >
-            Bulk Excel (.xlsx) Importer
+            Bulk Excel (.xlsx)
           </button>
         </div>
       </div>
@@ -361,7 +361,7 @@ function EmployeeInventoryWorkspace({ staff }: { staff: StaffUserDTO }) {
         <div
           role="status"
           data-testid="inventory-toast"
-          className="rounded-sm border border-semantic-success bg-semantic-success-bg px-4 py-3 text-sm text-semantic-success"
+          className="rounded-lg border border-semantic-success/30 bg-semantic-success-bg px-4 py-2.5 text-sm text-semantic-success"
         >
           {toast}
         </div>
@@ -370,14 +370,14 @@ function EmployeeInventoryWorkspace({ staff }: { staff: StaffUserDTO }) {
       {conflictAlert && (
         <div
           role="alert"
-          className="rounded-sm border border-semantic-error bg-semantic-error-bg px-4 py-3 text-sm text-semantic-error"
+          className="rounded-lg border border-semantic-error/30 bg-semantic-error-bg px-4 py-2.5 text-sm text-semantic-error"
         >
           {conflictAlert}
         </div>
       )}
 
       {/* Search & GST Filter Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-sm border border-border-hairline bg-surface-elevated p-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border-hairline bg-surface-elevated p-4">
         <div className="flex min-w-64 flex-1 items-center gap-3">
           <label htmlFor="inv-search" className="sr-only">
             Search SKU, style code, or node
@@ -387,31 +387,31 @@ function EmployeeInventoryWorkspace({ staff }: { staff: StaffUserDTO }) {
             type="search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Filter by style code, SKU, title, or node (e.g. SKD2601, JPR-HQ)..."
-            className="min-h-11 w-full rounded-sm border border-border-input bg-surface-card px-3 text-sm text-ink-heading placeholder:text-ink-muted"
+            placeholder="Search style code, SKU, or node"
+            className="min-h-10 w-full rounded-lg border border-border-hairline bg-canvas px-3.5 text-sm text-ink-heading placeholder:text-ink-muted"
           />
         </div>
-        <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-sm border border-border-hairline bg-surface-card px-3 text-xs font-semibold text-ink-heading">
+        <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-border-hairline bg-canvas px-3.5 text-xs font-medium text-ink-heading">
           <input
             type="checkbox"
             checked={cliffOnly}
             onChange={(e) => setCliffOnly(e.target.checked)}
-            className="h-4 w-4 accent-cta-primary"
+            className="h-4 w-4 accent-brand-anchor"
           />
-          Show GST Cliff Warnings (₹2,626–₹2,950) Only
+          GST cliff warnings (₹2,626–₹2,950)
         </label>
       </div>
 
       {/* Live Inventory Matrix */}
-      <div className="overflow-x-auto rounded-sm border border-border-hairline bg-surface-elevated">
+      <div className="overflow-x-auto rounded-xl border border-border-hairline bg-surface-elevated">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-border-hairline bg-surface-card text-xs uppercase text-ink-muted">
+          <thead className="border-b border-border-hairline bg-surface-footer text-xs text-ink-muted">
             <tr>
-              <th className="px-4 py-3">Style &amp; SKU</th>
-              <th className="px-4 py-3">Size / Node</th>
-              <th className="px-4 py-3">Price &amp; GST Status</th>
-              <th className="px-4 py-3">Live Stock (v)</th>
-              <th className="px-4 py-3">Click-to-Send Customer Triggers</th>
+              <th className="px-4 py-3 font-medium">Style &amp; SKU</th>
+              <th className="px-4 py-3 font-medium">Size / node</th>
+              <th className="px-4 py-3 font-medium">Price &amp; GST</th>
+              <th className="px-4 py-3 font-medium">Live stock</th>
+              <th className="px-4 py-3 font-medium">Customer triggers</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-border-hairline">
@@ -445,23 +445,23 @@ function EmployeeInventoryWorkspace({ staff }: { staff: StaffUserDTO }) {
                       </p>
                     </td>
                     <td className="px-4 py-3">
-                      <span className="inline-block rounded-pill border border-border-hairline bg-surface-card px-2.5 py-0.5 text-xs font-semibold text-ink-heading">
+                      <span className="inline-block rounded-full border border-border-hairline bg-surface-footer px-2.5 py-0.5 text-xs font-medium whitespace-nowrap text-ink-heading">
                         {row.size_code}
                       </span>
-                      <p className="mt-1 text-xs text-ink-muted">
+                      <p className="mt-1 text-xs whitespace-nowrap text-ink-muted">
                         Node: {row.node_code}
                       </p>
                     </td>
                     <td className="px-4 py-3">
-                      <p className="price-tabular font-semibold text-ink-heading">
+                      <p className="price-tabular font-medium text-ink-heading">
                         {formatMinorCurrency(row.selling_price_paise, "INR")}
                       </p>
                       <p className="price-tabular text-xs text-ink-muted line-through">
                         {formatMinorCurrency(row.mrp_paise, "INR")}
                       </p>
                       {row.gst_cliff_warning && (
-                        <span className="mt-1 inline-block rounded-pill bg-semantic-cliff-bg px-2 py-0.5 text-xs font-semibold text-semantic-warning-ink">
-                          GST 2.0 Cliff (18%)
+                        <span className="mt-1 inline-block rounded-full bg-semantic-cliff-bg px-2 py-0.5 text-xs font-medium whitespace-nowrap text-semantic-warning-ink">
+                          GST cliff (18%)
                         </span>
                       )}
                     </td>
@@ -475,13 +475,13 @@ function EmployeeInventoryWorkspace({ staff }: { staff: StaffUserDTO }) {
                           }
                           aria-label={`Decrease stock for ${row.sku_code} at ${row.node_code}`}
                           data-testid={`stock-dec-${row.sku_code}-${row.node_code}`}
-                          className="min-h-11 min-w-11 rounded-sm border border-border-input bg-surface-card text-sm font-bold text-ink-heading hover:bg-surface-shimmer disabled:opacity-40"
+                          className="min-h-10 min-w-10 rounded-lg border border-border-hairline bg-canvas text-sm font-medium text-ink-heading hover:bg-surface-card disabled:opacity-40"
                         >
                           -1
                         </button>
                         <div className="min-w-16 text-center">
                           <p
-                            className="price-tabular text-base font-bold text-ink-heading"
+                            className="price-tabular text-base font-medium text-ink-heading"
                             data-testid={`stock-avail-${row.sku_code}-${row.node_code}`}
                           >
                             {row.available_qty}
@@ -496,13 +496,13 @@ function EmployeeInventoryWorkspace({ staff }: { staff: StaffUserDTO }) {
                           disabled={busyKey === rowKey}
                           aria-label={`Increase stock for ${row.sku_code} at ${row.node_code}`}
                           data-testid={`stock-inc-${row.sku_code}-${row.node_code}`}
-                          className="min-h-11 min-w-11 rounded-sm border border-border-input bg-surface-card text-sm font-bold text-ink-heading hover:bg-surface-shimmer disabled:opacity-40"
+                          className="min-h-10 min-w-10 rounded-lg border border-border-hairline bg-canvas text-sm font-medium text-ink-heading hover:bg-surface-card disabled:opacity-40"
                         >
                           +1
                         </button>
                       </div>
-                      <p className="mt-1 text-xs text-ink-muted">
-                        On hand: {row.on_hand_qty} • Reserved:{" "}
+                      <p className="mt-1 text-xs whitespace-nowrap text-ink-muted">
+                        On hand: {row.on_hand_qty} · Reserved:{" "}
                         {row.reserved_qty}
                       </p>
                     </td>
@@ -519,7 +519,7 @@ function EmployeeInventoryWorkspace({ staff }: { staff: StaffUserDTO }) {
                               busyKey === `${row.variant_id}-${tpl.key}`
                             }
                             data-testid={`trigger-${row.sku_code}-${tpl.key}`}
-                            className="min-h-11 rounded-sm border border-brand-teal/50 bg-brand-teal-tint px-2.5 text-xs font-semibold text-brand-teal-link hover:bg-brand-teal hover:text-ink-inverse disabled:opacity-50"
+                            className="min-h-9 rounded-lg border border-border-hairline bg-canvas px-2.5 text-xs font-medium text-ink-heading transition-colors duration-150 hover:border-brand-teal/40 hover:bg-brand-teal-tint hover:text-brand-teal-link disabled:opacity-50"
                           >
                             {tpl.label}
                           </button>
